@@ -877,7 +877,7 @@
         panel.setAttribute('role', 'tabpanel');
         panel.setAttribute('aria-labelledby', btn.id);
         var copy = document.createElement('div');
-        copy.className = 'role-copy';
+        copy.className = 'role-copy course-reader';
         if (card.nodes && card.nodes.length) {
           card.nodes.forEach(function (block) { copy.appendChild(block.el); });
         } else if (card.rich) {
