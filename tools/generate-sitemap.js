@@ -76,6 +76,47 @@ function clip(text, max) {
   return cut + '…';
 }
 
+function lessonPlain(text, title) {
+  const raw = String(text || '').trim();
+  if (raw.charAt(0) === '{') {
+    let depth = 0;
+    let inStr = false;
+    let escaped = false;
+    let end = -1;
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw.charAt(i);
+      if (inStr) {
+        if (escaped) escaped = false;
+        else if (ch === '\\') escaped = true;
+        else if (ch === '"') inStr = false;
+        continue;
+      }
+      if (ch === '"') inStr = true;
+      else if (ch === '{') depth++;
+      else if (ch === '}') {
+        depth--;
+        if (depth === 0) { end = i + 1; break; }
+      }
+    }
+    if (end > 0) {
+      try {
+        const demo = JSON.parse(raw.slice(0, end));
+        if (demo && (demo.intro || demo.headline)) {
+          const bits = [];
+          if (demo.headline) bits.push(String(demo.headline).replace(/<[^>]+>/g, ' '));
+          if (demo.intro) bits.push(demo.intro);
+          (demo.roles || []).forEach(function (role) {
+            if (role && role.text) bits.push(role.text);
+          });
+          if (demo.tip) bits.push(demo.tip);
+          return bits.join(' ');
+        }
+      } catch (error) {}
+    }
+  }
+  return raw || title || '';
+}
+
 function summarize(text) {
   let value = String(text || '').replace(/\s+/g, ' ').trim();
   value = value.split(/\s(?:想一想|Think it through)\s/)[0].trim();
@@ -228,8 +269,8 @@ function collect(site) {
         path: '/c/' + chapter.id + '/' + sectionIndex + '/',
         hash: '#/c/' + chapter.id + '/' + sectionIndex,
         titleZh: fill(zh['title.ch'], { id: chapter.id, title: section.title }),
-        descZh: summarize(section.text || section.title),
-        descEn: summarize(sectionEn.text || sectionEn.title),
+        descZh: summarize(lessonPlain(section.text, section.title)),
+        descEn: summarize(lessonPlain(sectionEn.text, sectionEn.title)),
         lastmod: latest(['js/data.js', 'js/data-en.js']),
         changefreq: 'monthly',
         priority: '0.6'
