@@ -145,3 +145,29 @@ body.is-lb main { max-width: none; margin: 0; padding: 0; }
 .lb-root .lb-prose { margin: 8px 0 0 17px; }
 .lb-root .lb-prose p { margin: 0 0 16px; font-size: 16px; line-height: 1.9; color: #bcb6c9; }
 .lb-root[data-mode=day] .lb-prose p { color: #2c2438; font-size: 17px; line-height: 1.9; }
+.lb-root .mesh-art { width: 100%; height: 100%; display: grid; place-items: center; }
+.lb-root .mesh-svg { width: min(100%, 280px); height: 200px; }
+.lb-root .mesh-lines line { stroke: #c5abff99; stroke-width: 1.4; }
+.lb-root .mesh-nodes circle { fill: #2a223b; stroke: #e2c18a; stroke-width: 1.6; }
+.lb-root .mesh-nodes circle:last-child { fill: #3a2c55; stroke: #bba5f3; stroke-width: 2; }
+.lb-root .pair-art { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 36px; }
+.lb-root .kind-coin { position: relative; width: 118px; height: 168px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.lb-root .kind-coin b { font-weight: 550; font-size: 13px; color: #e2c18a; letter-spacing: .04em; }
+.lb-root .coin-own { position: absolute; top: 18px; width: 108px; height: 108px; border: 1px solid #e2c18a88; border-radius: 50%; }
+.lb-root .coin-disc { width: 78px; height: 78px; border-radius: 50%; background: radial-gradient(circle at 32% 30%, #f3e2bc, #c4a36a 42%, #6d5430 78%); box-shadow: inset -8px -8px 14px #3a2a12aa, 0 10px 18px #0004; }
+.lb-root .token-chip { width: 86px; height: 64px; border-radius: 14px; background: linear-gradient(145deg, #7d62a8, #2a2140 78%); border: 1px solid #c5abffaa; box-shadow: 6px 8px 0 #171020, inset 1px 1px 0 #fff2; }
+.lb-root .token-chain { width: 92px; height: 2px; background: #e2c18a; border-radius: 2px; }
+.lb-root .code-art { width: 100%; height: 100%; display: grid; place-items: center; }
+.lb-root .code-panel { width: 210px; min-height: 148px; padding: 16px 18px 14px; border-radius: 16px; border: 1px solid #c9aff289; background: linear-gradient(145deg, #695185, #241d35 78%); box-shadow: 10px 14px 28px #0004, inset 1px 1px 0 #fff2; }
+.lb-root .code-mark { display: block; color: #e2c18a; font-size: 28px; line-height: 1; letter-spacing: 2px; margin-bottom: 8px; }
+.lb-root .code-lines { margin: 0; color: #e4d7f4; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.55; white-space: pre; }
+.lb-root[data-mode=day] .mesh-lines line { stroke: #9471ae99; }
+.lb-root[data-mode=day] .mesh-nodes circle { fill: #f7f1fb; stroke: #805b2f; }
+.lb-root[data-mode=day] .mesh-nodes circle:last-child { fill: #efe4f6; stroke: #71458f; }
+.lb-root[data-mode=day] .kind-coin b { color: #5c431f; }
+.lb-root[data-mode=day] .coin-own { border-color: #9d794a; }
+.lb-root[data-mode=day] .token-chip { background: linear-gradient(145deg, #f0e4f9, #c7abdc 80%); border-color: #9471ae; box-shadow: 6px 8px 0 #e4d6ee; }
+.lb-root[data-mode=day] .token-chain { background: #9d794a; }
+.lb-root[data-mode=day] .code-panel { background: linear-gradient(145deg, #f4ebfc, #d9c4ea 80%); border-color: #b895d1; box-shadow: 8px 12px 24px #9471ae22; }
+.lb-root[data-mode=day] .code-mark { color: #6a4a16; }
+.lb-root[data-mode=day] .code-lines { color: #2c2438; }

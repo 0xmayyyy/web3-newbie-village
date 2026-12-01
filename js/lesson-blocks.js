@@ -368,7 +368,15 @@
     return '<svg class="' + (cls || '') + '" aria-hidden="true"><use href="#lb-' + name + '"/></svg>';
   }
 
-  function art(type) {
+  function artForTitle(title) {
+    var t = String(title || '').trim();
+    if (t === '公链是什么？' || t === 'What is a public chain?') return 'mesh';
+    if (t === '币与代币有什么区别？' || t === 'Coin or token?') return 'coins';
+    if (t === '智能合约是什么？' || t === 'What is a smart contract?') return 'code';
+    return '';
+  }
+
+  function art(type, lang) {
     if (type === 'chain') {
       return '<div class="chain-art">' + [1, 2, 3].map(function (n) {
         return (n > 1 ? '<div class="chain-dash"></div>' : '') + '<div class="block">' + icon('cube') + '<span>BLOCK ' + n + '</span></div>';
@@ -376,6 +384,31 @@
     }
     if (type === 'wallet') {
       return '<div class="orbit two"></div><div class="wallet-art"><div class="wallet-flap">' + icon('lock') + '</div></div>';
+    }
+    if (type === 'mesh') {
+      return '<div class="mesh-art"><svg class="mesh-svg" viewBox="0 0 280 200">' +
+        '<g class="mesh-lines">' +
+        '<line x1="140" y1="100" x2="48" y2="46"/><line x1="140" y1="100" x2="232" y2="44"/>' +
+        '<line x1="140" y1="100" x2="46" y2="158"/><line x1="140" y1="100" x2="234" y2="160"/>' +
+        '<line x1="140" y1="100" x2="140" y2="28"/><line x1="48" y1="46" x2="140" y2="28"/>' +
+        '<line x1="140" y1="28" x2="232" y2="44"/><line x1="48" y1="46" x2="46" y2="158"/>' +
+        '<line x1="232" y1="44" x2="234" y2="160"/><line x1="46" y1="158" x2="234" y2="160"/>' +
+        '</g>' +
+        '<g class="mesh-nodes">' +
+        '<circle cx="140" cy="28" r="13"/><circle cx="48" cy="46" r="13"/><circle cx="232" cy="44" r="13"/>' +
+        '<circle cx="46" cy="158" r="13"/><circle cx="234" cy="160" r="13"/><circle cx="140" cy="100" r="18"/>' +
+        '</g></svg></div>';
+    }
+    if (type === 'coins') {
+      var native = lang === 'en' ? 'native coin' : '原生币';
+      var token = lang === 'en' ? 'token' : '代币';
+      return '<div class="pair-art">' +
+        '<div class="kind-coin is-native"><span class="coin-own"></span><span class="coin-disc"></span><b>' + native + '</b></div>' +
+        '<div class="kind-coin is-token"><span class="token-chip"></span><span class="token-chain"></span><b>' + token + '</b></div>' +
+        '</div>';
+    }
+    if (type === 'code') {
+      return '<div class="code-art"><div class="code-panel"><span class="code-mark">{ }</span><pre class="code-lines">function run() {\n  return ok\n}</pre></div></div>';
     }
     return '<div class="orbit two"></div><div class="planet"><span class="planet-label">Web3</span></div><div class="orbit"></div>' +
       '<span class="orbit-star" style="top:42px;left:49px"></span>' +
@@ -526,7 +559,7 @@
     var tip = built.tip;
     var plainIntro = !!built.plain;
     var day = mode() === 'day';
-    var artType = ['planet', 'chain', 'wallet'][ctx.index % 3];
+    var artType = artForTitle(ctx.title) || ['planet', 'chain', 'wallet'][ctx.index % 3];
     var lessonNo = ('0' + (ctx.pos + 1)).slice(-2);
     var sectionKind = 'intro';
     cards.forEach(function (card) { if (card.kind === 'diagram') sectionKind = 'diagram'; });
@@ -607,7 +640,7 @@
       '<div class="hero-tools"><button type="button" class="pill" id="listen-toggle" aria-pressed="false">' + icon('sound') + '<span>' + esc(listen) + '</span></button>' +
       '<span class="listen-live" id="listen-live" hidden><button type="button" class="pill" id="listen-stop">' + esc(ctx.stopLabel || '停止') + '</button></span>' +
       '<button type="button" class="pill" id="lb-save" aria-pressed="' + (savedOn ? 'true' : 'false') + '">' + icon('bookmark') + '<span>' + esc(savedOn ? pack.saved : pack.save) + '</span></button></div></div>' +
-      '<div class="hero-art" aria-hidden="true">' + art(artType) + '</div></section>' +
+      '<div class="hero-art" aria-hidden="true">' + art(artType, lang) + '</div></section>' +
       (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><p class="section-caption">' + esc(sectionCaption) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div></section>' : '')) +
       (tip ? '<aside class="takeaway" id="lb-takeaway">' + icon('bulb', 'takeaway-icon') + '<div><b>' + esc(tipLabel) + '</b><div id="lb-takeaway-body"></div></div></aside>' : '') +
       '<div id="lb-quiz-slot"></div>' +
