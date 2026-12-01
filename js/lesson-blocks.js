@@ -148,8 +148,6 @@
       groups.push([block]);
     }
     if (groups.length <= 4) return groups;
-    var cexDex = foldCexDex(groups);
-    if (cexDex) return cexDex;
     var story = [];
     var genesis = null;
     var supply = null;
@@ -182,24 +180,26 @@
     return folded;
   }
 
-  function foldCexDex(groups) {
+  /* Only the chapter 02 CEX/DEX lesson: two short openers stay prose, then CEX and DEX. */
+  function splitCexDex(blocks) {
+    if (!blocks || blocks.length !== 5) return null;
     var venue = null;
     var lead = null;
     var cex = null;
     var dex = null;
     var parts = null;
-    var other = [];
-    groups.forEach(function (group) {
-      var text = blockText(group);
-      if (/交易场所的分类|classify the venue/i.test(text) && !venue) venue = group;
-      else if (/公司帮你管账|keeping the books/i.test(text) && !lead) lead = group;
-      else if (/中心化交易所|is a centralized exchange/i.test(text) && !cex) cex = group;
-      else if (/去中心化交易|decentralized trading/i.test(text) && !dex) dex = group;
-      else if (/中心化环节|centralized pieces/i.test(text) && !parts) parts = group;
-      else other.push(group);
+    var other = 0;
+    blocks.forEach(function (block) {
+      var text = block.text || '';
+      if (/交易场所的分类|classify the venue/i.test(text) && !venue) venue = block;
+      else if (/公司帮你管账|keeping the books/i.test(text) && !lead) lead = block;
+      else if (/中心化交易所|is a centralized exchange/i.test(text) && !cex) cex = block;
+      else if (/去中心化交易|decentralized trading/i.test(text) && !dex) dex = block;
+      else if (/中心化环节|centralized pieces/i.test(text) && !parts) parts = block;
+      else other++;
     });
-    if (!venue || !lead || !cex || !dex || !parts || other.length) return null;
-    return [venue.concat(lead), cex, dex, parts];
+    if (!venue || !lead || !cex || !dex || !parts || other) return null;
+    return { prose: [venue, lead], cex: [cex], dex: [dex, parts] };
   }
 
   function titleFor(group, lang, total) {
@@ -231,10 +231,6 @@
     if (/教学虚构|Fictional teaching example/i.test(text)) return en ? 'Teaching example' : '教学例子';
     if (/早期参与|Early participation/i.test(text)) return en ? 'Early-stage risk' : '早期风险';
     if (/首次发行|first issuance/i.test(text)) return en ? 'Issuance and subscription' : '发行与认购';
-    if (/公司帮你管账|keeping the books/i.test(text)) return en ? 'How they differ' : '有什么不同';
-    if (/中心化交易所|is a centralized exchange/i.test(text)) return 'CEX';
-    if (/去中心化交易|decentralized trading/i.test(text)) return 'DEX';
-    if (/中心化环节|centralized pieces/i.test(text)) return en ? 'Centralized parts' : '中心化环节';
     return '';
   }
 
@@ -283,6 +279,17 @@
       if (slot === 'takeaway') tip = { index: index, kind: 'risk', text: block.text || '' };
       else if (slot === 'tab') intro.push(block);
     });
+    var cexDex = splitCexDex(intro);
+    if (cexDex) {
+      return {
+        cards: [
+          { kind: 'intro', heading: 'CEX', tabLabel: 'CEX', nodes: cexDex.cex, countHeading: false },
+          { kind: 'intro', heading: 'DEX', tabLabel: 'DEX', nodes: cexDex.dex, countHeading: false }
+        ],
+        prose: cexDex.prose,
+        tip: tip
+      };
+    }
     var groups = groupIntro(intro);
     if (isShortProse(groups) || isTableWithNote(groups) || isOneParagraph(groups)) {
       return {
@@ -336,6 +343,9 @@
       }
     });
     if (built.tip) pieces.push({ index: built.tip.index, slot: 'takeaway', role: 'tip', text: built.tip.text });
+    (built.prose || []).forEach(function (block) {
+      pieces.push({ index: block.index, slot: 'prose', role: 'body', text: block.text || '' });
+    });
     built.cards.forEach(function (card) {
       if (card.plain && card.nodes) {
         card.nodes.forEach(function (block) {
@@ -612,6 +622,7 @@
     var cards = built.cards;
     var tip = built.tip;
     var plainIntro = !!built.plain;
+    var proseLead = built.prose || null;
     var day = mode() === 'day';
     var artType = artForTitle(ctx.title) || ['planet', 'chain', 'wallet'][ctx.index % 3];
     var lessonNo = ('0' + (ctx.pos + 1)).slice(-2);
@@ -695,7 +706,7 @@
       '<span class="listen-live" id="listen-live" hidden><button type="button" class="pill" id="listen-stop">' + esc(ctx.stopLabel || '停止') + '</button></span>' +
       '<button type="button" class="pill" id="lb-save" aria-pressed="' + (savedOn ? 'true' : 'false') + '">' + icon('bookmark') + '<span>' + esc(savedOn ? pack.saved : pack.save) + '</span></button></div></div>' +
       '<div class="hero-art" aria-hidden="true">' + art(artType, lang) + '</div></section>' +
-      (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><p class="section-caption">' + esc(sectionCaption) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div></section>' : '')) +
+      (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div>' + (proseLead ? '<div class="lb-prose" id="lb-prose"></div>' : '') + '<p class="section-caption">' + esc(sectionCaption) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div></section>' : '')) +
       (tip ? '<aside class="takeaway" id="lb-takeaway">' + icon('bulb', 'takeaway-icon') + '<div><b>' + esc(tipLabel) + '</b><div id="lb-takeaway-body"></div></div></aside>' : '') +
       '<div id="lb-quiz-slot"></div>' +
       '<div class="lesson-footer"><div class="footer-status"><button type="button" class="lb-prev" id="reader-prev"' + (ctx.atStart ? ' disabled' : '') + '>' + esc(ctx.prevLabel || '') + '</button><strong id="lb-status">' + esc(ctx.passed(ctx.index) ? ctx.nextLabel : ctx.lockedLabel) + '</strong></div>' +
@@ -717,7 +728,9 @@
     paintTheme(root);
 
     var proseHost = root.querySelector('#lb-prose');
-    if (proseHost && plainIntro && cards[0] && cards[0].nodes) {
+    if (proseHost && proseLead && proseLead.length) {
+      proseLead.forEach(function (block) { proseHost.appendChild(block.el); });
+    } else if (proseHost && plainIntro && cards[0] && cards[0].nodes) {
       cards[0].nodes.forEach(function (block) { proseHost.appendChild(block.el); });
     }
     var tabsHost = root.querySelector('#lb-tabs');

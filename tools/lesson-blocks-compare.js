@@ -85,7 +85,7 @@ lines.push('Every other chapter 01 lesson keeps its original text, in the same t
 lines.push('');
 lines.push('A short 介绍 (one or two ordinary paragraphs, with no list, table, or resource links) is continuous prose under the 介绍 heading. BTC 的起源 keeps four named tab cards. The three demo lessons keep their four approved tabs. A risk paragraph stays in the takeaway. The joined text matches the original.');
 lines.push('');
-lines.push('Chapter 02 uses the same shell. Lesson wording is unchanged except `#/c/02/4`, which keeps its hero, venue sentence, and quiz, drops the chapter 05 pointer, and includes the chapter 05 CEX/DEX explanation. A table plus one short note stays together as prose under 介绍. A lesson is split into tabs only when several complete paragraphs remain after the hero. `#/c/02/4` uses four short topic cards, and the joined card text matches that lesson source.');
+lines.push('Chapter 02 uses the same shell. Lesson wording is unchanged except `#/c/02/4`, which keeps its hero, venue sentence, and quiz, drops the chapter 05 pointer, and includes the chapter 05 CEX/DEX explanation. A table plus one short note stays together as prose under 介绍. A lesson is split into tabs only when several complete paragraphs remain after the hero. `#/c/02/4` keeps its two short opening paragraphs as plain prose under 介绍, then two cards named CEX and DEX. The joined on-page text matches that lesson source.');
 lines.push('');
 let failed = 0;
 langs.forEach(function (pair) {
@@ -200,9 +200,8 @@ langs.forEach(function (pair) {
   const pieces = layoutPieces(blocks, lang);
   const built = cardsFromBlocks(blocks, lang);
   const labels = built.cards.map(function (card) { return card.heading; });
-  const want = lang === 'en'
-    ? ['How they differ', 'CEX', 'DEX', 'Centralized parts']
-    : ['有什么不同', 'CEX', 'DEX', '中心化环节'];
+  const want = ['CEX', 'DEX'];
+  const proseOk = built.prose && built.prose.length === 2;
   let textOk = true;
   const by = {};
   pieces.forEach(function (piece) {
@@ -216,9 +215,9 @@ langs.forEach(function (pair) {
   const covered = norm(blocks.map(function (block) { return block.text; }).join(''));
   const whole = norm(textOf(section ? section.html : ''));
   const labelsOk = labels.join('|') === want.join('|');
-  const ok = textOk && covered === whole && labelsOk && !built.plain;
+  const ok = textOk && covered === whole && labelsOk && proseOk && !built.plain;
   if (!ok) failed++;
-  lines.push((lang === 'zh' ? '中文' : 'English') + ': ' + (ok ? 'joined text matches the lesson source. Cards: ' + labels.join(' / ') : 'DIFF'));
+  lines.push((lang === 'zh' ? '中文' : 'English') + ': ' + (ok ? 'two opening paragraphs are plain 介绍. Cards: ' + labels.join(' / ') + '. Joined text matches the lesson source.' : 'DIFF'));
 });
 lines.push('');
 lines.push('## Automated check');
