@@ -119,41 +119,124 @@
     return cut;
   }
 
-  /* One role card per sentence, in the demo's order: heading, explanation, example line.
-     A risk paragraph is the takeaway. An 例如 sentence hangs on the previous card. */
+  function blockText(group) {
+    return group.map(function (block) { return block.text || ''; }).join('\n');
+  }
+
+  function isListBlock(block) {
+    var tag = String(block.tag || '').toUpperCase();
+    var cls = String(block.className || '');
+    return tag === 'UL' || tag === 'OL' || tag === 'TABLE' || cls.indexOf('table-wrap') >= 0;
+  }
+
+  /* Keep original paragraphs whole. Link intros stay with the list that follows.
+     More than four groups collapse by a few markers that are already in the text
+     (white paper, genesis block, issuance cap, the link list). Anything still
+     over four becomes one 介绍 block. Titles are never a cut-off sentence. */
+  function groupIntro(intro) {
+    var groups = [];
+    var i;
+    for (i = 0; i < intro.length; i++) {
+      var block = intro[i];
+      var next = intro[i + 1];
+      var linkIntro = /白皮书原文|white paper\?|Want to read the white paper/i.test(block.text || '');
+      if (linkIntro && next && isListBlock(next)) {
+        groups.push([block, next]);
+        i++;
+        continue;
+      }
+      groups.push([block]);
+    }
+    if (groups.length <= 4) return groups;
+    var story = [];
+    var genesis = null;
+    var supply = null;
+    var links = null;
+    groups.forEach(function (group) {
+      var text = blockText(group);
+      var hasList = group.some(isListBlock);
+      if ((hasList || /白皮书原文|Want to read the white paper|white paper\?/i.test(text)) && !links) {
+        links = group;
+        return;
+      }
+      if (/发行总量|issuance cap/i.test(text) && !supply) {
+        supply = group;
+        return;
+      }
+      if (/创世区块|genesis block/i.test(text) && !genesis) {
+        genesis = group;
+        return;
+      }
+      story = story.concat(group);
+    });
+    var folded = [];
+    if (story.length) folded.push(story);
+    if (genesis) folded.push(genesis);
+    if (supply) folded.push(supply);
+    if (links) folded.push(links);
+    if (!folded.length || folded.length > 4) {
+      return [intro.slice()];
+    }
+    return folded;
+  }
+
+  function titleFor(group, lang, total) {
+    var text = blockText(group);
+    var hasList = group.some(isListBlock);
+    if (hasList || /白皮书原文|Want to read the white paper/i.test(text)) {
+      return { label: lang === 'en' ? 'The white paper' : '白皮书原文', nodes: group };
+    }
+    if (/发行总量|issuance cap/i.test(text)) {
+      return { label: lang === 'en' ? 'The issuance cap' : '发行总量', nodes: group };
+    }
+    if (/创世区块|genesis block/i.test(text)) {
+      return { label: lang === 'en' ? 'The genesis block' : '创世区块', nodes: group };
+    }
+    if (group.length > 1 && /白皮书|white paper/i.test(text)) {
+      return { label: lang === 'en' ? 'The Bitcoin white paper' : '比特币白皮书', nodes: group };
+    }
+    if (group.length === 1 && !blockIsRich(group[0]) && String(group[0].tag || '').toUpperCase() === 'P') {
+      var sens = splitSentences(group[0].text, lang);
+      if (sens.length) return { sentence: sens[0], rest: sens.slice(1), index: group[0].index };
+    }
+    return { label: label('intro', lang), nodes: group };
+  }
+
   function cardsFromBlocks(blocks, lang) {
     var where = plan(blocks);
-    var cards = [];
     var tip = null;
+    var intro = [];
     blocks.forEach(function (block, index) {
+      block.index = index;
       var slot = where[index];
-      if (slot === 'hero' || slot === 'quiz') return;
-      var kind = kindOf(block.tag, block.className, block.text);
-      if (slot === 'takeaway') {
-        tip = { index: index, kind: 'risk', text: block.text || '' };
-        return;
+      if (slot === 'takeaway') tip = { index: index, kind: 'risk', text: block.text || '' };
+      else if (slot === 'tab') intro.push(block);
+    });
+    var groups = groupIntro(intro);
+    var cards = groups.map(function (group) {
+      var titled = titleFor(group, lang, groups.length);
+      if (titled.sentence) {
+        return {
+          kind: 'intro',
+          heading: titled.sentence,
+          tabLabel: titled.sentence,
+          rest: titled.rest,
+          sourceIndex: titled.index,
+          countHeading: true
+        };
       }
-      if (blockIsRich(block)) {
-        cards.push({ index: index, kind: kind, rich: true, heading: '', body: '', example: '', tabFrom: block.text || '' });
-        return;
-      }
-      splitSentences(block.text, lang).forEach(function (sentence) {
-        if (isExampleSentence(sentence) && cards.length && !cards[cards.length - 1].rich && !cards[cards.length - 1].example) {
-          cards[cards.length - 1].example = sentence;
-          cards[cards.length - 1].exampleIndex = index;
-          return;
-        }
-        var claim = splitClaim(sentence, lang);
-        cards.push({
-          index: index,
-          kind: kind,
-          rich: false,
-          heading: claim.title,
-          body: claim.body,
-          example: '',
-          tabFrom: sentence
-        });
+      var kind = 'intro';
+      group.forEach(function (block) {
+        var nextKind = kindOf(block.tag, block.className, block.text);
+        if (nextKind === 'diagram' || nextKind === 'example') kind = nextKind;
       });
+      return {
+        kind: kind,
+        heading: titled.label,
+        tabLabel: titled.label,
+        nodes: titled.nodes,
+        countHeading: false
+      };
     });
     return { cards: cards, tip: tip };
   }
@@ -169,13 +252,18 @@
     });
     if (built.tip) pieces.push({ index: built.tip.index, slot: 'takeaway', role: 'tip', text: built.tip.text });
     built.cards.forEach(function (card) {
-      if (card.rich) {
-        pieces.push({ index: card.index, slot: 'tab', role: 'body', text: blocks[card.index].text || '' });
+      if (card.nodes) {
+        card.nodes.forEach(function (block) {
+          pieces.push({ index: block.index, slot: 'tab', role: 'body', text: block.text || '' });
+        });
         return;
       }
-      if (card.heading) pieces.push({ index: card.index, slot: 'tab', role: 'title', text: card.heading });
-      if (card.body) pieces.push({ index: card.index, slot: 'tab', role: 'text', text: card.body });
-      if (card.example) pieces.push({ index: card.exampleIndex != null ? card.exampleIndex : card.index, slot: 'tab', role: 'example', text: card.example });
+      if (card.countHeading && card.heading) {
+        pieces.push({ index: card.sourceIndex, slot: 'tab', role: 'title', text: card.heading });
+      }
+      (card.rest || []).forEach(function (sentence) {
+        pieces.push({ index: card.sourceIndex, slot: 'tab', role: 'text', text: sentence });
+      });
     });
     return pieces;
   }
@@ -481,7 +569,7 @@
       '<span class="listen-live" id="listen-live" hidden><button type="button" class="pill" id="listen-stop">' + esc(ctx.stopLabel || '停止') + '</button></span>' +
       '<button type="button" class="pill" id="lb-save" aria-pressed="' + (savedOn ? 'true' : 'false') + '">' + icon('bookmark') + '<span>' + esc(savedOn ? pack.saved : pack.save) + '</span></button></div></div>' +
       '<div class="hero-art" aria-hidden="true">' + art(artType) + '</div></section>' +
-      (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><p class="section-caption">' + esc(sectionCaption) + '</p><div class="role-tabs" id="lb-tabs" role="tablist"></div><div id="lb-panels"></div></section>' : '') +
+      (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><p class="section-caption">' + esc(sectionCaption) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div></section>' : '') +
       (tip ? '<aside class="takeaway" id="lb-takeaway">' + icon('bulb', 'takeaway-icon') + '<div><b>' + esc(tipLabel) + '</b><div id="lb-takeaway-body"></div></div></aside>' : '') +
       '<div id="lb-quiz-slot"></div>' +
       '<div class="lesson-footer"><div class="footer-status"><button type="button" class="lb-prev" id="reader-prev"' + (ctx.atStart ? ' disabled' : '') + '>' + esc(ctx.prevLabel || '') + '</button><strong id="lb-status">' + esc(ctx.passed(ctx.index) ? ctx.nextLabel : ctx.lockedLabel) + '</strong></div>' +
@@ -526,11 +614,17 @@
         panel.setAttribute('aria-labelledby', btn.id);
         var copy = document.createElement('div');
         copy.className = 'role-copy';
-        if (card.rich) {
+        if (card.nodes && card.nodes.length) {
+          card.nodes.forEach(function (block) { copy.appendChild(block.el); });
+        } else if (card.rich) {
           copy.appendChild(described[card.index].el);
         } else {
           var para = document.createElement('p');
           if (card.body) para.appendChild(document.createTextNode(card.body));
+          (card.rest || []).forEach(function (sentence, sentenceIndex) {
+            if (sentenceIndex || card.body) para.appendChild(document.createElement('br'));
+            para.appendChild(document.createTextNode(sentence));
+          });
           if (card.example) {
             var ex = document.createElement('span');
             ex.className = 'detail-example';
@@ -637,6 +731,7 @@
     kindOf: kindOf,
     label: label,
     plan: plan,
+    cardsFromBlocks: cardsFromBlocks,
     layoutPieces: layoutPieces,
     render: render,
     sync: sync,

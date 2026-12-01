@@ -11,6 +11,7 @@ const kindOf = window.LESSON_BLOCKS.kindOf;
 const label = window.LESSON_BLOCKS.label;
 const plan = window.LESSON_BLOCKS.plan;
 const layoutPieces = window.LESSON_BLOCKS.layoutPieces;
+const cardsFromBlocks = window.LESSON_BLOCKS.cardsFromBlocks;
 
 function decode(s) {
   return s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
@@ -82,7 +83,7 @@ lines.push('- `#/c/01/9` 钱包是什么？ This replaced the old section 一张
 lines.push('');
 lines.push('Every other chapter 01 lesson keeps its original text, in the same tab layout. Those lessons are `#/c/01/2`, `#/c/01/3`, `#/c/01/4`, `#/c/01/5`, `#/c/01/6`, `#/c/01/7`, `#/c/01/8`, and `#/c/01/10`.');
 lines.push('');
-lines.push('For a kept lesson, each sentence is a card: a comma splits the heading from the explanation, an 例如 / for example sentence hangs on the previous card, and a risk paragraph is the takeaway. The joined text matches the original. Demo lessons are listed from the demo payload instead.');
+lines.push('A kept lesson’s 介绍 grid has 1 to 4 blocks. A block is a whole paragraph, or a few whole paragraphs that belong to one idea (the white paper, the genesis block, the issuance cap, or the white-paper links). The card title is a complete name or a complete first sentence, never a cut-off prefix. A risk paragraph stays in the takeaway. The joined text matches the original. Demo lessons are listed from the demo payload instead, and each has 4 tabs.');
 lines.push('');
 let failed = 0;
 langs.forEach(function (pair) {
@@ -143,8 +144,15 @@ langs.forEach(function (pair) {
     if (!ok) failed++;
     lines.push('### ' + (index) + '. ' + section.title + (ok ? ' — match' : ' — DIFF'));
     lines.push('');
+    const introCards = cardsFromBlocks(blocks, lang).cards;
     lines.push('Route: `#/c/01/' + index + '`');
     lines.push('');
+    lines.push('介绍 blocks: ' + introCards.length + (introCards.length >= 1 && introCards.length <= 4 ? '' : ' — OUT OF RANGE'));
+    introCards.forEach(function (card, cardIndex) {
+      lines.push((cardIndex + 1) + '. ' + card.heading);
+    });
+    lines.push('');
+    if (introCards.length < 1 || introCards.length > 4) failed++;
     placed.forEach(function (item) {
       const roleName = {
         hero: lang === 'en' ? 'Hero lead' : '标题下导语',
