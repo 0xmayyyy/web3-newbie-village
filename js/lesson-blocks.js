@@ -209,7 +209,8 @@
     return true;
   }
 
-  /* One or two ordinary paragraphs do not need tabs. */
+  /* One or two ordinary paragraphs do not need tabs.
+     A table plus one following short paragraph also stays together as prose. */
   function isShortProse(groups) {
     if (!groups.length || groups.length > 2) return false;
     var i;
@@ -217,6 +218,23 @@
       if (groups[i].length !== 1 || !isOrdinaryParagraph(groups[i][0])) return false;
     }
     return true;
+  }
+
+  function isOneParagraph(groups) {
+    return groups.length === 1 && groups[0].length === 1 && String(groups[0][0].tag || '').toUpperCase() === 'P';
+  }
+
+  function isTableWithNote(groups) {
+    if (groups.length < 1 || groups.length > 2) return false;
+    var lists = 0;
+    var paras = 0;
+    var i;
+    for (i = 0; i < groups.length; i++) {
+      if (groups[i].length === 1 && isListBlock(groups[i][0])) lists++;
+      else if (groups[i].length === 1 && isOrdinaryParagraph(groups[i][0])) paras++;
+      else return false;
+    }
+    return lists === 1 && paras <= 1;
   }
 
   function cardsFromBlocks(blocks, lang) {
@@ -230,7 +248,7 @@
       else if (slot === 'tab') intro.push(block);
     });
     var groups = groupIntro(intro);
-    if (isShortProse(groups)) {
+    if (isShortProse(groups) || isTableWithNote(groups) || isOneParagraph(groups)) {
       return {
         cards: [{
           kind: 'intro',
@@ -324,7 +342,7 @@
       quizBadge: en ? 'Checked as soon as you answer' : '一点就对答案',
       progress: function (n, m) { return en ? 'Finished ' + n + ' / ' + m + ' lessons' : '已完成 ' + n + ' / ' + m + ' 节'; },
       minutes: function (n) { return en ? 'About ' + n + ' min' : '约 ' + n + ' 分钟'; },
-      eyebrow: function (n) { return 'CHAPTER 01 · LESSON ' + n; },
+      eyebrow: function (n, chapterId) { return 'CHAPTER ' + (chapterId || '01') + ' · LESSON ' + n; },
       nav: en ? 'Main' : '主导航',
       lessons: en ? 'Lessons' : '课程目录'
     };
@@ -442,7 +460,7 @@
     button.setAttribute('aria-label', day ? pack.toNight : pack.toDay);
   }
 
-  function bookKey(index) { return '01-' + index; }
+  function bookKey(index, chapterId) { return (chapterId || '01') + '-' + index; }
   function readBooks() {
     try {
       var raw = JSON.parse(localStorage.getItem('w3nv-lb-bookmarks') || '[]');
@@ -455,7 +473,7 @@
     var pack = root._lb && root._lb.pack;
     var index = root._lb && root._lb.index;
     if (!btn || !pack) return;
-    var on = readBooks().indexOf(bookKey(index)) >= 0;
+    var on = readBooks().indexOf(bookKey(index, root._lb && root._lb.chapterId)) >= 0;
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     var span = btn.querySelector('span');
     if (span) span.textContent = on ? pack.saved : pack.save;
@@ -594,7 +612,7 @@
       plainIntro = false;
       if (quiz && packDemo.quizBadge) quiz.setAttribute('data-badge', packDemo.quizBadge);
     }
-    var savedOn = readBooks().indexOf(bookKey(ctx.index)) >= 0;
+    var savedOn = readBooks().indexOf(bookKey(ctx.index, ctx.chapterId)) >= 0;
     var listen = (ctx.listen || '听这节').replace(/^🔊\s*/, '');
     var rows = ctx.sections.map(function (item) {
       var passed = ctx.passed(item.i);
@@ -629,12 +647,12 @@
       '<div class="course-sub">' + esc(ctx.planetSub || '') + '</div>' +
       '<div class="progress-line"><span id="lb-progress" style="width:' + pct + '%"></span></div>' +
       '<div class="progress-caption"><span id="lb-progress-text">' + esc(pack.progress(passedN, ctx.total)) + '</span><span id="lb-progress-percent">' + pct + '%</span></div>' +
-      '<div class="chapter"><span>01</span>' + esc(ctx.chapterTitle || '') + '</div>' +
+      '<div class="chapter"><span>' + esc(ctx.chapterId || '01') + '</span>' + esc(ctx.chapterTitle || '') + '</div>' +
       '<ol class="lesson-list">' + rows + '</ol>' +
       '<div class="sidebar-bottom"><div class="sidebar-note"><p>' + esc(ctx.tip || '') + '</p></div></div></aside>' +
       '<main class="content-wrap"><div class="content reading" id="reader-prose">' +
       '<div class="breadcrumb"><a href="#/">' + esc(pack.universe) + '</a><i>/</i><span>' + esc(ctx.planetName || '') + '</span><i>/</i><span>' + esc(crumbText) + '</span></div>' +
-      '<div class="lesson-meta"><span class="eyebrow">' + esc(pack.eyebrow(lessonNo)) + '</span><span class="duration">' + icon('clock') + '<span>' + esc(shownMinutes) + '</span></span></div>' +
+      '<div class="lesson-meta"><span class="eyebrow">' + esc(pack.eyebrow(lessonNo, ctx.chapterId)) + '</span><span class="duration">' + icon('clock') + '<span>' + esc(shownMinutes) + '</span></span></div>' +
       '<section class="hero" aria-labelledby="lb-title"><div class="hero-copy"><h1 id="lb-title">' + (headlineHtml || headline(ctx.title || '', esc)) + '</h1>' +
       '<p>' + esc(lead ? lead.textContent.replace(/\s+/g, ' ').trim() : '') + '</p>' +
       '<div class="hero-tools"><button type="button" class="pill" id="listen-toggle" aria-pressed="false">' + icon('sound') + '<span>' + esc(listen) + '</span></button>' +
@@ -656,7 +674,8 @@
       passed: ctx.passed,
       canEnter: ctx.canEnter,
       nextLabel: ctx.nextLabel,
-      lockedLabel: ctx.lockedLabel
+      lockedLabel: ctx.lockedLabel,
+      chapterId: ctx.chapterId || '01'
     };
     current = root._lb;
     paintTheme(root);
@@ -771,7 +790,7 @@
       btn.addEventListener('click', function () {
         if (btn.disabled) return;
         menu(false);
-        location.hash = '#/c/01/' + btn.getAttribute('data-sec');
+        location.hash = '#/c/' + (ctx.chapterId || '01') + '/' + btn.getAttribute('data-sec');
       });
     });
     var themeBtn = root.querySelector('#lb-mode');
@@ -793,7 +812,7 @@
     var save = root.querySelector('#lb-save');
     if (save) save.addEventListener('click', function () {
       var list = readBooks();
-      var key = bookKey(ctx.index);
+      var key = bookKey(ctx.index, ctx.chapterId);
       var at = list.indexOf(key);
       if (at >= 0) list.splice(at, 1);
       else list.push(key);

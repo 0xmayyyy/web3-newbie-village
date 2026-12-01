@@ -91,6 +91,8 @@ body.is-lb main { max-width: none; margin: 0; padding: 0; }
 .lb-root table { width: 100%; border-collapse: collapse; background: #171622; color: #f0eef7; font-size: 15px; }
 .lb-root th,
 .lb-root td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.lb-root th { background: #241f33; color: #f0eef7; font-weight: 650; white-space: normal; }
+.lb-root[data-mode=day] th { background: #f4efe8; color: #2c2438; }
 .lb-root .quiz h3 { margin: 0; font-size: inherit; letter-spacing: 0; color: inherit; font-weight: inherit; }
 .lb-root .option { appearance: none; -webkit-appearance: none; cursor: pointer; }
 .lb-root .feedback { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 8px; font-size: 16px; line-height: 1.7; }
@@ -144,6 +146,7 @@ body.is-lb main { max-width: none; margin: 0; padding: 0; }
 .lb-root .role-tab { white-space: normal; height: auto; line-height: 1.35; }
 .lb-root .lb-prose { margin: 8px 0 0 17px; }
 .lb-root .lb-prose p { margin: 0 0 16px; font-size: 16px; line-height: 1.9; color: #bcb6c9; }
+.lb-root .lb-prose a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .lb-root[data-mode=day] .lb-prose p { color: #2c2438; font-size: 17px; line-height: 1.9; }
 .lb-root .mesh-art { width: 100%; height: 100%; display: grid; place-items: center; }
 .lb-root .mesh-svg { width: min(100%, 280px); height: 200px; }

@@ -85,6 +85,8 @@ lines.push('Every other chapter 01 lesson keeps its original text, in the same t
 lines.push('');
 lines.push('A short 介绍 (one or two ordinary paragraphs, with no list, table, or resource links) is continuous prose under the 介绍 heading. BTC 的起源 keeps four named tab cards. The three demo lessons keep their four approved tabs. A risk paragraph stays in the takeaway. The joined text matches the original.');
 lines.push('');
+lines.push('Chapter 02 uses the same shell. Its lesson wording is unchanged. A table plus one short note stays together as prose under 介绍. A lesson is split into tabs only when several complete paragraphs remain after the hero.');
+lines.push('');
 let failed = 0;
 langs.forEach(function (pair) {
   const lang = pair[0];

@@ -1332,7 +1332,7 @@
     var cur = visible[pos];
     var ids = readerChapterIds(planetIndex, id);
     var glossary = id === '13' && sec == null;
-    var blockLesson = id === '01';
+    var blockLesson = id === '01' || id === '02';
     var highlight = glossary || blockLesson ? '' : firstExcerpt(cur.s.text || '');
     document.title = t('title.ch', { id: c.id, title: c.title });
     if (glossary) {
@@ -1354,6 +1354,7 @@
         pos: pos,
         total: visible.length,
         sections: visible.map(function (item) { return { i: item.i, title: item.s.title }; }),
+        chapterId: c.id,
         chapterTitle: c.title,
         planetName: t('atlas.entry.name'),
         planetSub: t('atlas.entry.sub'),
