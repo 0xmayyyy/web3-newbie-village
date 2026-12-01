@@ -1504,7 +1504,7 @@ GoPlus 可以帮助检查代币、授权，以及一部分链上风险。
 它更省事，也会把合约漏洞或恶意权限的损失放大。
 先看清权限范围，再按自己需要的数量授权。
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="答对了。方便的代价是额度很大。对方或有漏洞的合约，可能用掉远超这一次的数量。" data-bad="答错了。无限授权不是没有风险，也不会自动撤销。它允许对方使用很大的额度。"><h3>想一想</h3><p>无限授权和每次按数量批准，主要差别是什么？</p><button type="button" class="option" data-answer="a">A. 只是少点一次，没有额外风险</button><button type="button" class="option" data-answer="b">B. 无限授权会在当天自动撤销</button><button type="button" class="option" data-answer="c" data-note="这不是这道题要选的。回到题目里的说法再看一次。">C. 无限授权只能用一次</button><button type="button" class="option" data-answer="d">D. 少一次批准，但对方可能用掉很大的额度</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="d" data-ok="答对了。无限授权风险更大，容易让黑客转走所有资产。" data-bad="答错了。无限授权不是没有风险，也不会自动撤销。它允许对方使用很大的额度。"><h3>想一想</h3><p>无限授权和每次按数量批准，主要差别是什么？</p><button type="button" class="option" data-answer="a">A. 只是少点一次，没有额外风险</button><button type="button" class="option" data-answer="b">B. 无限授权会在当天自动撤销</button><button type="button" class="option" data-answer="c" data-note="这不是这道题要选的。回到题目里的说法再看一次。">C. 无限授权只能用一次</button><button type="button" class="option" data-answer="d">D. 少一次批准，但对方可能用掉很大的额度</button><div class="feedback"></div></div>
 
 ## 常见骗局
 

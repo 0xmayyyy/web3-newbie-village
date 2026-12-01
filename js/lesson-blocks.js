@@ -535,6 +535,9 @@
     var before = title.slice(0, at);
     var after = title.slice(at + best.length);
     var em = '<em>' + esc(best) + '</em>';
+    var prev = at > 0 ? title.charAt(at - 1) : '';
+    var joined = /[\u3400-\u9FFF\uF900-\uFAFF]/.test(prev) || /[A-Za-z0-9]/.test(prev);
+    if (joined) return esc(before) + em + esc(after);
     if (!before.trim()) return em + (after ? '<br>' + esc(after) : '');
     return esc(before) + '<br>' + em + esc(after);
   }

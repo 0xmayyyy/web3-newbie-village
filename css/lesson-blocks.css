@@ -61,6 +61,7 @@ body.is-lb main { max-width: none; margin: 0; padding: 0; }
   word-break: keep-all;
   line-break: strict;
   overflow-wrap: normal;
+  hyphens: none;
 }
 .lb-root .hero p {
   margin: 0;
