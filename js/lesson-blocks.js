@@ -531,11 +531,7 @@
       best = key;
       at = i;
     });
-    if (!best) {
-      var plain = title.replace(/[？?！!。.]/g, '');
-      best = plain.slice(0, Math.min(4, plain.length)) || title;
-      at = title.indexOf(best);
-    }
+    if (!best) return esc(title);
     var before = title.slice(0, at);
     var after = title.slice(at + best.length);
     var em = '<em>' + esc(best) + '</em>';
