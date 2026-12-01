@@ -269,7 +269,116 @@
     return lists === 1 && paras <= 1;
   }
 
-  function cardsFromBlocks(blocks, lang) {
+  function namedSplit(groups, lang) {
+    if (!groups || groups.length < 2 || groups.length > 4) return false;
+    var i;
+    for (i = 0; i < groups.length; i++) {
+      var titled = titleFor(groups[i], lang, groups.length);
+      if (!labelFits(groups[i], titled)) return false;
+    }
+    return true;
+  }
+
+  function labelFits(group, titled) {
+    if (!titled || titled.sentence || !titled.label) return false;
+    var text = blockText(group);
+    var name = titled.label;
+    if (name === '比特币白皮书' || name === 'The Bitcoin white paper') return group.length > 1 && /白皮书|white paper/i.test(text);
+    if (name === '创世区块' || name === 'The genesis block') return /创世区块|genesis block/i.test(text);
+    if (name === '发行总量' || name === 'The issuance cap') return /发行总量|issuance cap/i.test(text);
+    if (name === '白皮书原文' || name === 'The white paper') return /白皮书原文|Want to read the white paper|bitcoin\.org/i.test(text);
+    if (name === '发行与认购' || name === 'Issuance and subscription') return group.length === 1 && /首次发行|first issuance/i.test(text);
+    if (name === '教学例子' || name === 'Teaching example') return group.length === 1 && /教学虚构|Fictional teaching example/i.test(text);
+    if (name === '早期风险' || name === 'Early-stage risk') return group.length === 1 && /早期参与|Early participation/i.test(text);
+    return false;
+  }
+
+  /* Later chapters: whole paragraphs, 2–4 short names. Trailing labs and tools stay outside the cards. */
+  var MANUAL = {
+    '03/0': [['意思', 'Meaning', 2], ['教学例子', 'Teaching example', 1], ['容易搞错', 'Easy to mix up', 1]],
+    '03/1': [['市值', 'Market cap', 3], ['FDV', 'FDV', 1], ['容易搞错', 'Easy to mix up', 1]],
+    '03/2': [['占比', 'Your share', 1], ['三个量', 'Three amounts', 2], ['增发解锁', 'Issuance and unlocks', 1], ['要查清', 'What to check', 1]],
+    '03/3': [['两回事', 'Not the same', 2], ['教学例子', 'Teaching example', 1], ['刷量', 'Wash volume', 1]],
+    '03/4': [['价差', 'The spread', 1], ['价格影响', 'Price impact', 1], ['滑点', 'Slippage', 1], ['教学例子', 'Teaching example', 1]],
+    '03/5': [['每一步', 'Each step', 2], ['提现费', 'Withdrawal fee', 1], ['算一笔', 'A sample sum', 3]],
+    '03/6': [['回本', 'Getting back', 2], ['公式', 'The formula', 3], ['教学例子', 'Teaching example', 1]],
+    '03/7': [['买什么', 'What you buy', 2], ['花多少', 'What you pay', 1], ['能不能退', 'Can you exit', 1], ['最坏', 'Worst case', 2]],
+    '04/0': [['入金出金', 'In and out', 2], ['三种位置', 'Three places', 2], ['教学例子', 'Teaching example', 1], ['别踩坑', 'Pitfalls', 1]],
+    '04/1': [['不是一家', 'Not one company', 2], ['教学例子', 'Teaching example', 1], ['别踩坑', 'Pitfalls', 1]],
+    '04/2': [['先保管', 'Lock it first', 1], ['设置顺序', 'The order', 2], ['教学例子', 'Teaching example', 1], ['别踩坑', 'Pitfalls', 1]],
+    '04/3': [['看到手', 'What you receive', 2], ['教学例子', 'Teaching example', 3], ['充值网络', 'Deposit network', 1]],
+    '04/4': [['截图不够', 'Screenshots', 2], ['操作顺序', 'The order', 2], ['别踩坑', 'Pitfalls', 1]],
+    '04/5': [['先看懂', 'Learn the flow', 1], ['下单步骤', 'The steps', 2], ['教学例子', 'Teaching example', 1], ['别踩坑', 'Pitfalls', 1]],
+    '04/6': [['三件事', 'Three actions', 4], ['教学例子', 'Teaching example', 1], ['别踩坑', 'Pitfalls', 2]],
+    '04/7': [['余额在哪', 'Where it sits', 2], ['几个账户', 'The accounts', 3], ['教学例子', 'Teaching example', 1], ['别踩坑', 'Pitfalls', 1]],
+    '05/1': [['CEX', 'CEX', 1], ['DEX', 'DEX', 1], ['中心化环节', 'Centralized parts', 1]],
+    '05/5': [['是什么', 'What it is', 1], ['真实案例', 'A real case', 1]],
+    '06/2': [['四价', 'Four prices', 1], ['别只看色', 'Not just color', 1], ['教学例子', 'Teaching example', 1]],
+    '07/0': [['杠杆', 'Leverage', 1], ['合约', 'Contracts', 1], ['教学例子', 'Teaching example', 1]],
+    '07/2': [['保证金', 'Margin', 1], ['影响范围', 'What is at risk', 1], ['教学例子', 'Teaching example', 1]],
+    '07/3': [['爆仓', 'Liquidation', 1], ['触发价', 'The trigger', 1], ['没有公式', 'No shortcut', 1], ['教学例子', 'Teaching example', 1]],
+    '07/5': [['风险预算', 'Risk budget', 3], ['怎么算', 'The calculation', 5], ['杠杆', 'Leverage', 2], ['教学例子', 'Teaching example', 1]],
+    '07/6': [['量与位', 'Volume and levels', 1], ['不够', 'Not enough', 1], ['常见指标', 'Common indicators', 1]],
+    '08/0': [['是什么', 'What it is', 1], ['恢复方式', 'Recovery', 1], ['教学例子', 'Teaching example', 1]],
+    '08/1': [['三样东西', 'Three secrets', 1], ['密码', 'The password', 1], ['教学例子', 'Teaching example', 1]],
+    '08/2': [['两种分法', 'Two ways to sort', 1], ['硬件', 'Hardware', 1], ['教学例子', 'Teaching example', 1]],
+    '08/4': [['是什么', 'What it is', 4], ['和交易所', 'Versus the exchange', 2], ['怎么开始', 'How to start', 3], ['资料', 'Sources', 1]],
+    '08/5': [['先学会', 'Learn first', 1], ['小额', 'Small amounts', 1], ['长期存放', 'Long-term holding', 1], ['不是保险箱', 'Not a safe', 1]],
+    '09/0': [['不外传', 'Do not share', 1], ['离线备份', 'Offline backup', 1], ['假客服', 'Fake support', 1]],
+    '09/2': [['连接', 'Connecting', 1], ['签名', 'Signing', 1], ['授权', 'Approval', 1], ['先停', 'Stop first', 2]],
+    '09/3': [['能查什么', 'What it checks', 1], ['官网', 'The site', 1], ['扩展', 'The extension', 1], ['只是辅助', 'Only a helper', 1]],
+    '09/7': [['黑U', 'Dirty funds', 2], ['杀猪盘', 'Romance scams', 2], ['跑分', 'Mule accounts', 2]],
+    '09/8': [['别复制', 'Do not copy', 1], ['清应用', 'Clean the device', 1], ['清空不够', 'Not undone', 1], ['地址被换', 'Swapped addresses', 1]],
+    '10/1': [['四项检查', 'Four checks', 1], ['真实案例', 'A real case', 1], ['还要看', 'Also check', 1]],
+    '10/2': [['选对网络', 'Match the network', 3], ['教学例子', 'Teaching example', 1]],
+    '10/4': [['路费', 'The fee', 3], ['教学例子', 'Teaching example', 1]],
+    '10/5': [['怎么查', 'How to look', 1], ['两件事', 'Two statuses', 1], ['教学例子', 'Teaching example', 1]],
+    '10/6': [['是什么', 'What it is', 1], ['先授权', 'Approve first', 1], ['教学例子', 'Teaching example', 1]],
+    '10/7': [['是什么', 'What it is', 1], ['要检查', 'What to check', 1], ['教学例子', 'Teaching example', 1]],
+    '12/0': [['先有钱包', 'Start with a wallet', 1], ['币安钱包', 'Binance Wallet', 4]],
+    '12/4': [['原生质押', 'Native staking', 1], ['平台理财', 'Platform yield', 1], ['年化', 'The annual rate', 1]],
+    '12/8': [['涨和归零', 'Surge and zero', 1], ['不是彩票', 'Not a lottery', 1], ['一起算', 'Count both', 1]],
+    '12/9': [['是什么', 'What it is', 2], ['不一定赚', 'Not a sure gain', 1], ['先看清', 'Read the rules', 2]],
+    '17/0': [['案例', 'The case', 3], ['两个平台', 'Two platforms', 2], ['怎么判断', 'How to tell', 3], ['先确认', 'Confirm first', 2]],
+    '17/1': [['对照', 'Side by side', 1], ['三步', 'Three checks', 1], ['核心', 'The point', 1]],
+    '17/2': [['总览', 'The path', 1], ['确认平台', 'The platform', 4], ['核对信息', 'The details', 5], ['自检', 'The self-check', 7]],
+    '17/3': [['先留证', 'Save proof', 4], ['不能划走', 'Cannot seize', 3], ['链上难追', 'On-chain is hard', 2], ['转前核对', 'Check first', 5]]
+  };
+
+  function isChrome(block) {
+    var cls = String(block.className || '');
+    if (cls.indexOf('ch03-lab') >= 0 || cls.indexOf('tool-grid') >= 0) return true;
+    if (block.widget) return true;
+    if (block.el && block.el.getAttribute && block.el.getAttribute('data-widget')) return true;
+    if (/data-widget=/.test(block.raw || '')) return true;
+    return false;
+  }
+
+  function manualSplit(intro, lessonKey, lang) {
+    var spec = MANUAL[lessonKey];
+    if (!spec) return null;
+    var end = intro.length;
+    var chrome = [];
+    while (end > 0 && isChrome(intro[end - 1])) {
+      chrome.unshift(intro[end - 1]);
+      end--;
+    }
+    var body = intro.slice(0, end);
+    var need = 0;
+    var i;
+    for (i = 0; i < spec.length; i++) need += spec[i][2];
+    if (need !== body.length || spec.length < 2 || spec.length > 4) return null;
+    var cursor = 0;
+    var cards = spec.map(function (row) {
+      var nodes = body.slice(cursor, cursor + row[2]);
+      cursor += row[2];
+      var name = lang === 'en' ? row[1] : row[0];
+      return { kind: 'intro', heading: name, tabLabel: name, nodes: nodes, countHeading: false };
+    });
+    return { cards: cards, after: chrome };
+  }
+
+  function cardsFromBlocks(blocks, lang, lessonKey) {
     var where = plan(blocks);
     var tip = null;
     var intro = [];
@@ -279,6 +388,8 @@
       if (slot === 'takeaway') tip = { index: index, kind: 'risk', text: block.text || '' };
       else if (slot === 'tab') intro.push(block);
     });
+    var manual = manualSplit(intro, lessonKey, lang);
+    if (manual) return { cards: manual.cards, after: manual.after, tip: tip };
     var cexDex = splitCexDex(intro);
     if (cexDex) {
       return {
@@ -291,7 +402,8 @@
       };
     }
     var groups = groupIntro(intro);
-    if (isShortProse(groups) || isTableWithNote(groups) || isOneParagraph(groups)) {
+    if (!groups.length) return { cards: [], tip: tip };
+    if (isShortProse(groups) || isTableWithNote(groups) || isOneParagraph(groups) || !namedSplit(groups, lang)) {
       return {
         cards: [{
           kind: 'intro',
@@ -333,8 +445,8 @@
     return { cards: cards, tip: tip };
   }
 
-  function layoutPieces(blocks, lang) {
-    var built = cardsFromBlocks(blocks, lang);
+  function layoutPieces(blocks, lang, lessonKey) {
+    var built = cardsFromBlocks(blocks, lang, lessonKey);
     var where = plan(blocks);
     var pieces = [];
     blocks.forEach(function (block, index) {
@@ -345,6 +457,9 @@
     if (built.tip) pieces.push({ index: built.tip.index, slot: 'takeaway', role: 'tip', text: built.tip.text });
     (built.prose || []).forEach(function (block) {
       pieces.push({ index: block.index, slot: 'prose', role: 'body', text: block.text || '' });
+    });
+    (built.after || []).forEach(function (block) {
+      pieces.push({ index: block.index, slot: 'after', role: 'body', text: block.text || '' });
     });
     built.cards.forEach(function (card) {
       if (card.plain && card.nodes) {
@@ -416,14 +531,13 @@
       best = key;
       at = i;
     });
-    if (!best) {
-      var plain = title.replace(/[？?！!。.]/g, '');
-      best = plain.slice(0, Math.min(4, plain.length)) || title;
-      at = title.indexOf(best);
-    }
+    if (!best) return esc(title);
     var before = title.slice(0, at);
     var after = title.slice(at + best.length);
     var em = '<em>' + esc(best) + '</em>';
+    var prev = at > 0 ? title.charAt(at - 1) : '';
+    var joined = /[\u3400-\u9FFF\uF900-\uFAFF]/.test(prev) || /[A-Za-z0-9]/.test(prev);
+    if (joined) return esc(before) + em + esc(after);
     if (!before.trim()) return em + (after ? '<br>' + esc(after) : '');
     return esc(before) + '<br>' + em + esc(after);
   }
@@ -613,7 +727,7 @@
       return { tag: el.tagName, className: typeof el.className === 'string' ? el.className : '', text: el.textContent || '', el: el };
     });
     var where = plan(described);
-    var built = cardsFromBlocks(described, lang);
+    var built = cardsFromBlocks(described, lang, (ctx.chapterId || '') + '/' + ctx.index);
     var lead = null;
     var quiz = null;
     described.forEach(function (block, index) {
@@ -624,6 +738,7 @@
     var tip = built.tip;
     var plainIntro = !!built.plain;
     var proseLead = built.prose || null;
+    var afterNodes = built.after || null;
     var day = mode() === 'day';
     var artType = artForTitle(ctx.title) || ['planet', 'chain', 'wallet'][ctx.index % 3];
     var lessonNo = ('0' + (ctx.pos + 1)).slice(-2);
@@ -707,7 +822,7 @@
       '<span class="listen-live" id="listen-live" hidden><button type="button" class="pill" id="listen-stop">' + esc(ctx.stopLabel || '停止') + '</button></span>' +
       '<button type="button" class="pill" id="lb-save" aria-pressed="' + (savedOn ? 'true' : 'false') + '">' + icon('bookmark') + '<span>' + esc(savedOn ? pack.saved : pack.save) + '</span></button></div></div>' +
       '<div class="hero-art" aria-hidden="true">' + art(artType, lang) + '</div></section>' +
-      (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div>' + (proseLead ? '<div class="lb-prose" id="lb-prose"></div>' : '') + '<p class="section-caption">' + esc(sectionCaption) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div></section>' : '')) +
+      (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose course-reader" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div>' + (proseLead ? '<div class="lb-prose course-reader" id="lb-prose"></div>' : '') + '<p class="section-caption">' + esc(sectionCaption) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div>' + (afterNodes && afterNodes.length ? '<div class="lb-prose course-reader" id="lb-after"></div>' : '') + '</section>' : '')) +
       (tip ? '<aside class="takeaway" id="lb-takeaway">' + icon('bulb', 'takeaway-icon') + '<div><b>' + esc(tipLabel) + '</b><div id="lb-takeaway-body"></div></div></aside>' : '') +
       '<div id="lb-quiz-slot"></div>' +
       '<div class="lesson-footer"><div class="footer-status"><button type="button" class="lb-prev" id="reader-prev"' + (ctx.atStart ? ' disabled' : '') + '>' + esc(ctx.prevLabel || '') + '</button><strong id="lb-status">' + esc(ctx.passed(ctx.index) ? ctx.nextLabel : ctx.lockedLabel) + '</strong></div>' +
@@ -728,6 +843,10 @@
     current = root._lb;
     paintTheme(root);
 
+    var afterHost = root.querySelector('#lb-after');
+    if (afterHost && afterNodes && afterNodes.length) {
+      afterNodes.forEach(function (block) { afterHost.appendChild(block.el); });
+    }
     var proseHost = root.querySelector('#lb-prose');
     if (proseHost && proseLead && proseLead.length) {
       proseLead.forEach(function (block) { proseHost.appendChild(block.el); });
@@ -758,7 +877,7 @@
         panel.setAttribute('role', 'tabpanel');
         panel.setAttribute('aria-labelledby', btn.id);
         var copy = document.createElement('div');
-        copy.className = 'role-copy';
+        copy.className = 'role-copy course-reader';
         if (card.nodes && card.nodes.length) {
           card.nodes.forEach(function (block) { copy.appendChild(block.el); });
         } else if (card.rich) {

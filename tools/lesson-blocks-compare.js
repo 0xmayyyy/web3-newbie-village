@@ -89,6 +89,8 @@ lines.push('Chapter 02 uses the same shell. Lesson wording is unchanged except `
 lines.push('');
 lines.push('Chapter 13 uses the same shell as a preview. Both lessons keep the hero, then the short note and the full table together as plain prose under 介绍. No tab cards. The joined on-page text matches the lesson source.');
 lines.push('');
+lines.push('Chapters 03–12 and 14–17 use the same shell. A very short 介绍, or a table, tool list, calculator, or invite block with a short note, stays plain prose. Several complete paragraphs become 2–4 short topic cards. The original paragraph stays whole inside the card. Labs and tools stay on the page. The joined on-page text matches each lesson source.');
+lines.push('');
 let failed = 0;
 langs.forEach(function (pair) {
   const lang = pair[0];
@@ -254,6 +256,44 @@ langs.forEach(function (pair) {
     const ok = textOk && covered === whole && built.plain && hasTable && !built.prose;
     if (!ok) failed++;
     lines.push((lang === 'zh' ? '中文' : 'English') + ' #' + index + ' ' + section.title + ': ' + (ok ? 'plain 介绍, table kept, joined text matches the lesson source.' : 'DIFF'));
+  });
+});
+lines.push('');
+lines.push('## Other course chapters');
+lines.push('');
+['03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '14', '15', '16', '17'].forEach(function (id) {
+  langs.forEach(function (pair) {
+    const lang = pair[0];
+    const data = pair[1];
+    const chapter = data.chapters.find(function (c) { return c.id === id; });
+    if (!chapter) { failed++; lines.push(id + ' ' + lang + ': DIFF missing'); return; }
+    let bad = 0;
+    chapter.sections.forEach(function (section, sectionIndex) {
+      const blocks = topBlocks(section.html);
+      const lessonKey = id + '/' + sectionIndex;
+      const pieces = layoutPieces(blocks, lang, lessonKey);
+      const built = cardsFromBlocks(blocks, lang, lessonKey);
+      const by = {};
+      pieces.forEach(function (piece) {
+        if (!by[piece.index]) by[piece.index] = [];
+        by[piece.index].push(piece);
+      });
+      let textOk = blocks.length > 0;
+      blocks.forEach(function (block, blockIndex) {
+        const joined = norm((by[blockIndex] || []).map(function (piece) { return piece.text; }).join(''));
+        if (joined !== norm(block.text)) textOk = false;
+      });
+      const covered = norm(blocks.map(function (block) { return block.text; }).join(''));
+      const whole = norm(textOf(section.html));
+      const names = (built.cards || []).map(function (card) { return card.heading; });
+      const shortName = function (name) {
+        return !!name && name.length <= 28 && name.indexOf('。') < 0 && name.indexOf('？') < 0 && name.split(' ').length <= 5;
+      };
+      const namedOk = built.plain || (names.length >= 2 && names.length <= 4 && names.every(shortName));
+      if (!(textOk && covered === whole && namedOk)) bad++;
+    });
+    if (bad) failed += bad;
+    lines.push((lang === 'zh' ? '中文' : 'English') + ' ' + id + ': ' + (bad ? 'DIFF ' + bad : chapter.sections.length + ' lessons, joined text matches the source.'));
   });
 });
 lines.push('');

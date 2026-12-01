@@ -995,8 +995,6 @@ Only Binance, Bybit, Gate, and HTX are shown here.<br>
 The order is not a safety ranking or a recommendation.<br>
 Before you use one, confirm that registration and the related services are supported where you are.
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="Correct. A referral link is not a safety guarantee." data-bad="Not quite. A referral link is not a safety guarantee."><h3>Think it through</h3><p>Is a referral link a safety guarantee?</p><button type="button" class="option" data-answer="a">A. Yes</button><button type="button" class="option" data-answer="b">B. No need to check</button><button type="button" class="option" data-answer="c">C. No</button><button type="button" class="option" data-answer="d" data-note="That is not the choice this question wants. Look again at what the question says.">D. Yes, if the rebate is high</button><div class="feedback"></div></div>
-
 | Platform | Referral sign-up link |
 |---|---|
 | Binance | https://accounts.binance.info/zh-CN/register?ref=I1GN6RMJ |
@@ -1490,7 +1488,7 @@ An unlimited approval lets the other side use a very large token allowance, with
 It is more convenient, and it also magnifies the loss from a contract bug or a malicious permission.
 Read the scope of the permission first, then approve only the amount you need.
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. The convenience costs you a very large allowance. The other side, or a contract with a bug, may use far more than this one trade." data-bad="Not quite. An unlimited approval is not risk-free, and it does not revoke itself. It lets the other side use a very large allowance."><h3>Think it through</h3><p>What is the main difference between an unlimited approval and approving a specific amount each time?</p><button type="button" class="option" data-answer="a">A. It only saves one click, with no extra risk</button><button type="button" class="option" data-answer="b">B. An unlimited approval revokes itself the same day</button><button type="button" class="option" data-answer="c" data-note="That is not the choice this question wants. Look again at what the question says.">C. Unlimited approval can be used only once</button><button type="button" class="option" data-answer="d">D. It saves one approval, but the other side may use a very large allowance</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. An unlimited approval is riskier, and it makes it easier for a hacker to move all the assets." data-bad="Not quite. An unlimited approval is not risk-free, and it does not revoke itself. It lets the other side use a very large allowance."><h3>Think it through</h3><p>What is the main difference between an unlimited approval and approving a specific amount each time?</p><button type="button" class="option" data-answer="a">A. It only saves one click, with no extra risk</button><button type="button" class="option" data-answer="b">B. An unlimited approval revokes itself the same day</button><button type="button" class="option" data-answer="c" data-note="That is not the choice this question wants. Look again at what the question says.">C. Unlimited approval can be used only once</button><button type="button" class="option" data-answer="d">D. It saves one approval, but the other side may use a very large allowance</button><div class="feedback"></div></div>
 
 ## Common scams
 
