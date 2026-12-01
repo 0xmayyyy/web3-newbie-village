@@ -196,10 +196,20 @@
       return { label: lang === 'en' ? 'The Bitcoin white paper' : '比特币白皮书', nodes: group };
     }
     if (group.length === 1 && !blockIsRich(group[0]) && String(group[0].tag || '').toUpperCase() === 'P') {
+      var topic = topicLabel(group[0].text || '', lang);
+      if (topic) return { label: topic, nodes: group };
       var sens = splitSentences(group[0].text, lang);
       if (sens.length) return { sentence: sens[0], rest: sens.slice(1), index: group[0].index };
     }
     return { label: label('intro', lang), nodes: group };
+  }
+
+  function topicLabel(text, lang) {
+    var en = lang === 'en';
+    if (/教学虚构|Fictional teaching example/i.test(text)) return en ? 'Teaching example' : '教学例子';
+    if (/早期参与|Early participation/i.test(text)) return en ? 'Early-stage risk' : '早期风险';
+    if (/首次发行|first issuance/i.test(text)) return en ? 'Issuance and subscription' : '发行与认购';
+    return '';
   }
 
   function isOrdinaryParagraph(block) {
