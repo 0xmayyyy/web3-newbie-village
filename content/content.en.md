@@ -995,8 +995,6 @@ Only Binance, Bybit, Gate, and HTX are shown here.<br>
 The order is not a safety ranking or a recommendation.<br>
 Before you use one, confirm that registration and the related services are supported where you are.
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="Correct. A referral link is not a safety guarantee." data-bad="Not quite. A referral link is not a safety guarantee."><h3>Think it through</h3><p>Is a referral link a safety guarantee?</p><button type="button" class="option" data-answer="a">A. Yes</button><button type="button" class="option" data-answer="b">B. No need to check</button><button type="button" class="option" data-answer="c">C. No</button><button type="button" class="option" data-answer="d" data-note="That is not the choice this question wants. Look again at what the question says.">D. Yes, if the rebate is high</button><div class="feedback"></div></div>
-
 | Platform | Referral sign-up link |
 |---|---|
 | Binance | https://accounts.binance.info/zh-CN/register?ref=I1GN6RMJ |

@@ -1007,8 +1007,6 @@ DEX 也有中心化环节。
 排序不代表安全性或推荐程度。<br>
 使用前确认所在地是否支持注册及相关服务。
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="答对了。推广链接是安全担保吗：不是。" data-bad="答错了。推广链接是安全担保吗：不是。"><h3>想一想</h3><p>推广链接是安全担保吗？</p><button type="button" class="option" data-answer="a">A. 是</button><button type="button" class="option" data-answer="b">B. 免核对</button><button type="button" class="option" data-answer="c">C. 不是</button><button type="button" class="option" data-answer="d" data-note="这不是这道题要选的。回到题目里的说法再看一次。">D. 返佣高就是</button><div class="feedback"></div></div>
-
 | 平台 | 邀请注册链接 |
 |---|---|
 | Binance | https://accounts.binance.info/zh-CN/register?ref=I1GN6RMJ |
