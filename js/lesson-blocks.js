@@ -404,7 +404,7 @@
       var token = lang === 'en' ? 'token' : '代币';
       return '<div class="pair-art">' +
         '<div class="kind-coin is-native"><span class="coin-own"></span><span class="coin-disc"></span><b>' + native + '</b></div>' +
-        '<div class="kind-coin is-token"><span class="token-chip"></span><span class="token-chain"></span><b>' + token + '</b></div>' +
+        '<div class="kind-coin is-token"><span class="coin-own"></span><span class="coin-disc"></span><b>' + token + '</b></div>' +
         '</div>';
     }
     if (type === 'code') {
