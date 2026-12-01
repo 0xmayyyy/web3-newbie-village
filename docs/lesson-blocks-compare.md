@@ -16,6 +16,8 @@ Chapter 02 uses the same shell. Lesson wording is unchanged except `#/c/02/4`, w
 
 Chapter 13 uses the same shell as a preview. Both lessons keep the hero, then the short note and the full table together as plain prose under 介绍. No tab cards. The joined on-page text matches the lesson source.
 
+Chapters 03–12 and 14–17 use the same shell. A lesson stays plain prose under 介绍 unless every card already has one of the approved short names (the Bitcoin lesson and the primary-market lesson). Tables, notes, and widgets stay in that prose. The joined on-page text matches each lesson source.
+
 ## 中文
 
 ### 0. 币圈是什么？ — demo
@@ -361,6 +363,37 @@ English: two opening paragraphs are plain 介绍. Cards: CEX / DEX. Joined text 
 中文 #1 社区玩梗翻译: plain 介绍, table kept, joined text matches the lesson source.
 English #0 Serious terms: plain 介绍, table kept, joined text matches the lesson source.
 English #1 Community jokes: plain 介绍, table kept, joined text matches the lesson source.
+
+## Other course chapters
+
+中文 03: 8 lessons, joined text matches the source.
+English 03: 8 lessons, joined text matches the source.
+中文 04: 8 lessons, joined text matches the source.
+English 04: 8 lessons, joined text matches the source.
+中文 05: 6 lessons, joined text matches the source.
+English 05: 6 lessons, joined text matches the source.
+中文 06: 5 lessons, joined text matches the source.
+English 06: 5 lessons, joined text matches the source.
+中文 07: 7 lessons, joined text matches the source.
+English 07: 7 lessons, joined text matches the source.
+中文 08: 8 lessons, joined text matches the source.
+English 08: 8 lessons, joined text matches the source.
+中文 09: 11 lessons, joined text matches the source.
+English 09: 11 lessons, joined text matches the source.
+中文 10: 8 lessons, joined text matches the source.
+English 10: 8 lessons, joined text matches the source.
+中文 11: 10 lessons, joined text matches the source.
+English 11: 10 lessons, joined text matches the source.
+中文 12: 12 lessons, joined text matches the source.
+English 12: 12 lessons, joined text matches the source.
+中文 14: 7 lessons, joined text matches the source.
+English 14: 7 lessons, joined text matches the source.
+中文 15: 11 lessons, joined text matches the source.
+English 15: 11 lessons, joined text matches the source.
+中文 16: 12 lessons, joined text matches the source.
+English 16: 12 lessons, joined text matches the source.
+中文 17: 4 lessons, joined text matches the source.
+English 17: 4 lessons, joined text matches the source.
 
 ## Automated check
 

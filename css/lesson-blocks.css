@@ -149,8 +149,23 @@ body.is-lb main { max-width: none; margin: 0; padding: 0; }
 }
 .lb-root .lb-prose { margin: 8px 0 0 17px; }
 .lb-root .lb-prose p { margin: 0 0 16px; font-size: 16px; line-height: 1.9; color: #bcb6c9; }
+.lb-root .lb-prose ul,
+.lb-root .lb-prose ol { margin: 0 0 16px; padding-left: 1.3em; }
+.lb-root .lb-prose li { margin: 6px 0; }
+.lb-root .lb-prose h3 { margin: 18px 0 8px; font-size: 18px; color: #f0eef7; }
+.lb-root .lb-prose blockquote { margin: 16px 0; padding: 12px 16px; border-left: 2px solid var(--gold); }
+.lb-root .lb-prose .tool-card p,
+.lb-root .lb-prose .ex-card p,
+.lb-root .lb-prose .ch03-lab,
+.lb-root .lb-prose .ch03-lab p,
+.lb-root .lb-prose .widget,
+.lb-root .lb-prose .widget p,
+.lb-root .lb-prose .uid-card,
+.lb-root .lb-prose .uid-card p { color: inherit; }
 .lb-root .lb-prose a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .lb-root[data-mode=day] .lb-prose p { color: #2c2438; font-size: 17px; line-height: 1.9; }
+.lb-root[data-mode=day] .lb-prose h3,
+.lb-root[data-mode=day] .lb-prose li { color: #2c2438; }
 .lb-root .mesh-art { width: 100%; height: 100%; display: grid; place-items: center; }
 .lb-root .mesh-svg { width: min(100%, 280px); height: 200px; }
 .lb-root .mesh-lines line { stroke: #c5abff99; stroke-width: 1.4; }

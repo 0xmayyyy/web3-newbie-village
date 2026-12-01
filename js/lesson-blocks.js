@@ -269,6 +269,30 @@
     return lists === 1 && paras <= 1;
   }
 
+  function namedSplit(groups, lang) {
+    if (!groups || groups.length < 2 || groups.length > 4) return false;
+    var i;
+    for (i = 0; i < groups.length; i++) {
+      var titled = titleFor(groups[i], lang, groups.length);
+      if (!labelFits(groups[i], titled)) return false;
+    }
+    return true;
+  }
+
+  function labelFits(group, titled) {
+    if (!titled || titled.sentence || !titled.label) return false;
+    var text = blockText(group);
+    var name = titled.label;
+    if (name === '比特币白皮书' || name === 'The Bitcoin white paper') return group.length > 1 && /白皮书|white paper/i.test(text);
+    if (name === '创世区块' || name === 'The genesis block') return /创世区块|genesis block/i.test(text);
+    if (name === '发行总量' || name === 'The issuance cap') return /发行总量|issuance cap/i.test(text);
+    if (name === '白皮书原文' || name === 'The white paper') return /白皮书原文|Want to read the white paper|bitcoin\.org/i.test(text);
+    if (name === '发行与认购' || name === 'Issuance and subscription') return group.length === 1 && /首次发行|first issuance/i.test(text);
+    if (name === '教学例子' || name === 'Teaching example') return group.length === 1 && /教学虚构|Fictional teaching example/i.test(text);
+    if (name === '早期风险' || name === 'Early-stage risk') return group.length === 1 && /早期参与|Early participation/i.test(text);
+    return false;
+  }
+
   function cardsFromBlocks(blocks, lang) {
     var where = plan(blocks);
     var tip = null;
@@ -291,7 +315,8 @@
       };
     }
     var groups = groupIntro(intro);
-    if (isShortProse(groups) || isTableWithNote(groups) || isOneParagraph(groups)) {
+    if (!groups.length) return { cards: [], tip: tip };
+    if (isShortProse(groups) || isTableWithNote(groups) || isOneParagraph(groups) || !namedSplit(groups, lang)) {
       return {
         cards: [{
           kind: 'intro',
@@ -707,7 +732,7 @@
       '<span class="listen-live" id="listen-live" hidden><button type="button" class="pill" id="listen-stop">' + esc(ctx.stopLabel || '停止') + '</button></span>' +
       '<button type="button" class="pill" id="lb-save" aria-pressed="' + (savedOn ? 'true' : 'false') + '">' + icon('bookmark') + '<span>' + esc(savedOn ? pack.saved : pack.save) + '</span></button></div></div>' +
       '<div class="hero-art" aria-hidden="true">' + art(artType, lang) + '</div></section>' +
-      (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div>' + (proseLead ? '<div class="lb-prose" id="lb-prose"></div>' : '') + '<p class="section-caption">' + esc(sectionCaption) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div></section>' : '')) +
+      (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose course-reader" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div>' + (proseLead ? '<div class="lb-prose course-reader" id="lb-prose"></div>' : '') + '<p class="section-caption">' + esc(sectionCaption) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div></section>' : '')) +
       (tip ? '<aside class="takeaway" id="lb-takeaway">' + icon('bulb', 'takeaway-icon') + '<div><b>' + esc(tipLabel) + '</b><div id="lb-takeaway-body"></div></div></aside>' : '') +
       '<div id="lb-quiz-slot"></div>' +
       '<div class="lesson-footer"><div class="footer-status"><button type="button" class="lb-prev" id="reader-prev"' + (ctx.atStart ? ' disabled' : '') + '>' + esc(ctx.prevLabel || '') + '</button><strong id="lb-status">' + esc(ctx.passed(ctx.index) ? ctx.nextLabel : ctx.lockedLabel) + '</strong></div>' +

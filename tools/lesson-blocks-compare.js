@@ -89,6 +89,8 @@ lines.push('Chapter 02 uses the same shell. Lesson wording is unchanged except `
 lines.push('');
 lines.push('Chapter 13 uses the same shell as a preview. Both lessons keep the hero, then the short note and the full table together as plain prose under 介绍. No tab cards. The joined on-page text matches the lesson source.');
 lines.push('');
+lines.push('Chapters 03–12 and 14–17 use the same shell. A lesson stays plain prose under 介绍 unless every card already has one of the approved short names (the Bitcoin lesson and the primary-market lesson). Tables, notes, and widgets stay in that prose. The joined on-page text matches each lesson source.');
+lines.push('');
 let failed = 0;
 langs.forEach(function (pair) {
   const lang = pair[0];
@@ -254,6 +256,42 @@ langs.forEach(function (pair) {
     const ok = textOk && covered === whole && built.plain && hasTable && !built.prose;
     if (!ok) failed++;
     lines.push((lang === 'zh' ? '中文' : 'English') + ' #' + index + ' ' + section.title + ': ' + (ok ? 'plain 介绍, table kept, joined text matches the lesson source.' : 'DIFF'));
+  });
+});
+lines.push('');
+lines.push('## Other course chapters');
+lines.push('');
+['03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '14', '15', '16', '17'].forEach(function (id) {
+  langs.forEach(function (pair) {
+    const lang = pair[0];
+    const data = pair[1];
+    const chapter = data.chapters.find(function (c) { return c.id === id; });
+    if (!chapter) { failed++; lines.push(id + ' ' + lang + ': DIFF missing'); return; }
+    let bad = 0;
+    chapter.sections.forEach(function (section) {
+      const blocks = topBlocks(section.html);
+      const pieces = layoutPieces(blocks, lang);
+      const built = cardsFromBlocks(blocks, lang);
+      const by = {};
+      pieces.forEach(function (piece) {
+        if (!by[piece.index]) by[piece.index] = [];
+        by[piece.index].push(piece);
+      });
+      let textOk = blocks.length > 0;
+      blocks.forEach(function (block, blockIndex) {
+        const joined = norm((by[blockIndex] || []).map(function (piece) { return piece.text; }).join(''));
+        if (joined !== norm(block.text)) textOk = false;
+      });
+      const covered = norm(blocks.map(function (block) { return block.text; }).join(''));
+      const whole = norm(textOf(section.html));
+      const names = (built.cards || []).map(function (card) { return card.heading; });
+      const namedOk = built.plain || names.every(function (name) {
+        return ['比特币白皮书', '创世区块', '发行总量', '白皮书原文', 'The Bitcoin white paper', 'The genesis block', 'The issuance cap', 'The white paper', '发行与认购', '教学例子', '早期风险', 'Issuance and subscription', 'Teaching example', 'Early-stage risk', 'CEX', 'DEX'].indexOf(name) >= 0;
+      });
+      if (!(textOk && covered === whole && namedOk)) bad++;
+    });
+    if (bad) failed += bad;
+    lines.push((lang === 'zh' ? '中文' : 'English') + ' ' + id + ': ' + (bad ? 'DIFF ' + bad : chapter.sections.length + ' lessons, joined text matches the source.'));
   });
 });
 lines.push('');

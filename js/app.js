@@ -1337,7 +1337,7 @@
     var cur = visible[pos];
     var ids = readerChapterIds(planetIndex, id);
     var glossary = id === '13' && sec == null;
-    var blockLesson = id === '01' || id === '02' || id === '13';
+    var blockLesson = /^(0[1-9]|1[0-7])$/.test(id);
     var highlight = glossary || blockLesson ? '' : firstExcerpt(cur.s.text || '');
     var pageTitle = (enteredByPath() && sec != null && cur && cur.s && cur.s.title) ? cur.s.title : c.title;
     document.title = t('title.ch', { id: c.id, title: pageTitle });
@@ -1362,8 +1362,8 @@
         sections: visible.map(function (item) { return { i: item.i, title: item.s.title }; }),
         chapterId: c.id,
         chapterTitle: c.title,
-        planetName: t('atlas.entry.name'),
-        planetSub: t('atlas.entry.sub'),
+        planetName: planet ? t('atlas.' + planet.id + '.name') : c.title,
+        planetSub: planet ? t('atlas.' + planet.id + '.sub') : '',
         tip: c.tip || '',
         privacy: t('privacy'),
         disclaimer: (lines.a + ' ' + lines.b).trim(),
