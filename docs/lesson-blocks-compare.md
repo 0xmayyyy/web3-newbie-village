@@ -16,7 +16,7 @@ Chapter 02 uses the same shell. Lesson wording is unchanged except `#/c/02/4`, w
 
 Chapter 13 uses the same shell as a preview. Both lessons keep the hero, then the short note and the full table together as plain prose under 介绍. No tab cards. The joined on-page text matches the lesson source.
 
-Chapters 03–12 and 14–17 use the same shell. A lesson stays plain prose under 介绍 unless every card already has one of the approved short names (the Bitcoin lesson and the primary-market lesson). Tables, notes, and widgets stay in that prose. The joined on-page text matches each lesson source.
+Chapters 03–12 and 14–17 use the same shell. A very short 介绍, or a table, tool list, calculator, or invite block with a short note, stays plain prose. Several complete paragraphs become 2–4 short topic cards. The original paragraph stays whole inside the card. Labs and tools stay on the page. The joined on-page text matches each lesson source.
 
 ## 中文
 

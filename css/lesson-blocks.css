@@ -162,6 +162,7 @@ body.is-lb main { max-width: none; margin: 0; padding: 0; }
 .lb-root .lb-prose .widget p,
 .lb-root .lb-prose .uid-card,
 .lb-root .lb-prose .uid-card p { color: inherit; }
+.lb-root #lb-after { margin-top: 18px; }
 .lb-root .lb-prose a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .lb-root[data-mode=day] .lb-prose p { color: #2c2438; font-size: 17px; line-height: 1.9; }
 .lb-root[data-mode=day] .lb-prose h3,

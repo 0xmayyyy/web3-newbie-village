@@ -89,7 +89,7 @@ lines.push('Chapter 02 uses the same shell. Lesson wording is unchanged except `
 lines.push('');
 lines.push('Chapter 13 uses the same shell as a preview. Both lessons keep the hero, then the short note and the full table together as plain prose under 介绍. No tab cards. The joined on-page text matches the lesson source.');
 lines.push('');
-lines.push('Chapters 03–12 and 14–17 use the same shell. A lesson stays plain prose under 介绍 unless every card already has one of the approved short names (the Bitcoin lesson and the primary-market lesson). Tables, notes, and widgets stay in that prose. The joined on-page text matches each lesson source.');
+lines.push('Chapters 03–12 and 14–17 use the same shell. A very short 介绍, or a table, tool list, calculator, or invite block with a short note, stays plain prose. Several complete paragraphs become 2–4 short topic cards. The original paragraph stays whole inside the card. Labs and tools stay on the page. The joined on-page text matches each lesson source.');
 lines.push('');
 let failed = 0;
 langs.forEach(function (pair) {
@@ -268,10 +268,11 @@ lines.push('');
     const chapter = data.chapters.find(function (c) { return c.id === id; });
     if (!chapter) { failed++; lines.push(id + ' ' + lang + ': DIFF missing'); return; }
     let bad = 0;
-    chapter.sections.forEach(function (section) {
+    chapter.sections.forEach(function (section, sectionIndex) {
       const blocks = topBlocks(section.html);
-      const pieces = layoutPieces(blocks, lang);
-      const built = cardsFromBlocks(blocks, lang);
+      const lessonKey = id + '/' + sectionIndex;
+      const pieces = layoutPieces(blocks, lang, lessonKey);
+      const built = cardsFromBlocks(blocks, lang, lessonKey);
       const by = {};
       pieces.forEach(function (piece) {
         if (!by[piece.index]) by[piece.index] = [];
@@ -285,9 +286,10 @@ lines.push('');
       const covered = norm(blocks.map(function (block) { return block.text; }).join(''));
       const whole = norm(textOf(section.html));
       const names = (built.cards || []).map(function (card) { return card.heading; });
-      const namedOk = built.plain || names.every(function (name) {
-        return ['比特币白皮书', '创世区块', '发行总量', '白皮书原文', 'The Bitcoin white paper', 'The genesis block', 'The issuance cap', 'The white paper', '发行与认购', '教学例子', '早期风险', 'Issuance and subscription', 'Teaching example', 'Early-stage risk', 'CEX', 'DEX'].indexOf(name) >= 0;
-      });
+      const shortName = function (name) {
+        return !!name && name.length <= 28 && name.indexOf('。') < 0 && name.indexOf('？') < 0 && name.split(' ').length <= 5;
+      };
+      const namedOk = built.plain || (names.length >= 2 && names.length <= 4 && names.every(shortName));
       if (!(textOk && covered === whole && namedOk)) bad++;
     });
     if (bad) failed += bad;
