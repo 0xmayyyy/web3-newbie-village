@@ -202,6 +202,23 @@
     return { label: label('intro', lang), nodes: group };
   }
 
+  function isOrdinaryParagraph(block) {
+    if (String(block.tag || '').toUpperCase() !== 'P') return false;
+    if (blockIsRich(block) || isListBlock(block)) return false;
+    if (/白皮书原文|white paper\?|Want to read the white paper|bitcoin\.org/i.test(block.text || '')) return false;
+    return true;
+  }
+
+  /* One or two ordinary paragraphs do not need tabs. */
+  function isShortProse(groups) {
+    if (!groups.length || groups.length > 2) return false;
+    var i;
+    for (i = 0; i < groups.length; i++) {
+      if (groups[i].length !== 1 || !isOrdinaryParagraph(groups[i][0])) return false;
+    }
+    return true;
+  }
+
   function cardsFromBlocks(blocks, lang) {
     var where = plan(blocks);
     var tip = null;
@@ -213,6 +230,20 @@
       else if (slot === 'tab') intro.push(block);
     });
     var groups = groupIntro(intro);
+    if (isShortProse(groups)) {
+      return {
+        cards: [{
+          kind: 'intro',
+          heading: label('intro', lang),
+          tabLabel: label('intro', lang),
+          nodes: intro,
+          countHeading: false,
+          plain: true
+        }],
+        tip: tip,
+        plain: true
+      };
+    }
     var cards = groups.map(function (group) {
       var titled = titleFor(group, lang, groups.length);
       if (titled.sentence) {
@@ -252,6 +283,12 @@
     });
     if (built.tip) pieces.push({ index: built.tip.index, slot: 'takeaway', role: 'tip', text: built.tip.text });
     built.cards.forEach(function (card) {
+      if (card.plain && card.nodes) {
+        card.nodes.forEach(function (block) {
+          pieces.push({ index: block.index, slot: 'prose', role: 'body', text: block.text || '' });
+        });
+        return;
+      }
       if (card.nodes) {
         card.nodes.forEach(function (block) {
           pieces.push({ index: block.index, slot: 'tab', role: 'body', text: block.text || '' });
@@ -487,6 +524,7 @@
     });
     var cards = built.cards;
     var tip = built.tip;
+    var plainIntro = !!built.plain;
     var day = mode() === 'day';
     var artType = ['planet', 'chain', 'wallet'][ctx.index % 3];
     var lessonNo = ('0' + (ctx.pos + 1)).slice(-2);
@@ -520,6 +558,7 @@
         };
       });
       tip = packDemo.tip ? { text: packDemo.tip } : null;
+      plainIntro = false;
       if (quiz && packDemo.quizBadge) quiz.setAttribute('data-badge', packDemo.quizBadge);
     }
     var savedOn = readBooks().indexOf(bookKey(ctx.index)) >= 0;
@@ -569,7 +608,7 @@
       '<span class="listen-live" id="listen-live" hidden><button type="button" class="pill" id="listen-stop">' + esc(ctx.stopLabel || '停止') + '</button></span>' +
       '<button type="button" class="pill" id="lb-save" aria-pressed="' + (savedOn ? 'true' : 'false') + '">' + icon('bookmark') + '<span>' + esc(savedOn ? pack.saved : pack.save) + '</span></button></div></div>' +
       '<div class="hero-art" aria-hidden="true">' + art(artType) + '</div></section>' +
-      (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><p class="section-caption">' + esc(sectionCaption) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div></section>' : '') +
+      (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><p class="section-caption">' + esc(sectionCaption) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div></section>' : '')) +
       (tip ? '<aside class="takeaway" id="lb-takeaway">' + icon('bulb', 'takeaway-icon') + '<div><b>' + esc(tipLabel) + '</b><div id="lb-takeaway-body"></div></div></aside>' : '') +
       '<div id="lb-quiz-slot"></div>' +
       '<div class="lesson-footer"><div class="footer-status"><button type="button" class="lb-prev" id="reader-prev"' + (ctx.atStart ? ' disabled' : '') + '>' + esc(ctx.prevLabel || '') + '</button><strong id="lb-status">' + esc(ctx.passed(ctx.index) ? ctx.nextLabel : ctx.lockedLabel) + '</strong></div>' +
@@ -589,6 +628,10 @@
     current = root._lb;
     paintTheme(root);
 
+    var proseHost = root.querySelector('#lb-prose');
+    if (proseHost && plainIntro && cards[0] && cards[0].nodes) {
+      cards[0].nodes.forEach(function (block) { proseHost.appendChild(block.el); });
+    }
     var tabsHost = root.querySelector('#lb-tabs');
     var panelsHost = root.querySelector('#lb-panels');
     if (tabsHost && panelsHost) {

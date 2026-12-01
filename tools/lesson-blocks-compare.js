@@ -83,7 +83,7 @@ lines.push('- `#/c/01/9` 钱包是什么？ This replaced the old section 一张
 lines.push('');
 lines.push('Every other chapter 01 lesson keeps its original text, in the same tab layout. Those lessons are `#/c/01/2`, `#/c/01/3`, `#/c/01/4`, `#/c/01/5`, `#/c/01/6`, `#/c/01/7`, `#/c/01/8`, and `#/c/01/10`.');
 lines.push('');
-lines.push('A kept lesson’s 介绍 grid has 1 to 4 blocks. A block is a whole paragraph, or a few whole paragraphs that belong to one idea (the white paper, the genesis block, the issuance cap, or the white-paper links). The card title is a complete name or a complete first sentence, never a cut-off prefix. A risk paragraph stays in the takeaway. The joined text matches the original. Demo lessons are listed from the demo payload instead, and each has 4 tabs.');
+lines.push('A short 介绍 (one or two ordinary paragraphs, with no list, table, or resource links) is continuous prose under the 介绍 heading. BTC 的起源 keeps four named tab cards. The three demo lessons keep their four approved tabs. A risk paragraph stays in the takeaway. The joined text matches the original.');
 lines.push('');
 let failed = 0;
 langs.forEach(function (pair) {
@@ -144,15 +144,20 @@ langs.forEach(function (pair) {
     if (!ok) failed++;
     lines.push('### ' + (index) + '. ' + section.title + (ok ? ' — match' : ' — DIFF'));
     lines.push('');
-    const introCards = cardsFromBlocks(blocks, lang).cards;
+    const introBuilt = cardsFromBlocks(blocks, lang);
+    const introCards = introBuilt.cards;
     lines.push('Route: `#/c/01/' + index + '`');
     lines.push('');
-    lines.push('介绍 blocks: ' + introCards.length + (introCards.length >= 1 && introCards.length <= 4 ? '' : ' — OUT OF RANGE'));
-    introCards.forEach(function (card, cardIndex) {
-      lines.push((cardIndex + 1) + '. ' + card.heading);
-    });
+    if (introBuilt.plain) {
+      lines.push('介绍: plain prose under the heading');
+    } else {
+      lines.push('介绍 blocks: ' + introCards.length + (introCards.length >= 1 && introCards.length <= 4 ? '' : ' — OUT OF RANGE'));
+      introCards.forEach(function (card, cardIndex) {
+        lines.push((cardIndex + 1) + '. ' + card.heading);
+      });
+      if (introCards.length < 1 || introCards.length > 4) failed++;
+    }
     lines.push('');
-    if (introCards.length < 1 || introCards.length > 4) failed++;
     placed.forEach(function (item) {
       const roleName = {
         hero: lang === 'en' ? 'Hero lead' : '标题下导语',
@@ -161,6 +166,7 @@ langs.forEach(function (pair) {
         text: lang === 'en' ? 'Card text' : '卡片正文',
         example: lang === 'en' ? 'Example line' : '例子一行',
         body: lang === 'en' ? 'Card body' : '卡片正文',
+        prose: lang === 'en' ? 'Prose' : '介绍正文',
         tip: lang === 'en' ? 'Takeaway' : '提醒条',
         note: lang === 'en' ? 'Quiz note' : '测验说明',
         takeaway: lang === 'en' ? 'Takeaway' : '提醒条'

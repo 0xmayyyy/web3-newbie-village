@@ -142,3 +142,6 @@ body.is-lb main { max-width: none; margin: 0; padding: 0; }
 }
 .lb-root .role-tabs { grid-template-columns: repeat(var(--tab-count, 4), minmax(0, 1fr)); }
 .lb-root .role-tab { white-space: normal; height: auto; line-height: 1.35; }
+.lb-root .lb-prose { margin: 8px 0 0 17px; }
+.lb-root .lb-prose p { margin: 0 0 16px; font-size: 16px; line-height: 1.9; color: #bcb6c9; }
+.lb-root[data-mode=day] .lb-prose p { color: #2c2438; font-size: 17px; line-height: 1.9; }
