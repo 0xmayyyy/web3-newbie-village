@@ -14,6 +14,8 @@ A short 介绍 (one or two ordinary paragraphs, with no list, table, or resource
 
 Chapter 02 uses the same shell. Lesson wording is unchanged except `#/c/02/4`, which keeps its hero, venue sentence, and quiz, drops the chapter 05 pointer, and includes the chapter 05 CEX/DEX explanation. A table plus one short note stays together as prose under 介绍. A lesson is split into tabs only when several complete paragraphs remain after the hero. `#/c/02/4` keeps its two short opening paragraphs as plain prose under 介绍, then two cards named CEX and DEX. The joined on-page text matches that lesson source.
 
+Chapter 13 uses the same shell as a preview. Both lessons keep the hero, then the short note and the full table together as plain prose under 介绍. No tab cards. The joined on-page text matches the lesson source.
+
 ## 中文
 
 ### 0. 币圈是什么？ — demo
@@ -352,6 +354,13 @@ Route: `#/c/01/10`
 
 中文: two opening paragraphs are plain 介绍. Cards: CEX / DEX. Joined text matches the lesson source.
 English: two opening paragraphs are plain 介绍. Cards: CEX / DEX. Joined text matches the lesson source.
+
+## Chapter 13
+
+中文 #0 正经术语: plain 介绍, table kept, joined text matches the lesson source.
+中文 #1 社区玩梗翻译: plain 介绍, table kept, joined text matches the lesson source.
+English #0 Serious terms: plain 介绍, table kept, joined text matches the lesson source.
+English #1 Community jokes: plain 介绍, table kept, joined text matches the lesson source.
 
 ## Automated check
 

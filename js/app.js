@@ -1337,7 +1337,7 @@
     var cur = visible[pos];
     var ids = readerChapterIds(planetIndex, id);
     var glossary = id === '13' && sec == null;
-    var blockLesson = id === '01' || id === '02';
+    var blockLesson = id === '01' || id === '02' || id === '13';
     var highlight = glossary || blockLesson ? '' : firstExcerpt(cur.s.text || '');
     var pageTitle = (enteredByPath() && sec != null && cur && cur.s && cur.s.title) ? cur.s.title : c.title;
     document.title = t('title.ch', { id: c.id, title: pageTitle });

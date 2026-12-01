@@ -437,6 +437,7 @@
     if (t === '公链是什么？' || t === 'What is a public chain?') return 'mesh';
     if (t === '币与代币有什么区别？' || t === 'Coin or token?') return 'coins';
     if (t === '智能合约是什么？' || t === 'What is a smart contract?') return 'code';
+    if (t === '正经术语' || t === 'Serious terms' || t === '社区玩梗翻译' || t === 'Community jokes') return 'planet';
     return '';
   }
 
