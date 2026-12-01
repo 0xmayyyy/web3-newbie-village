@@ -148,6 +148,8 @@
       groups.push([block]);
     }
     if (groups.length <= 4) return groups;
+    var cexDex = foldCexDex(groups);
+    if (cexDex) return cexDex;
     var story = [];
     var genesis = null;
     var supply = null;
@@ -180,8 +182,30 @@
     return folded;
   }
 
+  function foldCexDex(groups) {
+    var venue = null;
+    var lead = null;
+    var cex = null;
+    var dex = null;
+    var parts = null;
+    var other = [];
+    groups.forEach(function (group) {
+      var text = blockText(group);
+      if (/交易场所的分类|classify the venue/i.test(text) && !venue) venue = group;
+      else if (/公司帮你管账|keeping the books/i.test(text) && !lead) lead = group;
+      else if (/中心化交易所|is a centralized exchange/i.test(text) && !cex) cex = group;
+      else if (/去中心化交易|decentralized trading/i.test(text) && !dex) dex = group;
+      else if (/中心化环节|centralized pieces/i.test(text) && !parts) parts = group;
+      else other.push(group);
+    });
+    if (!venue || !lead || !cex || !dex || !parts || other.length) return null;
+    return [venue.concat(lead), cex, dex, parts];
+  }
+
   function titleFor(group, lang, total) {
     var text = blockText(group);
+    var topic = topicLabel(text, lang);
+    if (topic) return { label: topic, nodes: group };
     var hasList = group.some(isListBlock);
     if (hasList || /白皮书原文|Want to read the white paper/i.test(text)) {
       return { label: lang === 'en' ? 'The white paper' : '白皮书原文', nodes: group };
@@ -196,8 +220,6 @@
       return { label: lang === 'en' ? 'The Bitcoin white paper' : '比特币白皮书', nodes: group };
     }
     if (group.length === 1 && !blockIsRich(group[0]) && String(group[0].tag || '').toUpperCase() === 'P') {
-      var topic = topicLabel(group[0].text || '', lang);
-      if (topic) return { label: topic, nodes: group };
       var sens = splitSentences(group[0].text, lang);
       if (sens.length) return { sentence: sens[0], rest: sens.slice(1), index: group[0].index };
     }
@@ -209,6 +231,10 @@
     if (/教学虚构|Fictional teaching example/i.test(text)) return en ? 'Teaching example' : '教学例子';
     if (/早期参与|Early participation/i.test(text)) return en ? 'Early-stage risk' : '早期风险';
     if (/首次发行|first issuance/i.test(text)) return en ? 'Issuance and subscription' : '发行与认购';
+    if (/公司帮你管账|keeping the books/i.test(text)) return en ? 'How they differ' : '有什么不同';
+    if (/中心化交易所|is a centralized exchange/i.test(text)) return 'CEX';
+    if (/去中心化交易|decentralized trading/i.test(text)) return 'DEX';
+    if (/中心化环节|centralized pieces/i.test(text)) return en ? 'Centralized parts' : '中心化环节';
     return '';
   }
 

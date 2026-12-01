@@ -264,7 +264,17 @@ An unlock does not mean the price will definitely rise.
 **CEX / DEX is about where you trade, and it is not the same thing as a primary or secondary market.**
 
 CEX and DEX classify the venue. They are not the primary / secondary distinction.
-The difference is in [Chapter 05, "How is a CEX different from a DEX?"](#/c/05).
+
+A CEX is a company keeping the books for you, and a DEX is you trading on-chain directly from a wallet.
+
+A CEX is a centralized exchange.
+The operator usually manages accounts, orders, and the asset records inside the platform, and users trade through the platform.
+
+A DEX is a decentralized trading protocol or venue.
+Many DEXes complete an on-chain swap through a smart contract. The user signs from a wallet, and matching and settlement can work in different ways.
+
+A DEX still has centralized pieces.
+The front end, an admin, an oracle, and other components can create risk too.
 
 Note: First say which asset you are buying, and who issued it, before you talk about primary or secondary.
 

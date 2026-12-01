@@ -12,7 +12,7 @@ Every other chapter 01 lesson keeps its original text, in the same tab layout. T
 
 A short 介绍 (one or two ordinary paragraphs, with no list, table, or resource links) is continuous prose under the 介绍 heading. BTC 的起源 keeps four named tab cards. The three demo lessons keep their four approved tabs. A risk paragraph stays in the takeaway. The joined text matches the original.
 
-Chapter 02 uses the same shell. Its lesson wording is unchanged. A table plus one short note stays together as prose under 介绍. A lesson is split into tabs only when several complete paragraphs remain after the hero.
+Chapter 02 uses the same shell. Lesson wording is unchanged except `#/c/02/4`, which keeps its hero, venue sentence, and quiz, drops the chapter 05 pointer, and includes the chapter 05 CEX/DEX explanation. A table plus one short note stays together as prose under 介绍. A lesson is split into tabs only when several complete paragraphs remain after the hero. `#/c/02/4` uses four short topic cards, and the joined card text matches that lesson source.
 
 ## 中文
 
@@ -347,6 +347,11 @@ Route: `#/c/01/10`
 - **Quiz note:** Correct. The price is formed by buying and selling. A rise does not mean the project is more valuable, and a drop does not automatically mean it is cheap.
 - **Quiz note:** Not quite. A price move by itself cannot prove that a project is more valuable, or that it is already cheap.
 - **Quiz note:** That is not the choice this question wants. Look again at what the question says.
+
+## Chapter 02 lesson 4
+
+中文: joined text matches the lesson source. Cards: 有什么不同 / CEX / DEX / 中心化环节
+English: joined text matches the lesson source. Cards: How they differ / CEX / DEX / Centralized parts
 
 ## Automated check
 
