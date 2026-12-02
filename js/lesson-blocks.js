@@ -542,6 +542,53 @@
     return esc(before) + '<br>' + em + esc(after);
   }
 
+  function clauseHtml(text, esc) {
+    var flat = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!flat) return '';
+    var parts = [];
+    var buf = '';
+    var i;
+    for (i = 0; i < flat.length; i++) {
+      var ch = flat.charAt(i);
+      buf += ch;
+      if ('，、；：,;:'.indexOf(ch) >= 0) {
+        parts.push(buf);
+        buf = '';
+      }
+    }
+    if (buf) parts.push(buf);
+    var html = '';
+    parts.forEach(function (part, index) {
+      var leadSpace = index > 0 && /^\s/.test(part);
+      var piece = part.replace(/^\s+/, '');
+      if (!piece) return;
+      if (leadSpace) html += ' ';
+      html += '<span class="clause">' + esc(piece) + '</span>';
+    });
+    return html;
+  }
+
+  var clauseFit = null;
+  function fitClauses(root) {
+    if (!root || !root.isConnected) return;
+    root.querySelectorAll('.hero p, .section-caption').forEach(function (para) {
+      var limit = para.clientWidth;
+      para.querySelectorAll('.clause').forEach(function (span) {
+        span.classList.remove('clause-wrap');
+        if (limit > 0 && span.scrollWidth > limit + 1) span.classList.add('clause-wrap');
+      });
+    });
+  }
+  function bindClauseFit(root) {
+    if (clauseFit) window.removeEventListener('resize', clauseFit);
+    clauseFit = function () { fitClauses(root); };
+    window.addEventListener('resize', clauseFit);
+    fitClauses(root);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { fitClauses(root); });
+    }
+  }
+
   function icon(name, cls) {
     return '<svg class="' + (cls || '') + '" aria-hidden="true"><use href="#lb-' + name + '"/></svg>';
   }
@@ -821,12 +868,12 @@
       '<div class="breadcrumb"><a href="#/">' + esc(pack.universe) + '</a><i>/</i><span>' + esc(ctx.planetName || '') + '</span><i>/</i><span>' + esc(crumbText) + '</span></div>' +
       '<div class="lesson-meta"><span class="eyebrow">' + esc(pack.eyebrow(lessonNo, ctx.chapterId)) + '</span><span class="duration">' + icon('clock') + '<span>' + esc(shownMinutes) + '</span></span></div>' +
       '<section class="hero" aria-labelledby="lb-title"><div class="hero-copy"><h1 id="lb-title">' + (headlineHtml || headline(ctx.title || '', esc)) + '</h1>' +
-      '<p>' + esc(lead ? lead.textContent.replace(/\s+/g, ' ').trim() : '') + '</p>' +
+      '<p>' + clauseHtml(lead ? lead.textContent : '', esc) + '</p>' +
       '<div class="hero-tools"><button type="button" class="pill" id="listen-toggle" aria-pressed="false">' + icon('sound') + '<span>' + esc(listen) + '</span></button>' +
       '<span class="listen-live" id="listen-live" hidden><button type="button" class="pill" id="listen-stop">' + esc(ctx.stopLabel || '停止') + '</button></span>' +
       '<button type="button" class="pill" id="lb-save" aria-pressed="' + (savedOn ? 'true' : 'false') + '">' + icon('bookmark') + '<span>' + esc(savedOn ? pack.saved : pack.save) + '</span></button></div></div>' +
       '<div class="hero-art" aria-hidden="true">' + art(artType, lang) + '</div></section>' +
-      (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose course-reader" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div>' + (proseLead ? '<div class="lb-prose course-reader" id="lb-prose"></div>' : '') + '<p class="section-caption">' + esc(sectionCaption) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div>' + (afterNodes && afterNodes.length ? '<div class="lb-prose course-reader" id="lb-after"></div>' : '') + '</section>' : '')) +
+      (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose course-reader" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div>' + (proseLead ? '<div class="lb-prose course-reader" id="lb-prose"></div>' : '') + '<p class="section-caption">' + clauseHtml(sectionCaption, esc) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div>' + (afterNodes && afterNodes.length ? '<div class="lb-prose course-reader" id="lb-after"></div>' : '') + '</section>' : '')) +
       (tip ? '<aside class="takeaway" id="lb-takeaway">' + icon('bulb', 'takeaway-icon') + '<div><b>' + esc(tipLabel) + '</b><div id="lb-takeaway-body"></div></div></aside>' : '') +
       '<div id="lb-quiz-slot"></div>' +
       '<div class="lesson-footer"><div class="footer-status"><button type="button" class="lb-prev" id="reader-prev"' + (ctx.atStart ? ' disabled' : '') + '>' + esc(ctx.prevLabel || '') + '</button><strong id="lb-status">' + esc(ctx.passed(ctx.index) ? ctx.nextLabel : ctx.lockedLabel) + '</strong></div>' +
@@ -834,6 +881,7 @@
       '</div><footer class="site-note"><span>' + esc(ctx.disclaimer || '') + '</span><span>' + esc(ctx.privacy || '') + '</span></footer></main></div></div>';
 
     var root = main.querySelector('.lb-root');
+    bindClauseFit(root);
     root._lb = {
       pack: pack,
       index: ctx.index,
