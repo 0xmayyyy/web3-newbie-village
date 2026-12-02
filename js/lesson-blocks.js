@@ -334,7 +334,7 @@
     '10/4': [['路费', 'The fee', 3], ['教学例子', 'Teaching example', 1]],
     '10/5': [['怎么查', 'How to look', 1], ['两件事', 'Two statuses', 1], ['教学例子', 'Teaching example', 1]],
     '10/6': [['是什么', 'What it is', 1], ['先授权', 'Approve first', 1], ['教学例子', 'Teaching example', 1]],
-    '10/7': [['是什么', 'What it is', 1], ['要检查', 'What to check', 1], ['教学例子', 'Teaching example', 1]],
+    '10/7': [['是什么', 'What it is', 1], ['要检查', 'What to check', 1], ['教学例子', 'Teaching example', 3]],
     '12/0': [['先有钱包', 'Start with a wallet', 1], ['币安钱包', 'Binance Wallet', 4]],
     '12/4': [['原生质押', 'Native staking', 1], ['平台理财', 'Platform yield', 1], ['年化', 'The annual rate', 1]],
     '12/8': [['涨和归零', 'Surge and zero', 1], ['不是彩票', 'Not a lottery', 1], ['一起算', 'Count both', 1]],

@@ -1732,6 +1732,16 @@ Swap 是把一种资产换成另一种。
 
 **教学虚构：** 源链→桥协议→目标链，封装版本与赎回风险。
 
+**举个例子：** 把 ERC-20 的 ETH，换成 BNB Chain 的 BNB。
+
+1. 出发链选以太坊，目标链选 BNB Chain。
+2. 钱包里留一点 ETH，付以太坊上的路费。
+3. 填数量，看清预计收到多少、手续费多少、要等多久。
+4. 收款地址填你自己在 BNB Chain 上的地址。
+5. 签名后耐心等到账，到账前别重复提交。
+6. 如果到账的是 BNB Chain 上的 ETH，不是 BNB，还要再兑换一次；有的跨链工具可以一步直接换成 BNB。
+7. 第一次先跨一小笔，到账了再跨剩下的。
+
 <div class="quiz" data-tone="box" data-correct="a" data-ok="答对了。跨链资产权利必然完全一样吗：不一定。" data-bad="答错了。跨链资产权利必然完全一样吗：不一定。"><h3>想一想</h3><p>跨链资产权利必然完全一样吗？</p><button type="button" class="option" data-answer="a">A. 不一定</button><button type="button" class="option" data-answer="b">B. 一定</button><button type="button" class="option" data-answer="c">C. 不用检查</button><button type="button" class="option" data-answer="d" data-note="这不是这道题要选的。回到题目里的说法再看一次。">D. 名字一样就一定</button><div class="feedback"></div></div>
 
 # 11｜如何研究一个项目？🔍

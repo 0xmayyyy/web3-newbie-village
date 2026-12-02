@@ -1717,6 +1717,16 @@ Note: For a first on-chain practice, finishing one correct small receive and one
 
 **Fictional teaching example:** source chain, then the bridge protocol, then the destination chain, with the wrapped version and the redemption risk.
 
+**Example:** turn ERC-20 ETH into BNB on BNB Chain.
+
+1. Pick Ethereum as the source chain and BNB Chain as the destination.
+2. Keep a little ETH in the wallet to pay the fee on Ethereum.
+3. Enter the amount and check how much you will receive, the fee, and how long it will take.
+4. Use your own BNB Chain address as the receiving address.
+5. After you sign, wait for it to arrive. Do not submit it again before it arrives.
+6. If what arrives is ETH on BNB Chain rather than BNB, you still need one more swap; some bridge tools can turn it into BNB in one step.
+7. The first time, bridge a small amount, and bridge the rest after it arrives.
+
 <div class="quiz" data-tone="box" data-correct="a" data-ok="Correct. The rights in a bridged asset are not necessarily exactly the same." data-bad="Not quite. The rights in a bridged asset are not necessarily exactly the same."><h3>Think it through</h3><p>Are the rights in a bridged asset necessarily exactly the same?</p><button type="button" class="option" data-answer="a">A. Not necessarily</button><button type="button" class="option" data-answer="b">B. Definitely</button><button type="button" class="option" data-answer="c">C. There is nothing to check</button><button type="button" class="option" data-answer="d" data-note="That is not the choice this question wants. Look again at what the question says.">D. Yes, if the name matches</button><div class="feedback"></div></div>
 
 # 11｜How to research a project 🔍
