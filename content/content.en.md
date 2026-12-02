@@ -1274,7 +1274,7 @@ Changing the app password cannot invalidate a seed phrase that has already leake
 
 **Fictional teaching example:** four layers, a public address, a secret private key, seed-phrase recovery, and the app password.
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. Changing the app password cannot invalidate a leaked seed phrase." data-bad="Not quite. Changing the app password cannot invalidate a leaked seed phrase."><h3>Think it through</h3><p>Can changing the app password invalidate a leaked seed phrase?</p><button type="button" class="option" data-answer="a">A. Yes</button><button type="button" class="option" data-answer="b">B. Uninstalling is enough</button><button type="button" class="option" data-answer="c" data-note="That is not the choice this question wants. Look again at what the question says.">C. Updating the app does it</button><button type="button" class="option" data-answer="d">D. No</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. Changing the app password cannot invalidate a leaked seed phrase." data-bad="Not quite. Changing the app password cannot invalidate a leaked seed phrase."><h3>Think it through</h3><p>Can changing the app password undo the risk of a leaked seed phrase or private key?</p><button type="button" class="option" data-answer="a">A. Yes</button><button type="button" class="option" data-answer="b">B. Uninstalling is enough</button><button type="button" class="option" data-answer="c" data-note="That is not the choice this question wants. Look again at what the question says.">C. Updating the app does it</button><button type="button" class="option" data-answer="d">D. No</button><div class="feedback"></div></div>
 
 ## Two different classifications
 
@@ -1664,6 +1664,11 @@ you usually also need a little ETH to pay that fare.
 Some wallets can pay it for you.
 Read the prompt in the wallet.
 
+Each network uses its own coin to pay the fee:
+ERC-20 —— ETH
+BNB Chain —— BNB
+TRON —— TRX
+
 **Fictional teaching example:** sending USDT on Ethereum needs an ETH network fee, or a supported sponsored payment;
 TRON has a separate resource model.
 
@@ -1711,6 +1716,16 @@ Bridging can involve contract risk, the verification mechanism, custody, liquidi
 Note: For a first on-chain practice, finishing one correct small receive and one correct small send matters more than rushing to bridge.
 
 **Fictional teaching example:** source chain, then the bridge protocol, then the destination chain, with the wrapped version and the redemption risk.
+
+**Example:** turn ERC-20 ETH into BNB on BNB Chain.
+
+1. Pick Ethereum as the source chain and BNB Chain as the destination.
+2. Keep a little ETH in the wallet to pay the fee on Ethereum.
+3. Enter the amount and check how much you will receive, the fee, and how long it will take.
+4. Use your own BNB Chain address as the receiving address.
+5. After you sign, wait for it to arrive. Do not submit it again before it arrives.
+6. If what arrives is ETH on BNB Chain rather than BNB, you still need one more swap; some bridge tools can turn it into BNB in one step.
+7. The first time, bridge a small amount, and bridge the rest after it arrives.
 
 <div class="quiz" data-tone="box" data-correct="a" data-ok="Correct. The rights in a bridged asset are not necessarily exactly the same." data-bad="Not quite. The rights in a bridged asset are not necessarily exactly the same."><h3>Think it through</h3><p>Are the rights in a bridged asset necessarily exactly the same?</p><button type="button" class="option" data-answer="a">A. Not necessarily</button><button type="button" class="option" data-answer="b">B. Definitely</button><button type="button" class="option" data-answer="c">C. There is nothing to check</button><button type="button" class="option" data-answer="d" data-note="That is not the choice this question wants. Look again at what the question says.">D. Yes, if the name matches</button><div class="feedback"></div></div>
 
@@ -1767,7 +1782,10 @@ Before you compare, check the date, the unit, the time range, and the definition
 
 **Check who can mint, freeze, or change the rules before you consider buying.**
 
-Who can upgrade the contract, pause it, mint more, freeze, or change fees? Can you sell normally? Is there a transfer tax, a blacklist, or a transfer restriction? Who controls the pool's liquidity?
+Who can upgrade the contract, pause it, mint more, freeze, or change fees?
+Can you sell normally?
+Is there a transfer tax, a blacklist, or a transfer restriction?
+Who controls the pool's liquidity?
 
 A safety scanner can only offer some clues. It cannot guarantee there is no malicious logic. A small test buy and sell also cannot prove you will be able to exit later.
 

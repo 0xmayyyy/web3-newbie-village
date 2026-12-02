@@ -1290,7 +1290,7 @@ Stoch RSI：对 RSI 再做随机指标处理，通常更敏感。
 
 **教学虚构：** 公开地址、秘密私钥、助记词恢复、App密码四层。
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="答对了。改App密码能使泄露助记词失效吗：不能。" data-bad="答错了。改App密码能使泄露助记词失效吗：不能。"><h3>想一想</h3><p>改App密码能使泄露助记词失效吗？</p><button type="button" class="option" data-answer="a">A. 能</button><button type="button" class="option" data-answer="b">B. 卸载即可</button><button type="button" class="option" data-answer="c" data-note="这不是这道题要选的。回到题目里的说法再看一次。">C. 把 App 更新到最新就能</button><button type="button" class="option" data-answer="d">D. 不能</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="d" data-ok="答对了。改App密码能使泄露助记词失效吗：不能。" data-bad="答错了。改App密码能使泄露助记词失效吗：不能。"><h3>想一想</h3><p>改App密码能挽回助记词/私钥泄露的风险吗？</p><button type="button" class="option" data-answer="a">A. 能</button><button type="button" class="option" data-answer="b">B. 卸载即可</button><button type="button" class="option" data-answer="c" data-note="这不是这道题要选的。回到题目里的说法再看一次。">C. 把 App 更新到最新就能</button><button type="button" class="option" data-answer="d">D. 不能</button><div class="feedback"></div></div>
 
 ## 两组不同的分类
 
@@ -1679,6 +1679,11 @@ API 密钥也是秘密。
 有些钱包可以帮你代付，
 具体看钱包里的提示。
 
+不同网络，用不同的币付路费：
+ERC-20 —— ETH
+BNB Chain —— BNB
+TRON —— TRX
+
 **教学虚构：** 以太坊转USDT需要ETH网络费或受支持的代付；
 TRON另有资源模型。
 
@@ -1726,6 +1731,16 @@ Swap 是把一种资产换成另一种。
 小提醒：第一次链上练习，先完成一笔正确的小额收转，比急着跨链更重要。
 
 **教学虚构：** 源链→桥协议→目标链，封装版本与赎回风险。
+
+**举个例子：** 把 ERC-20 的 ETH，换成 BNB Chain 的 BNB。
+
+1. 出发链选以太坊，目标链选 BNB Chain。
+2. 钱包里留一点 ETH，付以太坊上的路费。
+3. 填数量，看清预计收到多少、手续费多少、要等多久。
+4. 收款地址填你自己在 BNB Chain 上的地址。
+5. 签名后耐心等到账，到账前别重复提交。
+6. 如果到账的是 BNB Chain 上的 ETH，不是 BNB，还要再兑换一次；有的跨链工具可以一步直接换成 BNB。
+7. 第一次先跨一小笔，到账了再跨剩下的。
 
 <div class="quiz" data-tone="box" data-correct="a" data-ok="答对了。跨链资产权利必然完全一样吗：不一定。" data-bad="答错了。跨链资产权利必然完全一样吗：不一定。"><h3>想一想</h3><p>跨链资产权利必然完全一样吗？</p><button type="button" class="option" data-answer="a">A. 不一定</button><button type="button" class="option" data-answer="b">B. 一定</button><button type="button" class="option" data-answer="c">C. 不用检查</button><button type="button" class="option" data-answer="d" data-note="这不是这道题要选的。回到题目里的说法再看一次。">D. 名字一样就一定</button><div class="feedback"></div></div>
 
@@ -1782,7 +1797,9 @@ TVL 是按特定规则统计的锁定资产价值，会受币价和重复计算�
 
 **先查谁能增发、冻结、改规则，再考虑买。**
 
-谁能升级合约、暂停、增发、冻结或改变手续费？能否正常卖出，是否存在交易税、黑名单或限制转账？池子流动性由谁控制？
+谁能升级合约、暂停、增发、冻结或改变手续费？
+能否正常卖出，是否存在交易税、黑名单或限制转账？
+池子流动性由谁控制？
 
 安全检测工具只能提供部分线索，不能保证没有恶意逻辑。小额买卖测试也不能证明以后一定能退出。
 

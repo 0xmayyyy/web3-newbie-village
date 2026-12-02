@@ -334,7 +334,7 @@
     '10/4': [['路费', 'The fee', 3], ['教学例子', 'Teaching example', 1]],
     '10/5': [['怎么查', 'How to look', 1], ['两件事', 'Two statuses', 1], ['教学例子', 'Teaching example', 1]],
     '10/6': [['是什么', 'What it is', 1], ['先授权', 'Approve first', 1], ['教学例子', 'Teaching example', 1]],
-    '10/7': [['是什么', 'What it is', 1], ['要检查', 'What to check', 1], ['教学例子', 'Teaching example', 1]],
+    '10/7': [['是什么', 'What it is', 1], ['要检查', 'What to check', 1], ['教学例子', 'Teaching example', 3]],
     '12/0': [['先有钱包', 'Start with a wallet', 1], ['币安钱包', 'Binance Wallet', 4]],
     '12/4': [['原生质押', 'Native staking', 1], ['平台理财', 'Platform yield', 1], ['年化', 'The annual rate', 1]],
     '12/8': [['涨和归零', 'Surge and zero', 1], ['不是彩票', 'Not a lottery', 1], ['一起算', 'Count both', 1]],
@@ -542,6 +542,53 @@
     return esc(before) + '<br>' + em + esc(after);
   }
 
+  function clauseHtml(text, esc) {
+    var flat = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!flat) return '';
+    var parts = [];
+    var buf = '';
+    var i;
+    for (i = 0; i < flat.length; i++) {
+      var ch = flat.charAt(i);
+      buf += ch;
+      if ('，、；：,;:'.indexOf(ch) >= 0) {
+        parts.push(buf);
+        buf = '';
+      }
+    }
+    if (buf) parts.push(buf);
+    var html = '';
+    parts.forEach(function (part, index) {
+      var leadSpace = index > 0 && /^\s/.test(part);
+      var piece = part.replace(/^\s+/, '');
+      if (!piece) return;
+      if (leadSpace) html += ' ';
+      html += '<span class="clause">' + esc(piece) + '</span>';
+    });
+    return html;
+  }
+
+  var clauseFit = null;
+  function fitClauses(root) {
+    if (!root || !root.isConnected) return;
+    root.querySelectorAll('.hero p, .section-caption').forEach(function (para) {
+      var limit = para.clientWidth;
+      para.querySelectorAll('.clause').forEach(function (span) {
+        span.classList.remove('clause-wrap');
+        if (limit > 0 && span.scrollWidth > limit + 1) span.classList.add('clause-wrap');
+      });
+    });
+  }
+  function bindClauseFit(root) {
+    if (clauseFit) window.removeEventListener('resize', clauseFit);
+    clauseFit = function () { fitClauses(root); };
+    window.addEventListener('resize', clauseFit);
+    fitClauses(root);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { fitClauses(root); });
+    }
+  }
+
   function icon(name, cls) {
     return '<svg class="' + (cls || '') + '" aria-hidden="true"><use href="#lb-' + name + '"/></svg>';
   }
@@ -552,6 +599,7 @@
     if (t === '币与代币有什么区别？' || t === 'Coin or token?') return 'coins';
     if (t === '智能合约是什么？' || t === 'What is a smart contract?') return 'code';
     if (t === '正经术语' || t === 'Serious terms' || t === '社区玩梗翻译' || t === 'Community jokes') return 'planet';
+    if (t === '借贷' || t === 'Lending') return 'lending';
     return '';
   }
 
@@ -585,6 +633,9 @@
         '<div class="kind-coin is-native"><span class="coin-own"></span><span class="coin-disc"></span><b>' + native + '</b></div>' +
         '<div class="kind-coin is-token"><span class="coin-own"></span><span class="coin-disc"></span><b>' + token + '</b></div>' +
         '</div>';
+    }
+    if (type === 'lending') {
+      return '<img class="lending-art" src="assets/teach/lesson-12-lending.webp?v=20261202084500" alt="">';
     }
     if (type === 'code') {
       return '<div class="code-art"><div class="code-panel"><span class="code-mark">{ }</span><pre class="code-lines">function run() {\n  return ok\n}</pre></div></div>';
@@ -817,12 +868,12 @@
       '<div class="breadcrumb"><a href="#/">' + esc(pack.universe) + '</a><i>/</i><span>' + esc(ctx.planetName || '') + '</span><i>/</i><span>' + esc(crumbText) + '</span></div>' +
       '<div class="lesson-meta"><span class="eyebrow">' + esc(pack.eyebrow(lessonNo, ctx.chapterId)) + '</span><span class="duration">' + icon('clock') + '<span>' + esc(shownMinutes) + '</span></span></div>' +
       '<section class="hero" aria-labelledby="lb-title"><div class="hero-copy"><h1 id="lb-title">' + (headlineHtml || headline(ctx.title || '', esc)) + '</h1>' +
-      '<p>' + esc(lead ? lead.textContent.replace(/\s+/g, ' ').trim() : '') + '</p>' +
+      '<p>' + clauseHtml(lead ? lead.textContent : '', esc) + '</p>' +
       '<div class="hero-tools"><button type="button" class="pill" id="listen-toggle" aria-pressed="false">' + icon('sound') + '<span>' + esc(listen) + '</span></button>' +
       '<span class="listen-live" id="listen-live" hidden><button type="button" class="pill" id="listen-stop">' + esc(ctx.stopLabel || '停止') + '</button></span>' +
       '<button type="button" class="pill" id="lb-save" aria-pressed="' + (savedOn ? 'true' : 'false') + '">' + icon('bookmark') + '<span>' + esc(savedOn ? pack.saved : pack.save) + '</span></button></div></div>' +
       '<div class="hero-art" aria-hidden="true">' + art(artType, lang) + '</div></section>' +
-      (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose course-reader" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div>' + (proseLead ? '<div class="lb-prose course-reader" id="lb-prose"></div>' : '') + '<p class="section-caption">' + esc(sectionCaption) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div>' + (afterNodes && afterNodes.length ? '<div class="lb-prose course-reader" id="lb-after"></div>' : '') + '</section>' : '')) +
+      (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose course-reader" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div>' + (proseLead ? '<div class="lb-prose course-reader" id="lb-prose"></div>' : '') + '<p class="section-caption">' + clauseHtml(sectionCaption, esc) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div>' + (afterNodes && afterNodes.length ? '<div class="lb-prose course-reader" id="lb-after"></div>' : '') + '</section>' : '')) +
       (tip ? '<aside class="takeaway" id="lb-takeaway">' + icon('bulb', 'takeaway-icon') + '<div><b>' + esc(tipLabel) + '</b><div id="lb-takeaway-body"></div></div></aside>' : '') +
       '<div id="lb-quiz-slot"></div>' +
       '<div class="lesson-footer"><div class="footer-status"><button type="button" class="lb-prev" id="reader-prev"' + (ctx.atStart ? ' disabled' : '') + '>' + esc(ctx.prevLabel || '') + '</button><strong id="lb-status">' + esc(ctx.passed(ctx.index) ? ctx.nextLabel : ctx.lockedLabel) + '</strong></div>' +
@@ -830,6 +881,7 @@
       '</div><footer class="site-note"><span>' + esc(ctx.disclaimer || '') + '</span><span>' + esc(ctx.privacy || '') + '</span></footer></main></div></div>';
 
     var root = main.querySelector('.lb-root');
+    bindClauseFit(root);
     root._lb = {
       pack: pack,
       index: ctx.index,

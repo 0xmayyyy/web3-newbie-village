@@ -984,6 +984,25 @@
       labQuiet(lab);
     });
   }
+  function authorLineBreaks(p) {
+    var marks = [];
+    var seen = 0;
+    var walker = document.createTreeWalker(p, NodeFilter.SHOW_ALL);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeType === 3) seen += node.nodeValue.length;
+      else if (node.nodeName === 'BR' && !(node.classList && node.classList.contains('clause-br'))) marks.push(seen);
+    }
+    return marks;
+  }
+  function clauseLimit(start, next, breaks) {
+    var end = next;
+    var k;
+    for (k = 0; k < breaks.length; k++) {
+      if (breaks[k] > start && breaks[k] < end) end = breaks[k];
+    }
+    return end;
+  }
   function balanceProse(prose) {
     if (!prose) return;
     var keepSentences = prose.getAttribute('data-keep-sentences') === '1';
@@ -999,9 +1018,10 @@
       var lineWidth = p.clientWidth;
       if (lineWidth < 40) return;
       var budget = lineWidth - 1;
+      var authored = authorLineBreaks(p);
       var widths = [];
       for (var i = 0; i < cuts.length; i++) {
-        var end = i + 1 < cuts.length ? cuts[i + 1] : text.length;
+        var end = clauseLimit(cuts[i], i + 1 < cuts.length ? cuts[i + 1] : text.length, authored);
         widths.push(measureBox(p, cuts[i], end, 0));
       }
       var remaining = budget, at = [];
@@ -1015,13 +1035,13 @@
         else if (w <= budget) { at.push(cuts[i]); remaining = budget - w; }
         else {
           if (remaining < budget - 0.5) at.push(cuts[i]);
-          var endAt = i + 1 < cuts.length ? cuts[i + 1] : text.length;
+          var endAt = clauseLimit(cuts[i], i + 1 < cuts.length ? cuts[i + 1] : text.length, authored);
           remaining = Math.max(0, budget - measureBox(p, cuts[i], endAt, lineWidth));
         }
       }
       for (i = at.length - 1; i >= 0; i--) insertClauseBreak(p, at[i]);
       for (i = 1; i < cuts.length; i++) {
-        var clauseEnd = i + 1 < cuts.length ? cuts[i + 1] : p.textContent.length;
+        var clauseEnd = clauseLimit(cuts[i], i + 1 < cuts.length ? cuts[i + 1] : p.textContent.length, authored);
         var clauseRange = textRange(p, cuts[i], clauseEnd);
         if (!clauseRange) continue;
         var rects = clauseRange.getClientRects(), tops = [], n, top;
@@ -1337,7 +1357,7 @@
     var cur = visible[pos];
     var ids = readerChapterIds(planetIndex, id);
     var glossary = id === '13' && sec == null;
-    var blockLesson = /^(0[1-7]|09|13|15|17)$/.test(id);
+    var blockLesson = /^(0[1-9]|1[0-3]|15|17)$/.test(id);
     var highlight = glossary || blockLesson ? '' : firstExcerpt(cur.s.text || '');
     var pageTitle = (enteredByPath() && sec != null && cur && cur.s && cur.s.title) ? cur.s.title : c.title;
     document.title = t('title.ch', { id: c.id, title: pageTitle });
