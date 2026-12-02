@@ -552,6 +552,7 @@
     if (t === '币与代币有什么区别？' || t === 'Coin or token?') return 'coins';
     if (t === '智能合约是什么？' || t === 'What is a smart contract?') return 'code';
     if (t === '正经术语' || t === 'Serious terms' || t === '社区玩梗翻译' || t === 'Community jokes') return 'planet';
+    if (t === '借贷' || t === 'Lending') return 'lending';
     return '';
   }
 
@@ -585,6 +586,9 @@
         '<div class="kind-coin is-native"><span class="coin-own"></span><span class="coin-disc"></span><b>' + native + '</b></div>' +
         '<div class="kind-coin is-token"><span class="coin-own"></span><span class="coin-disc"></span><b>' + token + '</b></div>' +
         '</div>';
+    }
+    if (type === 'lending') {
+      return '<img class="lending-art" src="assets/teach/lesson-12-lending.webp?v=20261202084500" alt="">';
     }
     if (type === 'code') {
       return '<div class="code-art"><div class="code-panel"><span class="code-mark">{ }</span><pre class="code-lines">function run() {\n  return ok\n}</pre></div></div>';

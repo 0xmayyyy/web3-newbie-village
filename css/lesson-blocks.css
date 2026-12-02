@@ -204,3 +204,7 @@ body.is-lb main { max-width: none; margin: 0; padding: 0; }
 .lb-root[data-mode=day] .code-panel { background: linear-gradient(145deg, #f4ebfc, #d9c4ea 80%); border-color: #b895d1; box-shadow: 8px 12px 24px #9471ae22; }
 .lb-root[data-mode=day] .code-mark { color: #6a4a16; }
 .lb-root[data-mode=day] .code-lines { color: #2c2438; }
+.lb-root .hero-art .lending-art { width: min(100%, 270px); max-height: 248px; height: auto; object-fit: contain; display: block; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+@media (max-width: 560px) {
+  .lb-root .hero-art .lending-art { width: min(78vw, 240px); max-height: 210px; }
+}
