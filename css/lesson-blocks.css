@@ -227,3 +227,17 @@ body.is-lb main { max-width: none; margin: 0; padding: 0; }
 @media (max-width: 560px) {
   .lb-root .hero-art .lending-art { width: min(78vw, 240px); max-height: 210px; }
 }
+.lb-root #star-chart { width: 100%; }
+.lb-root .a1 button,
+.lb-root .a2 .a1-modes button,
+.lb-root .a1-fields input,
+.lb-root .star-quiz button,
+.lb-root .star-submit {
+  border: 1px solid rgba(230,199,158,.4);
+  background: #241c33;
+  color: #f5efff;
+}
+.lb-root .star-quiz button.is-right,
+.lb-root .a1 button.is-right { background: #1f8a4d; border-color: #1f8a4d; color: #fff; }
+.lb-root .star-quiz button.is-wrong,
+.lb-root .a1 button.is-wrong { background: #6e2c32; border-color: #6e2c32; color: #fff; }

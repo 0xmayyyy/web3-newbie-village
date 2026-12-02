@@ -778,13 +778,36 @@
       return { tag: el.tagName, className: typeof el.className === 'string' ? el.className : '', text: el.textContent || '', el: el };
     });
     var where = plan(described);
-    var built = cardsFromBlocks(described, lang, (ctx.chapterId || '') + '/' + ctx.index);
+    var built;
     var lead = null;
     var quiz = null;
-    described.forEach(function (block, index) {
-      if (where[index] === 'hero') lead = block.el;
-      else if (where[index] === 'quiz') quiz = block.el;
-    });
+    if (ctx.layout === 'star') {
+      var starCards = [];
+      var starAfter = [];
+      described.forEach(function (block) {
+        if (block.el.getAttribute && block.el.getAttribute('data-widget')) {
+          starAfter.push(block);
+          return;
+        }
+        if (!lead && String(block.tag || '').toUpperCase() === 'P') {
+          lead = block.el;
+          return;
+        }
+        var name = (block.el.getAttribute && block.el.getAttribute('data-label')) || (lang === 'en' ? 'Read' : '讲解');
+        starCards.push({ kind: 'intro', heading: name, tabLabel: name, nodes: [block], countHeading: false });
+      });
+      while (starCards.length > 4) {
+        var extraCard = starCards.pop();
+        starCards[starCards.length - 1].nodes = starCards[starCards.length - 1].nodes.concat(extraCard.nodes);
+      }
+      built = { cards: starCards, after: starAfter, tip: null };
+    } else {
+      built = cardsFromBlocks(described, lang, (ctx.chapterId || '') + '/' + ctx.index);
+      described.forEach(function (block, index) {
+        if (where[index] === 'hero') lead = block.el;
+        else if (where[index] === 'quiz') quiz = block.el;
+      });
+    }
     var cards = built.cards;
     var tip = built.tip;
     var plainIntro = !!built.plain;
@@ -865,7 +888,7 @@
       '<ol class="lesson-list">' + rows + '</ol>' +
       '<div class="sidebar-bottom"><div class="sidebar-note"><p>' + esc(ctx.tip || '') + '</p></div></div></aside>' +
       '<main class="content-wrap"><div class="content reading" id="reader-prose">' +
-      '<div class="breadcrumb"><a href="#/">' + esc(pack.universe) + '</a><i>/</i><span>' + esc(ctx.planetName || '') + '</span><i>/</i><span>' + esc(crumbText) + '</span></div>' +
+      '<div class="breadcrumb"><a href="#/">' + esc(pack.universe) + '</a><i>/</i>' + (ctx.planetHref ? '<a href="' + esc(ctx.planetHref) + '">' + esc(ctx.planetName || '') + '</a>' : '<span>' + esc(ctx.planetName || '') + '</span>') + (ctx.midCrumb ? '<i>/</i><a href="' + esc(ctx.midHref || '#') + '">' + esc(ctx.midCrumb) + '</a>' : '') + '<i>/</i><span>' + esc(crumbText) + '</span></div>' +
       '<div class="lesson-meta"><span class="eyebrow">' + esc(pack.eyebrow(lessonNo, ctx.chapterId)) + '</span><span class="duration">' + icon('clock') + '<span>' + esc(shownMinutes) + '</span></span></div>' +
       '<section class="hero" aria-labelledby="lb-title"><div class="hero-copy"><h1 id="lb-title">' + (headlineHtml || headline(ctx.title || '', esc)) + '</h1>' +
       '<p>' + clauseHtml(lead ? lead.textContent : '', esc) + '</p>' +
@@ -1011,7 +1034,7 @@
       btn.addEventListener('click', function () {
         if (btn.disabled) return;
         menu(false);
-        location.hash = '#/c/' + (ctx.chapterId || '01') + '/' + btn.getAttribute('data-sec');
+        location.hash = ctx.hashFor ? ctx.hashFor(btn.getAttribute('data-sec')) : ('#/c/' + (ctx.chapterId || '01') + '/' + btn.getAttribute('data-sec'));
       });
     });
     var themeBtn = root.querySelector('#lb-mode');

@@ -1503,7 +1503,105 @@
         '<button type="button" data-practice="C" aria-pressed="false">' + api.t('star.practiceC') + '</button>';
     var practiceAnswer = lesson.check ? lesson.check.answer : 'A';
     var practiceMiss = lesson.check && lesson.check.miss ? L(lesson.check.miss, lang) : api.t('star.practiceMiss');
-    main.innerHTML =
+    function originalStarBody() {
+      return '<div class="star-original star-lesson">' +
+        '<section class="star-scene"><img class="star-mascot" src="assets/img/footer-character.webp" alt=""><div><h3>' + sceneQ + '</h3><p class="star-one">' + api.esc(L(lesson.one, lang)) + '</p></div></section>' +
+        '<section class="star-stage"><h3>' + api.t('star.watch') + '</h3><div id="star-chart"></div></section>' +
+        '<section class="star-prose"><h3>' + api.t('star.define') + '</h3>' + proseLines(L(lesson.explain, lang), api.esc, ['；', '\n']) + '</section>' +
+        (lesson.topic ? '<section class="star-topic"><h3>' + api.esc(L(lesson.topic.title, lang)) + '</h3>' + proseLines(L(lesson.topic.body, lang), api.esc, ['；', '\n']) + '</section>' : '') +
+        (L(lesson.example, lang) ? '<section class="star-contrast"><h3>' + api.t('star.contrast') + '</h3>' + proseLines(L(lesson.example, lang), api.esc, ['；']) + '</section>' : '') +
+        '<section class="star-pit"><h3>' + api.t('star.pitfalls') + '</h3><ul>' + (lesson.pitfalls || []).map(function (item) { return '<li>' + api.esc(L(item, lang)) + '</li>'; }).join('') + '</ul></section>' +
+        '<section class="star-do"><h3>' + api.t('star.tryHands') + '</h3><p>' + practiceAsk + '</p><div class="star-quiz" role="group">' + practiceButtons + '</div><p class="star-feedback" id="practice-feedback" role="status"></p></section>' +
+        '<section class="star-check"><h3>' + api.t('star.quiz') + '</h3>' + (lesson.quizzes ? lesson.quizzes.map(function (q, qi) {
+          return '<div class="star-q" data-qi="' + qi + '"><p>' + (qi + 1) + '. ' + api.esc(L(q.q, lang)) + '</p><div class="star-quiz" role="group">' +
+            q.options.map(function (opt) {
+              return '<button type="button" data-qi="' + qi + '" data-choice="' + opt.id + '" aria-pressed="false">' + opt.id + '. ' + api.esc(L(opt, lang)) + '</button>';
+            }).join('') +
+            '</div><button type="button" class="star-submit" data-quiz-retry="' + qi + '" hidden>' + api.t('star.quizRetry') + '</button><p class="star-feedback" data-quiz-feedback="' + qi + '" role="status"></p></div>';
+        }).join('') : '<div class="star-quiz" role="group" aria-labelledby="quiz-q"><p id="quiz-q">' + api.esc(L(lesson.quiz.q, lang)) + '</p>' +
+          lesson.quiz.options.map(function (opt) {
+            return '<button type="button" data-choice="' + opt.id + '" aria-pressed="false">' + opt.id + '. ' + api.esc(L(opt, lang)) + '</button>';
+          }).join('') +
+          '</div><button type="button" class="star-submit" id="quiz-retry" hidden>' + api.t('star.quizRetry') + '</button><p class="star-feedback" id="quiz-feedback" role="status"></p>') + '</section>' +
+        '<section class="star-lab"><h3>' + api.t('star.verify') + '</h3><p>' + api.esc(L(lesson.practice, lang)) + '</p><a class="star-go" href="' + labHref + '">' + api.t('star.practiceGo') + '</a></section>' +
+        '</div>';
+    }
+    function useStarShell() {
+      if (!window.LESSON_BLOCKS) return false;
+      var chartLesson = !!lesson.chart;
+      var bits = ['<p>' + api.esc(L(lesson.one, lang)) + '</p>'];
+      if (!chartLesson) {
+        bits.push('<section data-label="' + api.esc(api.t('star.define')) + '"><h3>' + api.t('star.define') + '</h3>' + proseLines(L(lesson.explain, lang), api.esc, ['；', '\n']) + '</section>');
+        if (lesson.topic) bits.push('<section data-label="' + api.esc(L(lesson.topic.title, lang)) + '"><h3>' + api.esc(L(lesson.topic.title, lang)) + '</h3>' + proseLines(L(lesson.topic.body, lang), api.esc, ['；', '\n']) + '</section>');
+        if (L(lesson.example, lang)) bits.push('<section data-label="' + api.esc(api.t('star.contrast')) + '"><h3>' + api.t('star.contrast') + '</h3>' + proseLines(L(lesson.example, lang), api.esc, ['；']) + '</section>');
+        bits.push('<section data-label="' + api.esc(api.t('star.pitfalls')) + '"><h3>' + api.t('star.pitfalls') + '</h3><ul>' + (lesson.pitfalls || []).map(function (item) { return '<li>' + api.esc(L(item, lang)) + '</li>'; }).join('') + '</ul></section>');
+        bits.push('<section data-label="' + api.esc(api.t('star.tryHands')) + '"><h3>' + api.t('star.tryHands') + '</h3><p>' + practiceAsk + '</p><div class="star-quiz" role="group">' + practiceButtons + '</div><p class="star-feedback" id="practice-feedback" role="status"></p><h3>' + api.t('star.quiz') + '</h3>' + (lesson.quizzes ? lesson.quizzes.map(function (q, qi) {
+          return '<div class="star-q" data-qi="' + qi + '"><p>' + (qi + 1) + '. ' + api.esc(L(q.q, lang)) + '</p><div class="star-quiz" role="group">' +
+            q.options.map(function (opt) {
+              return '<button type="button" data-qi="' + qi + '" data-choice="' + opt.id + '" aria-pressed="false">' + opt.id + '. ' + api.esc(L(opt, lang)) + '</button>';
+            }).join('') +
+            '</div><button type="button" class="star-submit" data-quiz-retry="' + qi + '" hidden>' + api.t('star.quizRetry') + '</button><p class="star-feedback" data-quiz-feedback="' + qi + '" role="status"></p></div>';
+        }).join('') : '<div class="star-quiz" role="group"><p>' + api.esc(L(lesson.quiz.q, lang)) + '</p>' +
+          lesson.quiz.options.map(function (opt) {
+            return '<button type="button" data-choice="' + opt.id + '" aria-pressed="false">' + opt.id + '. ' + api.esc(L(opt, lang)) + '</button>';
+          }).join('') +
+          '</div><button type="button" class="star-submit" id="quiz-retry" hidden>' + api.t('star.quizRetry') + '</button><p class="star-feedback" id="quiz-feedback" role="status"></p>') +
+          '<h3>' + api.t('star.verify') + '</h3><p>' + api.esc(L(lesson.practice, lang)) + '</p><a class="star-go" href="' + labHref + '">' + api.t('star.practiceGo') + '</a></section>');
+      }
+      var pos = 0;
+      chapter.lessons.forEach(function (item, index) { if (item.id === lessonId) pos = index; });
+      document.body.classList.add('is-lb');
+      window.LESSON_BLOCKS.render(main, {
+        layout: 'star',
+        lang: lang,
+        esc: api.esc,
+        title: L(lesson.title, lang),
+        html: bits.join(''),
+        index: pos,
+        pos: pos,
+        total: chapter.lessons.length,
+        sections: chapter.lessons.map(function (item, index) { return { i: index, title: L(item.title, lang) }; }),
+        chapterId: chapterId,
+        chapterTitle: L(chapter.title, lang),
+        planetName: api.t('atlas.advanced.name'),
+        planetSub: api.t('atlas.advanced.sub'),
+        planetHref: '#/star',
+        midCrumb: L(chapter.title, lang),
+        midHref: '#/star/' + chapterId,
+        tip: '',
+        privacy: api.t('privacy'),
+        disclaimer: '',
+        brand: api.t('brand'),
+        listen: api.t('reader.listen'),
+        stopLabel: api.t('reader.listen.stop'),
+        prevLabel: api.t('star.prev'),
+        nextLabel: api.t('star.next'),
+        lockedLabel: api.t('reader.locked'),
+        ended: !(next && next.status === 'live'),
+        atStart: !(prev && prev.status === 'live'),
+        hashFor: function (sec) {
+          var item = chapter.lessons[+sec];
+          return item && item.status === 'live' ? '#/star/' + chapterId + '/' + item.id : '#/star/' + chapterId;
+        },
+        canEnter: function (si) { return !!(chapter.lessons[si] && chapter.lessons[si].status === 'live'); },
+        passed: function (si) { return !!(chapter.lessons[si] && api.isDone('star-' + chapterId + '-' + chapter.lessons[si].id)); }
+      });
+      var prevBtn = document.getElementById('reader-prev');
+      var nextBtn = document.getElementById('reader-next');
+      if (prevBtn && prev && prev.status === 'live') prevBtn.addEventListener('click', function () { location.hash = '#/star/' + chapterId + '/' + prev.id; });
+      if (nextBtn && next && next.status === 'live') nextBtn.addEventListener('click', function () { location.hash = '#/star/' + chapterId + '/' + next.id; });
+      if (chartLesson) {
+        var hero = main.querySelector('.hero');
+        if (hero) hero.insertAdjacentHTML('afterend', originalStarBody());
+      }
+      main.querySelectorAll('.role-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); });
+        });
+      });
+      return true;
+    }
+    if (!useStarShell()) main.innerHTML =
       '<div class="course-reader star-page"><p class="star-crumb"><a href="#/">' + api.t('crumb.home') + '</a> / <a href="#/star">' + api.t('atlas.advanced.name') + '</a> / <a href="#/star/' + chapterId + '">' + api.esc(L(chapter.title, lang)) + '</a> / ' + chapterId + '-' + lessonId + '</p>' +
       '<article class="reading star-lesson"><p class="star-kicker">' + chapterId + '-' + lessonId + ' · ' + api.t('star.minutes', { n: minutes(lesson) }) + (done ? ' · ' + api.t('star.done') : '') + '</p>' +
       (api.listenBar ? api.listenBar() : '') +
@@ -1589,7 +1687,7 @@
           var whyField = (q.whyFor && q.whyFor[pick]) ? q.whyFor[pick] : q.why;
           paintAnswer(box.querySelector('[data-quiz-feedback]'), right, api.t(right ? 'star.quizOk' : 'star.quizNo'), L(whyField, lang));
           box.querySelector('[data-quiz-retry]').hidden = false;
-          if (right) { solved[qi] = true; markLesson(); }
+          if (right) { solved[qi] = true; markLesson(); if (window.LESSON_BLOCKS && LESSON_BLOCKS.sync) LESSON_BLOCKS.sync(); }
         });
       });
       main.querySelectorAll('[data-quiz-retry]').forEach(function (btn) {
@@ -1622,6 +1720,7 @@
         quizRetry.hidden = false;
         if (right) {
           api.setDone('star-' + chapterId + '-' + lessonId);
+          if (window.LESSON_BLOCKS && LESSON_BLOCKS.sync) LESSON_BLOCKS.sync();
           if (mascot) mascot.classList.add('is-right');
           var kick = main.querySelector('.star-kicker');
           if (kick && kick.textContent.indexOf(api.t('star.done')) < 0) kick.textContent += ' · ' + api.t('star.done');

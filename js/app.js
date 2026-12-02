@@ -1007,7 +1007,7 @@
     if (!prose) return;
     var keepSentences = prose.getAttribute('data-keep-sentences') === '1';
     prose.querySelectorAll('p').forEach(function (p) {
-      if (p.closest('.uid-compare, .diagram, .cosmic-scene, .orbit-scene, .quiz, .checklist, .steps, .step, .compare, .key, .teach-status, table, thead, tbody, pre, .summary, .tool-card, .tool-grid, .ch03-lab, button')) return;
+      if (p.closest('.star-original, .uid-compare, .diagram, .cosmic-scene, .orbit-scene, .quiz, .checklist, .steps, .step, .compare, .key, .teach-status, table, thead, tbody, pre, .summary, .tool-card, .tool-grid, .ch03-lab, button')) return;
       if (p.querySelector('table, pre, code, button, img, svg, .uid-compare, .tool-card')) return;
       p.querySelectorAll('br.clause-br').forEach(function (br) { br.remove(); });
       if (p.classList.contains('keep-lines')) return;
