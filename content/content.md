@@ -1290,7 +1290,7 @@ Stoch RSI：对 RSI 再做随机指标处理，通常更敏感。
 
 **教学虚构：** 公开地址、秘密私钥、助记词恢复、App密码四层。
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="答对了。改App密码能使泄露助记词失效吗：不能。" data-bad="答错了。改App密码能使泄露助记词失效吗：不能。"><h3>想一想</h3><p>改App密码能使泄露助记词失效吗？</p><button type="button" class="option" data-answer="a">A. 能</button><button type="button" class="option" data-answer="b">B. 卸载即可</button><button type="button" class="option" data-answer="c" data-note="这不是这道题要选的。回到题目里的说法再看一次。">C. 把 App 更新到最新就能</button><button type="button" class="option" data-answer="d">D. 不能</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="d" data-ok="答对了。改App密码能使泄露助记词失效吗：不能。" data-bad="答错了。改App密码能使泄露助记词失效吗：不能。"><h3>想一想</h3><p>改App密码能挽回助记词/私钥泄露的风险吗？</p><button type="button" class="option" data-answer="a">A. 能</button><button type="button" class="option" data-answer="b">B. 卸载即可</button><button type="button" class="option" data-answer="c" data-note="这不是这道题要选的。回到题目里的说法再看一次。">C. 把 App 更新到最新就能</button><button type="button" class="option" data-answer="d">D. 不能</button><div class="feedback"></div></div>
 
 ## 两组不同的分类
 
