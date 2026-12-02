@@ -1782,7 +1782,10 @@ Before you compare, check the date, the unit, the time range, and the definition
 
 **Check who can mint, freeze, or change the rules before you consider buying.**
 
-Who can upgrade the contract, pause it, mint more, freeze, or change fees? Can you sell normally? Is there a transfer tax, a blacklist, or a transfer restriction? Who controls the pool's liquidity?
+Who can upgrade the contract, pause it, mint more, freeze, or change fees?
+Can you sell normally?
+Is there a transfer tax, a blacklist, or a transfer restriction?
+Who controls the pool's liquidity?
 
 A safety scanner can only offer some clues. It cannot guarantee there is no malicious logic. A small test buy and sell also cannot prove you will be able to exit later.
 
