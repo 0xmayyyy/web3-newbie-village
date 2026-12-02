@@ -481,7 +481,7 @@
       draw.forEach(function (bar) { if (bar.v > volMax) volMax = bar.v; });
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? '#26A69A' : '#EF5350';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(2.4, slot * 0.58);
@@ -1151,7 +1151,7 @@
       }
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? '#26A69A' : '#EF5350';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(1.6, slot * 0.62);
@@ -1177,7 +1177,7 @@
         if (!state.showHist || hist == null) return;
         var prev = abs > 0 ? pack.macd.hist[abs - 1] : null;
         var growing = prev == null || (hist >= 0 ? hist >= prev : hist <= prev);
-        var color = hist >= 0 ? (growing ? '#1f8a4d' : '#145c34') : (growing ? '#d4534e' : '#6e2c32');
+        var color = hist >= 0 ? (growing ? '#26A69A' : '#145c34') : (growing ? '#EF5350' : '#6e2c32');
         var xc = padL + i * slot + slot / 2;
         var y1 = my(0);
         var y2 = my(hist);
@@ -1203,9 +1203,9 @@
         var at = my((dif + dea) / 2);
         var bump = (i % 2) * 10;
         if (kind === 'gold') {
-          bits.push('<text data-cross="gold" x="' + xc + '" y="' + Math.min(macTop + macH - 2, at + 14 + bump) + '" text-anchor="middle" fill="#1f8a4d" font-size="11">' + (zh ? '金叉' : 'Gold') + '</text>');
+          bits.push('<text data-cross="gold" x="' + xc + '" y="' + Math.min(macTop + macH - 2, at + 14 + bump) + '" text-anchor="middle" fill="#26A69A" font-size="11">' + (zh ? '金叉' : 'Gold') + '</text>');
         } else {
-          bits.push('<text data-cross="death" x="' + xc + '" y="' + Math.max(macTop + 11, at - 6 - bump) + '" text-anchor="middle" fill="#d4534e" font-size="11">' + (zh ? '死叉' : 'Death') + '</text>');
+          bits.push('<text data-cross="death" x="' + xc + '" y="' + Math.max(macTop + 11, at - 6 - bump) + '" text-anchor="middle" fill="#EF5350" font-size="11">' + (zh ? '死叉' : 'Death') + '</text>');
         }
       });
       function link(points, pane) {
@@ -1266,7 +1266,7 @@
         '<div class="a1"><p class="a1-flag">' + (zh ? '模拟行情·非实时' : 'Simulated tape · not live') + '</p>' +
         '<p>' + (zh ? '上面是 K 线，下面是 MACD。' : 'Candles are on top, and MACD is below.') + '</p>' +
         '<div class="macd-scroll">' + bits.join('') + '</div>' +
-        '<p class="star-key"><span><i style="background:#f4cb82"></i>' + (zh ? '快线' : 'Fast line') + '</span><span><i style="background:#8eb4ff"></i>' + (zh ? '慢线' : 'Slow line') + '</span><span><i style="background:#1f8a4d"></i>' + (zh ? '绿柱' : 'Green bar') + '</span><span><i style="background:#d4534e"></i>' + (zh ? '红柱' : 'Red bar') + '</span><span>0 ' + (zh ? '轴' : 'line') + '</span></p>' +
+        '<p class="star-key"><span><i style="background:#f4cb82"></i>' + (zh ? '快线' : 'Fast line') + '</span><span><i style="background:#8eb4ff"></i>' + (zh ? '慢线' : 'Slow line') + '</span><span><i style="background:#26A69A"></i>' + (zh ? '绿柱' : 'Green bar') + '</span><span><i style="background:#EF5350"></i>' + (zh ? '红柱' : 'Red bar') + '</span><span>0 ' + (zh ? '轴' : 'line') + '</span></p>' +
         '<p>' + (state.scene === 'fail'
           ? (zh ? '反例：快线穿过慢线之后，价格还是继续跌。' : 'Counterexample: after the fast line crosses the slow line, price still keeps falling.')
           : (zh ? '小练习：点出一根金叉。金叉不是买入按钮。' : 'Short practice: tap a golden cross. A golden cross is not a buy button.')) + '</p>' +
@@ -1785,7 +1785,7 @@
       }
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? '#26A69A' : '#EF5350';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(1.6, slot * 0.62);
@@ -2418,7 +2418,7 @@
       bits.push('<rect width="' + w + '" height="' + h + '" fill="#120e21"></rect>');
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? '#26A69A' : '#EF5350';
         var xc = padL + i * slot + slot / 2;
         var bw = Math.max(1.5, slot * 0.62);
         bits.push('<line x1="' + xc + '" y1="' + y(bar.h) + '" x2="' + xc + '" y2="' + y(bar.l) + '" stroke="' + color + '" stroke-width="1.1"></line>');
@@ -2437,7 +2437,7 @@
         var xc = padL + i * slot + slot / 2;
         var y1 = my(0);
         var y2 = my(hist);
-        bits.push('<rect x="' + (xc - Math.max(1, slot * 0.28)) + '" y="' + Math.min(y1, y2) + '" width="' + Math.max(1.6, slot * 0.5) + '" height="' + Math.max(1, Math.abs(y2 - y1)) + '" fill="' + (hist >= 0 ? '#1f8a4d' : '#d4534e') + '" opacity="0.85"></rect>');
+        bits.push('<rect x="' + (xc - Math.max(1, slot * 0.28)) + '" y="' + Math.min(y1, y2) + '" width="' + Math.max(1.6, slot * 0.5) + '" height="' + Math.max(1, Math.abs(y2 - y1)) + '" fill="' + (hist >= 0 ? '#26A69A' : '#EF5350') + '" opacity="0.85"></rect>');
       });
       line(pack.dif, '#f4cb82', false, my);
       line(pack.dea, '#8eb4ff', true, my);
@@ -2530,7 +2530,7 @@
       bits.push('<rect width="' + w + '" height="' + h + '" fill="#120e21"></rect>');
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? '#26A69A' : '#EF5350';
         var xc = padL + i * slot + slot / 2;
         var bw = Math.max(2.2, slot * 0.55);
         bits.push('<line x1="' + xc + '" y1="' + y(bar.h) + '" x2="' + xc + '" y2="' + y(bar.l) + '" stroke="' + color + '"></line>');
@@ -2850,7 +2850,7 @@
       }
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? '#26A69A' : '#EF5350';
         var xc = padL + i * slot + slot / 2;
         var bw = Math.max(2.4, slot * 0.55);
         bits.push('<line x1="' + xc + '" y1="' + y(bar.h) + '" x2="' + xc + '" y2="' + y(bar.l) + '" stroke="' + color + '"></line>');
@@ -3353,7 +3353,7 @@
       });
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? '#26A69A' : '#EF5350';
         var xc = xAt(i);
         var bw = Math.max(1.8, slot * 0.62);
         bits.push('<line x1="' + xc + '" y1="' + y(bar.h) + '" x2="' + xc + '" y2="' + y(bar.l) + '" stroke="' + color + '"></line>');
