@@ -227,3 +227,40 @@ body.is-lb main { max-width: none; margin: 0; padding: 0; }
 @media (max-width: 560px) {
   .lb-root .hero-art .lending-art { width: min(78vw, 240px); max-height: 210px; }
 }
+
+.lb-root { --read: #f7f5fb; }
+.lb-root[data-mode=day] { --read: #1a1422; }
+.lb-root .content :is(h1, h2, h3, h4, p, li, td, th, label, figcaption, small, b, strong, legend, caption):not(#star-chart *),
+.lb-root .content :is(.question, .option, .section-caption, .diagram-caption, .star-one, .lb-prev, .footer-status, .site-note, .takeaway, .detail-label, .detail-example, .teach-status, .caption, .checkrow, .checkrow b, .checkrow small, .step p, .step b, .compare p, .uid, .identity, .scene-bottom):not(#star-chart *) {
+  color: var(--read);
+}
+.lb-root .content .option:not(.selected):not(.is-right):not(.is-wrong),
+.lb-root .content .star-quiz button:not(.is-right):not(.is-wrong),
+.lb-root .content .star-submit,
+.lb-root .content .lab-reset {
+  color: var(--read);
+}
+.lb-root[data-mode=day] .content .star-quiz button:not(.is-right):not(.is-wrong),
+.lb-root[data-mode=day] .content .star-submit {
+  background: #fff;
+  border-color: #d5cbe0;
+}
+.lb-root .content h1 em { color: var(--purple); }
+.lb-root .content .key strong,
+.lb-root .content .tag,
+.lb-root .content .compare b,
+.lb-root .content .lb-prose a,
+.lb-root .content .role-copy a { color: var(--gold); }
+.lb-root .content .breadcrumb,
+.lb-root .content .breadcrumb a { color: var(--read); }
+.lb-root .next-button { color: #fff; }
+.lb-root[data-mode=day] .next-button:disabled { color: var(--read); }
+.lb-root .content .feedback,
+.lb-root .content .star-feedback.is-right,
+.lb-root .content .star-feedback.is-wrong,
+.lb-root .content .is-right,
+.lb-root .content .is-wrong,
+.lb-root .content .option.selected.correct,
+.lb-root .content .option.selected.correct span,
+.lb-root .content .option.selected.wrong,
+.lb-root .content .option.selected.wrong span { color: #fff; }
