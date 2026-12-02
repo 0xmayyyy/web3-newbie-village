@@ -1664,6 +1664,11 @@ you usually also need a little ETH to pay that fare.
 Some wallets can pay it for you.
 Read the prompt in the wallet.
 
+Each network uses its own coin to pay the fee:
+ERC-20 —— ETH
+BNB Chain —— BNB
+TRON —— TRX
+
 **Fictional teaching example:** sending USDT on Ethereum needs an ETH network fee, or a supported sponsored payment;
 TRON has a separate resource model.
 
