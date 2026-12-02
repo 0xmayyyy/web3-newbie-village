@@ -140,7 +140,7 @@
       var yC = yOf(candle.c, candle);
       var bodyY = Math.min(yO, yC);
       var bodyH = Math.max(2, Math.abs(yC - yO));
-      var color = r.up ? '#1f8a4d' : '#d4534e';
+      var color = r.up ? '#26A69A' : '#EF5350';
       var svgBits = '';
       if (mode === 'path') {
         var path = PATHS[pathKey];
@@ -344,7 +344,7 @@
       }
       function candle(bar, i, x, wide, badge) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? '#26A69A' : '#EF5350';
         var xc = x + wide / 2;
         var yH = yPrice(bar.h);
         var yL = yPrice(bar.l);
@@ -596,7 +596,7 @@
       dashes.forEach(function (point) { if (!byIndex[point.i]) byIndex[point.i] = point; });
       bars.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? '#26A69A' : '#EF5350';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(3, slot * 0.62);
@@ -818,7 +818,7 @@
       band(mine, 'a4-user');
       bars.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? '#26A69A' : '#EF5350';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(4, slot * 0.58);
@@ -1064,7 +1064,7 @@
       var marks = { 2: '①', 6: '②', 7: '③' };
       all.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? '#26A69A' : '#EF5350';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(4, slot * 0.55);
@@ -1232,7 +1232,7 @@
       bits.push('<rect x="' + padL + '" y="' + yTop + '" width="' + plot + '" height="' + (yBot - yTop) + '" fill="rgba(230,199,158,.16)"></rect>');
       view.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? '#26A69A' : '#EF5350';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(5, slot * 0.56);
@@ -1353,7 +1353,7 @@
       });
       bars.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? '#26A69A' : '#EF5350';
         var dim = quad && tagOf(i) !== quad;
         var x = padL + i * slot;
         var xc = x + slot / 2;
@@ -1503,7 +1503,124 @@
         '<button type="button" data-practice="C" aria-pressed="false">' + api.t('star.practiceC') + '</button>';
     var practiceAnswer = lesson.check ? lesson.check.answer : 'A';
     var practiceMiss = lesson.check && lesson.check.miss ? L(lesson.check.miss, lang) : api.t('star.practiceMiss');
-    main.innerHTML =
+    function quizBlock() {
+      return lesson.quizzes ? lesson.quizzes.map(function (q, qi) {
+        return '<div class="star-q" data-qi="' + qi + '"><p>' + (qi + 1) + '. ' + api.esc(L(q.q, lang)) + '</p><div class="star-quiz" role="group">' +
+          q.options.map(function (opt) {
+            return '<button type="button" data-qi="' + qi + '" data-choice="' + opt.id + '" aria-pressed="false">' + opt.id + '. ' + api.esc(L(opt, lang)) + '</button>';
+          }).join('') +
+          '</div><button type="button" class="star-submit" data-quiz-retry="' + qi + '" hidden>' + api.t('star.quizRetry') + '</button><p class="star-feedback" data-quiz-feedback="' + qi + '" role="status"></p></div>';
+      }).join('') : '<div class="star-quiz" role="group" aria-labelledby="quiz-q"><p id="quiz-q">' + api.esc(L(lesson.quiz.q, lang)) + '</p>' +
+        lesson.quiz.options.map(function (opt) {
+          return '<button type="button" data-choice="' + opt.id + '" aria-pressed="false">' + opt.id + '. ' + api.esc(L(opt, lang)) + '</button>';
+        }).join('') +
+        '</div><button type="button" class="star-submit" id="quiz-retry" hidden>' + api.t('star.quizRetry') + '</button><p class="star-feedback" id="quiz-feedback" role="status"></p>';
+    }
+    function modTitle(num, key) {
+      return '<h2 class="star-mod-title"><span>' + num + '</span>' + api.t(key) + '</h2>';
+    }
+    function starModules() {
+      var explain = proseLines(L(lesson.explain, lang), api.esc, ['；', '\n']);
+      var topic = lesson.topic ? '<h3>' + api.esc(L(lesson.topic.title, lang)) + '</h3>' + proseLines(L(lesson.topic.body, lang), api.esc, ['；', '\n']) : '';
+      var hasCase = !!L(lesson.example, lang);
+      var nextLink = next && next.status === 'live'
+        ? '<p class="star-next"><a href="#/star/' + chapterId + '/' + next.id + '">' + api.t('star.next') + '</a></p>'
+        : '';
+      return '<div class="star-modules star-lesson" data-case="' + (hasCase ? '1' : '0') + '" data-chart="' + (lesson.chart ? '1' : '0') + '">' +
+        '<section class="star-mod" data-mod="explain">' + modTitle('02', 'star.mod.explain') +
+        '<h3 class="star-scene-q">' + sceneQ + '</h3>' + explain + topic + '</section>' +
+        (lesson.chart ? '<section class="star-mod" data-mod="chart">' + modTitle('03', 'star.mod.chart') +
+          '<div class="star-panel"><div class="star-panel-bar"><h3>' + api.t('star.watch') + '</h3><span class="star-sim-tag">' + api.t('star.simLive') + '</span></div><div id="star-chart"></div>' +
+          '<div class="star-hands"><p>' + practiceAsk + '</p><div class="star-quiz" role="group">' + practiceButtons + '</div><p class="star-feedback" id="practice-feedback" role="status"></p></div></div></section>' : '') +
+        (hasCase ? '<section class="star-mod" data-mod="case">' + modTitle('04', 'star.mod.case') + proseLines(L(lesson.example, lang), api.esc, ['；']) + '</section>' : '') +
+        '<section class="star-mod" data-mod="sum">' + modTitle('05', 'star.mod.sum') +
+        '<ul class="star-points">' + (lesson.pitfalls || []).map(function (item) { return '<li>' + api.esc(L(item, lang)) + '</li>'; }).join('') + '</ul>' +
+        '<div class="star-check"><h3>' + api.t('star.quiz') + '</h3>' + quizBlock() + '</div>' +
+        '<div class="star-lab"><h3>' + api.t('star.verify') + '</h3><p>' + api.esc(L(lesson.practice, lang)) + '</p><a class="star-go" href="' + labHref + '">' + api.t('star.practiceGo') + '</a></div>' +
+        nextLink + '</section></div>';
+    }
+    function useStarShell() {
+      if (!window.LESSON_BLOCKS) return false;
+      var chartLesson = !!lesson.chart;
+      var bits = ['<p>' + api.esc(L(lesson.one, lang)) + '</p>'];
+      if (!chartLesson) {
+        bits.push('<section data-label="' + api.esc(api.t('star.define')) + '"><h3>' + api.t('star.define') + '</h3>' + proseLines(L(lesson.explain, lang), api.esc, ['；', '\n']) + '</section>');
+        if (lesson.topic) bits.push('<section data-label="' + api.esc(L(lesson.topic.title, lang)) + '"><h3>' + api.esc(L(lesson.topic.title, lang)) + '</h3>' + proseLines(L(lesson.topic.body, lang), api.esc, ['；', '\n']) + '</section>');
+        if (L(lesson.example, lang)) bits.push('<section data-label="' + api.esc(api.t('star.contrast')) + '"><h3>' + api.t('star.contrast') + '</h3>' + proseLines(L(lesson.example, lang), api.esc, ['；']) + '</section>');
+        bits.push('<section data-label="' + api.esc(api.t('star.pitfalls')) + '"><h3>' + api.t('star.pitfalls') + '</h3><ul>' + (lesson.pitfalls || []).map(function (item) { return '<li>' + api.esc(L(item, lang)) + '</li>'; }).join('') + '</ul></section>');
+        bits.push('<section data-label="' + api.esc(api.t('star.tryHands')) + '"><h3>' + api.t('star.tryHands') + '</h3><p>' + practiceAsk + '</p><div class="star-quiz" role="group">' + practiceButtons + '</div><p class="star-feedback" id="practice-feedback" role="status"></p><h3>' + api.t('star.quiz') + '</h3>' + (lesson.quizzes ? lesson.quizzes.map(function (q, qi) {
+          return '<div class="star-q" data-qi="' + qi + '"><p>' + (qi + 1) + '. ' + api.esc(L(q.q, lang)) + '</p><div class="star-quiz" role="group">' +
+            q.options.map(function (opt) {
+              return '<button type="button" data-qi="' + qi + '" data-choice="' + opt.id + '" aria-pressed="false">' + opt.id + '. ' + api.esc(L(opt, lang)) + '</button>';
+            }).join('') +
+            '</div><button type="button" class="star-submit" data-quiz-retry="' + qi + '" hidden>' + api.t('star.quizRetry') + '</button><p class="star-feedback" data-quiz-feedback="' + qi + '" role="status"></p></div>';
+        }).join('') : '<div class="star-quiz" role="group"><p>' + api.esc(L(lesson.quiz.q, lang)) + '</p>' +
+          lesson.quiz.options.map(function (opt) {
+            return '<button type="button" data-choice="' + opt.id + '" aria-pressed="false">' + opt.id + '. ' + api.esc(L(opt, lang)) + '</button>';
+          }).join('') +
+          '</div><button type="button" class="star-submit" id="quiz-retry" hidden>' + api.t('star.quizRetry') + '</button><p class="star-feedback" id="quiz-feedback" role="status"></p>') +
+          '<h3>' + api.t('star.verify') + '</h3><p>' + api.esc(L(lesson.practice, lang)) + '</p><a class="star-go" href="' + labHref + '">' + api.t('star.practiceGo') + '</a></section>');
+      }
+      var pos = 0;
+      chapter.lessons.forEach(function (item, index) { if (item.id === lessonId) pos = index; });
+      document.body.classList.add('is-lb');
+      window.LESSON_BLOCKS.render(main, {
+        layout: 'star',
+        lang: lang,
+        esc: api.esc,
+        title: L(lesson.title, lang),
+        html: bits.join(''),
+        index: pos,
+        pos: pos,
+        total: chapter.lessons.length,
+        sections: chapter.lessons.map(function (item, index) { return { i: index, title: L(item.title, lang) }; }),
+        chapterId: chapterId,
+        chapterTitle: L(chapter.title, lang),
+        planetName: api.t('atlas.advanced.name'),
+        planetSub: api.t('atlas.advanced.sub'),
+        planetHref: '#/star',
+        midCrumb: L(chapter.title, lang),
+        midHref: '#/star/' + chapterId,
+        tip: '',
+        privacy: api.t('privacy'),
+        disclaimer: '',
+        brand: api.t('brand'),
+        listen: api.t('reader.listen'),
+        stopLabel: api.t('reader.listen.stop'),
+        prevLabel: api.t('star.prev'),
+        nextLabel: api.t('star.next'),
+        lockedLabel: api.t('reader.locked'),
+        ended: !(next && next.status === 'live'),
+        atStart: !(prev && prev.status === 'live'),
+        hashFor: function (sec) {
+          var item = chapter.lessons[+sec];
+          return item && item.status === 'live' ? '#/star/' + chapterId + '/' + item.id : '#/star/' + chapterId;
+        },
+        canEnter: function (si) { return !!(chapter.lessons[si] && chapter.lessons[si].status === 'live'); },
+        passed: function (si) { return !!(chapter.lessons[si] && api.isDone('star-' + chapterId + '-' + chapter.lessons[si].id)); }
+      });
+      var prevBtn = document.getElementById('reader-prev');
+      var nextBtn = document.getElementById('reader-next');
+      if (prevBtn && prev && prev.status === 'live') prevBtn.addEventListener('click', function () { location.hash = '#/star/' + chapterId + '/' + prev.id; });
+      if (nextBtn && next && next.status === 'live') nextBtn.addEventListener('click', function () { location.hash = '#/star/' + chapterId + '/' + next.id; });
+      var shell = main.querySelector('.lb-root');
+      if (shell) {
+        shell.classList.add('is-star');
+        var art = shell.querySelector('.hero-art');
+        if (art) art.innerHTML = '<svg class="star-candle-art" viewBox="0 0 128 150" aria-hidden="true"><line x1="32" y1="16" x2="32" y2="134" stroke="#9676B8" stroke-width="3" stroke-linecap="round"/><rect x="18" y="52" width="28" height="48" rx="4" fill="#9676B8"/><line x1="68" y1="28" x2="68" y2="126" stroke="#C6A66B" stroke-width="3" stroke-linecap="round"/><rect x="54" y="44" width="28" height="40" rx="4" fill="#C6A66B"/><line x1="104" y1="20" x2="104" y2="120" stroke="#9676B8" stroke-width="3" stroke-linecap="round"/><rect x="90" y="64" width="28" height="34" rx="4" fill="none" stroke="#9676B8" stroke-width="3"/></svg>';
+      }
+      if (chartLesson) {
+        var hero = main.querySelector('.hero');
+        if (hero) hero.insertAdjacentHTML('afterend', starModules());
+      }
+      main.querySelectorAll('.role-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); });
+        });
+      });
+      return true;
+    }
+    if (!useStarShell()) main.innerHTML =
       '<div class="course-reader star-page"><p class="star-crumb"><a href="#/">' + api.t('crumb.home') + '</a> / <a href="#/star">' + api.t('atlas.advanced.name') + '</a> / <a href="#/star/' + chapterId + '">' + api.esc(L(chapter.title, lang)) + '</a> / ' + chapterId + '-' + lessonId + '</p>' +
       '<article class="reading star-lesson"><p class="star-kicker">' + chapterId + '-' + lessonId + ' · ' + api.t('star.minutes', { n: minutes(lesson) }) + (done ? ' · ' + api.t('star.done') : '') + '</p>' +
       (api.listenBar ? api.listenBar() : '') +
@@ -1589,7 +1706,7 @@
           var whyField = (q.whyFor && q.whyFor[pick]) ? q.whyFor[pick] : q.why;
           paintAnswer(box.querySelector('[data-quiz-feedback]'), right, api.t(right ? 'star.quizOk' : 'star.quizNo'), L(whyField, lang));
           box.querySelector('[data-quiz-retry]').hidden = false;
-          if (right) { solved[qi] = true; markLesson(); }
+          if (right) { solved[qi] = true; markLesson(); if (window.LESSON_BLOCKS && LESSON_BLOCKS.sync) LESSON_BLOCKS.sync(); }
         });
       });
       main.querySelectorAll('[data-quiz-retry]').forEach(function (btn) {
@@ -1622,6 +1739,7 @@
         quizRetry.hidden = false;
         if (right) {
           api.setDone('star-' + chapterId + '-' + lessonId);
+          if (window.LESSON_BLOCKS && LESSON_BLOCKS.sync) LESSON_BLOCKS.sync();
           if (mascot) mascot.classList.add('is-right');
           var kick = main.querySelector('.star-kicker');
           if (kick && kick.textContent.indexOf(api.t('star.done')) < 0) kick.textContent += ' · ' + api.t('star.done');

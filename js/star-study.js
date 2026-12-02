@@ -60,7 +60,7 @@
     }
     bars.forEach(function (bar, i) {
       var up = bar.c >= bar.o;
-      var color = up ? '#1f8a4d' : '#d4534e';
+      var color = up ? '#26A69A' : '#EF5350';
       var x = padL + i * slot;
       var xc = x + slot / 2;
       var bw = Math.max(3, slot * 0.62);
@@ -96,7 +96,7 @@
             if (v == null || i >= bars.length) return;
             var xc = padL + i * slot + slot / 2;
             var yv = yp(v);
-            var color = v >= 0 ? '#1f8a4d' : '#d4534e';
+            var color = v >= 0 ? '#26A69A' : '#EF5350';
             bits.push('<line x1="' + xc + '" y1="' + zero + '" x2="' + xc + '" y2="' + yv + '" stroke="' + color + '" stroke-width="' + Math.max(2, slot * 0.45) + '"></line>');
           });
         } else {
@@ -123,7 +123,7 @@
   function legend(lang) {
     var up = lang === 'en' ? 'Green (up)' : '绿色（涨）';
     var down = lang === 'en' ? 'Red (down)' : '红色（跌）';
-    return '<p class="a2-window"><span style="color:#1f8a4d">' + up + '</span> · <span style="color:#d4534e">' + down + '</span></p>';
+    return '<p class="a2-window"><span style="color:#26A69A">' + up + '</span> · <span style="color:#EF5350">' + down + '</span></p>';
   }
 
   function emaSeed(closes, n) {
@@ -406,9 +406,9 @@
       var keys = kind === 'boll'
         ? [{ color: '#8eb4ff', label: zh ? '上轨 SMA20+2σ' : 'Upper SMA20+2σ' }, { color: '#f4cb82', label: zh ? '中轨 SMA20' : 'Middle SMA20' }, { color: '#d7b4ff', label: zh ? '下轨 SMA20−2σ' : 'Lower SMA20−2σ' }]
         : kind === 'ema'
-        ? [{ color: '#1f8a4d', label: zh ? '绿色 K 线（涨）' : 'Green candle, up' }, { color: '#d4534e', label: zh ? '红色 K 线（跌）' : 'Red candle, down' }, { color: '#f4cb82', label: zh ? 'EMA20（快线，实线）' : 'EMA20 (fast, solid)' }, { color: '#8eb4ff', label: zh ? 'EMA50（慢线，虚线）' : 'EMA50 (slow, dashed)' }]
+        ? [{ color: '#26A69A', label: zh ? '绿色 K 线（涨）' : 'Green candle, up' }, { color: '#EF5350', label: zh ? '红色 K 线（跌）' : 'Red candle, down' }, { color: '#f4cb82', label: zh ? 'EMA20（快线，实线）' : 'EMA20 (fast, solid)' }, { color: '#8eb4ff', label: zh ? 'EMA50（慢线，虚线）' : 'EMA50 (slow, dashed)' }]
         : kind === 'macd'
-          ? [{ color: '#f4cb82', label: zh ? 'DIF（12/26）' : 'DIF (12/26)' }, { color: '#8eb4ff', label: zh ? 'DEA（9）' : 'DEA (9)' }, { color: '#1f8a4d', label: zh ? '柱子 DIF−DEA' : 'Histogram DIF−DEA' }]
+          ? [{ color: '#f4cb82', label: zh ? 'DIF（12/26）' : 'DIF (12/26)' }, { color: '#8eb4ff', label: zh ? 'DEA（9）' : 'DEA (9)' }, { color: '#26A69A', label: zh ? '柱子 DIF−DEA' : 'Histogram DIF−DEA' }]
           : [{ color: '#f4cb82', label: 'RSI(14)' }, { color: '#f0d59a', label: zh ? '30 / 50 / 70 参考线' : '30 / 50 / 70 guides' }];
       var buttons = scenes.map(function (item) {
         return '<button type="button" data-scene="' + item.id + '" aria-pressed="' + (item.id === state.scene) + '">' + (zh ? item.zh : item.en) + '</button>';
@@ -567,7 +567,7 @@
           var yv = y(v);
           var zero = y(0);
           var bw = Math.max(2, (w - padL - padR) / Math.max(n, 1) * 0.55);
-          bits.push('<line x1="' + xc.toFixed(1) + '" y1="' + zero.toFixed(1) + '" x2="' + xc.toFixed(1) + '" y2="' + yv.toFixed(1) + '" stroke="' + (v >= 0 ? '#1f8a4d' : '#d4534e') + '" stroke-width="' + bw.toFixed(1) + '"></line>');
+          bits.push('<line x1="' + xc.toFixed(1) + '" y1="' + zero.toFixed(1) + '" x2="' + xc.toFixed(1) + '" y2="' + yv.toFixed(1) + '" stroke="' + (v >= 0 ? '#26A69A' : '#EF5350') + '" stroke-width="' + bw.toFixed(1) + '"></line>');
         });
         return;
       }
@@ -595,7 +595,7 @@
   function drawCandles(bits, bars, x, y, slot) {
     bars.forEach(function (bar, i) {
       var up = bar.c >= bar.o;
-      var color = up ? '#1f8a4d' : '#d4534e';
+      var color = up ? '#26A69A' : '#EF5350';
       var xc = x(i);
       var bw = Math.max(2.2, slot * 0.62);
       var top = Math.min(y(bar.o), y(bar.c));
@@ -633,8 +633,8 @@
     ] }));
     bits.push('</svg>');
     return bits.join('') + keyRow([
-      { color: '#1f8a4d', label: lang === 'en' ? 'Green candle, up' : '绿色 K 线（涨）' },
-      { color: '#d4534e', label: lang === 'en' ? 'Red candle, down' : '红色 K 线（跌）' },
+      { color: '#26A69A', label: lang === 'en' ? 'Green candle, up' : '绿色 K 线（涨）' },
+      { color: '#EF5350', label: lang === 'en' ? 'Red candle, down' : '红色 K 线（跌）' },
       { color: '#f4cb82', label: fastName },
       { color: '#8eb4ff', label: slowName }
     ]);
@@ -694,11 +694,11 @@
     }
     bits.push('</svg>');
     return bits.join('') + keyRow([
-      { color: '#1f8a4d', label: lang === 'en' ? 'Green candle, up' : '绿色 K 线（涨）' },
-      { color: '#d4534e', label: lang === 'en' ? 'Red candle, down' : '红色 K 线（跌）' },
+      { color: '#26A69A', label: lang === 'en' ? 'Green candle, up' : '绿色 K 线（涨）' },
+      { color: '#EF5350', label: lang === 'en' ? 'Red candle, down' : '红色 K 线（跌）' },
       { color: '#f4cb82', label: lang === 'en' ? 'DIF (EMA12−EMA26)' : 'DIF（12/26）' },
       { color: '#8eb4ff', label: lang === 'en' ? 'DEA (EMA9 of DIF)' : 'DEA（9）' },
-      { color: '#1f8a4d', label: lang === 'en' ? 'Histogram, DIF−DEA' : '柱子（DIF−DEA）' }
+      { color: '#26A69A', label: lang === 'en' ? 'Histogram, DIF−DEA' : '柱子（DIF−DEA）' }
     ]);
   }
   function rsiSvg(bars, values, lang) {
@@ -731,8 +731,8 @@
     });
     bits.push('</svg>');
     return bits.join('') + keyRow([
-      { color: '#1f8a4d', label: lang === 'en' ? 'Green candle, up' : '绿色 K 线（涨）' },
-      { color: '#d4534e', label: lang === 'en' ? 'Red candle, down' : '红色 K 线（跌）' },
+      { color: '#26A69A', label: lang === 'en' ? 'Green candle, up' : '绿色 K 线（涨）' },
+      { color: '#EF5350', label: lang === 'en' ? 'Red candle, down' : '红色 K 线（跌）' },
       { color: '#f4cb82', label: 'RSI(14)' },
       { color: '#f0d59a', label: lang === 'en' ? '70 overbought and 30 oversold' : '70 超买，30 超卖' }
     ]);
