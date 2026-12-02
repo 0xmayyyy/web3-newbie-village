@@ -230,16 +230,21 @@ body.is-lb main { max-width: none; margin: 0; padding: 0; }
 
 .lb-root { --read: #f7f5fb; }
 .lb-root[data-mode=day] { --read: #1a1422; }
-.lb-root .content :is(h1, h2, h3, h4, p, li, td, th, label, figcaption, small, b, strong, legend, caption):not(#star-chart *),
-.lb-root .content :is(.question, .option, .section-caption, .diagram-caption, .star-one, .lb-prev, .footer-status, .site-note, .takeaway, .detail-label, .detail-example, .teach-status, .caption, .checkrow, .checkrow b, .checkrow small, .step p, .step b, .compare p, .uid, .identity, .scene-bottom):not(#star-chart *) {
+.lb-root .content :is(h1, h2, h3, h4, p, li, td, th, label, figcaption, small, b, strong, legend, caption):not(#star-chart *, .ch03-lab *),
+.lb-root .content :is(.question, .option, .section-caption, .diagram-caption, .star-one, .lb-prev, .footer-status, .site-note, .takeaway, .detail-label, .detail-example, .teach-status, .caption, .checkrow, .checkrow b, .checkrow small, .step p, .step b, .compare p, .uid, .identity, .scene-bottom):not(#star-chart *, .ch03-lab *) {
   color: var(--read);
 }
 .lb-root .content .option:not(.selected):not(.is-right):not(.is-wrong),
 .lb-root .content .star-quiz button:not(.is-right):not(.is-wrong),
-.lb-root .content .star-submit,
-.lb-root .content .lab-reset {
+.lb-root .content .star-submit {
   color: var(--read);
 }
+.lb-root .ch03-lab,
+.lb-root[data-mode=day] .ch03-lab,
+.lb-root .ch03-lab :is(h3, p, li, label, span, small, b, strong, button),
+.lb-root[data-mode=day] .ch03-lab :is(h3, p, li, label, span, small, b, strong, button) { color: #f6f0ff; }
+.lb-root .ch03-lab .lab-feedback,
+.lb-root .ch03-lab .lab-feedback.wrong { color: #fff; }
 .lb-root[data-mode=day] .content .star-quiz button:not(.is-right):not(.is-wrong),
 .lb-root[data-mode=day] .content .star-submit {
   background: #fff;
