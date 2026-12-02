@@ -1604,7 +1604,11 @@
       if (prevBtn && prev && prev.status === 'live') prevBtn.addEventListener('click', function () { location.hash = '#/star/' + chapterId + '/' + prev.id; });
       if (nextBtn && next && next.status === 'live') nextBtn.addEventListener('click', function () { location.hash = '#/star/' + chapterId + '/' + next.id; });
       var shell = main.querySelector('.lb-root');
-      if (shell) shell.classList.add('is-star');
+      if (shell) {
+        shell.classList.add('is-star');
+        var art = shell.querySelector('.hero-art');
+        if (art) art.innerHTML = '<svg class="star-candle-art" viewBox="0 0 128 150" aria-hidden="true"><line x1="32" y1="16" x2="32" y2="134" stroke="#9676B8" stroke-width="3" stroke-linecap="round"/><rect x="18" y="52" width="28" height="48" rx="4" fill="#9676B8"/><line x1="68" y1="28" x2="68" y2="126" stroke="#C6A66B" stroke-width="3" stroke-linecap="round"/><rect x="54" y="44" width="28" height="40" rx="4" fill="#C6A66B"/><line x1="104" y1="20" x2="104" y2="120" stroke="#9676B8" stroke-width="3" stroke-linecap="round"/><rect x="90" y="64" width="28" height="34" rx="4" fill="none" stroke="#9676B8" stroke-width="3"/></svg>';
+      }
       if (chartLesson) {
         var hero = main.querySelector('.hero');
         if (hero) hero.insertAdjacentHTML('afterend', starModules());
