@@ -76,6 +76,11 @@
     });
     return terms;
   }
+  // Use the same lesson URLs as the sitemap for lookup, including locked lessons.
+  function lessonUrl(id, index) {
+    var path = 'c/' + id + '/' + index;
+    return location.protocol === 'file:' ? '#/' + path + '?read=1' : '/' + path + '/';
+  }
   function search(q) {
     var terms = expand(q), res = [];
     if (!terms[0]) return [];
@@ -96,7 +101,7 @@
         var st = Math.max(0, r.hit.p - 24), raw = r.it.text.substr(st, 80);
         snip = (st ? '…' : '') + hl(raw, terms) + '…';
       } else snip = esc(r.it.text.substr(0, 60)) + '…';
-      return { href: r.it.c.id === '13' ? '#/c/13?q=' + encodeURIComponent(q.trim()) : '#/c/' + r.it.c.id + (r.it.s >= 0 ? '/' + r.it.s : ''), label: r.it.c.id + ' ' + r.it.c.title + (r.it.s >= 0 ? ' › ' + r.it.title : ''), snip: snip };
+      return { href: r.it.c.id === '13' ? '#/c/13?q=' + encodeURIComponent(q.trim()) : r.it.s >= 0 ? lessonUrl(r.it.c.id, r.it.s) : '#/c/' + r.it.c.id, label: r.it.c.id + ' ' + r.it.c.title + (r.it.s >= 0 ? ' › ' + r.it.title : ''), snip: snip };
     });
   }
   function hl(s, terms) {
@@ -125,7 +130,7 @@
     input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 120); });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { input.value = ''; run(); }
-      if (e.key === 'Enter') { var a = $('a', box); if (a) { location.hash = a.getAttribute('href'); } }
+      if (e.key === 'Enter' && !e.isComposing) { clearTimeout(timer); run(); var a = $('a', box); if (a) a.click(); }
       if (e.key === 'ArrowDown') { var f = $('a', box); if (f) { e.preventDefault(); f.focus(); } }
     });
     box.addEventListener('keydown', function (e) {
@@ -186,32 +191,42 @@
   }
   var HERO_POSTER = 'assets/hero/hero-poster.jpg?v=20261106231500';
   var HERO_VIDEO = 'assets/hero/hero-desktop.mp4?v=20261106231500';
-  var HERO_PORTRAIT = 'assets/hero/hero-portrait.webp?v=20261107133000';
+  var phoneHero = matchMedia('(max-width:700px)');
+  var stillHero = matchMedia('(prefers-reduced-motion: reduce)');
   var HERO_MOBILE = 'assets/hero/hero-mobile.mp4?v=20261107510000';
   var HERO_MOBILE_POSTER = 'assets/hero/hero-mobile-poster.jpg?v=20261107510000';
-  function heroClip(id, cls, src, poster, preload) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return '<video id="' + id + '" class="' + cls + ' is-still" poster="' + poster + '" muted playsinline webkit-playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>';
+  var LAST_LESSON = 'w3nv-last-lesson';
+  function homeLesson() {
+    var saved;
+    try { saved = JSON.parse(localStorage.getItem(LAST_LESSON)); } catch (e) {}
+    var c = saved && typeof saved.id === 'string' && chap(saved.id);
+    if (!c || !Number.isInteger(saved.index) || !c.sections[saved.index]) {
+      return { href: '#/c/01/0', label: t('hero.cta') };
     }
-    return '<video id="' + id + '" class="' + cls + '" src="' + src + '" poster="' + poster + '" autoplay muted loop playsinline webkit-playsinline preload="' + preload + '" disablepictureinpicture aria-hidden="true"></video>';
+    var i = saved.index;
+    if (window.TEACH && TEACH.isPassed(c.id, i)) {
+      var list = visibleSections(planetIndexFor(c.id, i), c.id);
+      var next = list[list.findIndex(function (item) { return item.i === i; }) + 1];
+      if (next && teachCanEnter(c.id, next.i)) i = next.i;
+    }
+    return { href: '#/c/' + c.id + '/' + i, label: t('hero.resume') + ' · ' + c.id + '-' + ('0' + (i + 1)).slice(-2) };
   }
   function renderHome() {
     document.title = t('title.home');
-    var video = heroClip('heroVideo', 'hero-video', HERO_VIDEO, HERO_POSTER, 'metadata');
-    var mobileVideo = heroClip('heroVideoMobile', 'hero-video-m', HERO_MOBILE, HERO_MOBILE_POSTER, 'auto');
+    var lesson = homeLesson();
+    var help = '<a class="hero-help" href="#/p/safety/15">' + esc(t('hero.help')) + ' <span aria-hidden="true">↗</span></a>';
     main.innerHTML =
       '<section class="hero-screen" aria-labelledby="h-hero">' +
-      '<div class="hero-media"><div class="hero-frame">' + video + mobileVideo +
-      '<img class="hero-portrait" src="' + HERO_PORTRAIT + '" alt="" width="860" height="1528"></div><div class="hero-shade" aria-hidden="true"></div></div>' +
+      '<div class="hero-media"><div class="hero-frame"></div><div class="hero-shade" aria-hidden="true"></div></div>' +
       '<div class="hero-copy"><h1 id="h-hero">' + esc(t('hero.h1')) + '</h1>' +
       '<p class="hero-sub">' + esc(t('hero.lead')) + '</p>' +
-      '<div class="hero-cta"><a class="hero-btn hero-btn-primary" href="#/p/entry">' + esc(t('hero.cta')) + '</a>' +
-      '<a class="hero-btn hero-btn-secondary" href="#/" data-scroll="h-toc">' + esc(t('hero.cta2')) + '</a></div></div>' +
+      '<div class="hero-cta"><a class="hero-btn hero-btn-primary" href="' + lesson.href + '">' + esc(lesson.label) + '</a>' +
+      '<a class="hero-btn hero-btn-secondary" href="#/" data-scroll="h-toc">' + esc(t('hero.cta2')) + '</a></div>' + help + '</div>' +
       '<div class="m-hero"><div class="eyebrow">' + esc(t('hero.m.eyebrow')) + '</div>' +
       '<h1>' + esc(t('hero.m.h1')) + '</h1><p>' + esc(t('hero.m.lead')) + '</p>' +
-      '<div class="buttons"><a class="primary" href="#/" data-scroll="h-toc">' + esc(t('hero.m.cta')) + '</a>' +
+      '<div class="buttons"><a class="primary" href="' + lesson.href + '">' + esc(lesson.label) + '</a>' +
       '<a class="secondary" href="#/" data-scroll="h-toc">' + esc(t('hero.m.cta2')) + '</a></div>' +
-      '<span class="scrollhint">' + esc(t('hero.m.scroll')) + '</span></div></section>' +
+      help + '</div></section>' +
       planetAtlas() + '';
     mountHero();
     mountAtlas();
@@ -248,7 +263,7 @@
       '<div class="galaxy">' + PLANETS.map(function (p, i) {
         return '<button type="button" class="planet-card p' + i + '" data-i="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"' +
           (p.locked ? ' disabled' : '') + ' aria-label="' + esc(t('atlas.' + p.id + '.name')) + '">' +
-          '<div class="planet-wrap"><img src="assets/planets/' + p.file + '.png?v=20261107290000" alt="" draggable="false"></div>' +
+          '<div class="planet-wrap"><img loading="lazy" src="assets/planets/' + p.file + '.png?v=20261107290000" alt="" draggable="false"></div>' +
           '<span class="num">' + ('0' + (i + 1)).slice(-2) + '</span>' +
           '<strong>' + esc(t('atlas.' + p.id + '.name')) + '</strong>' +
           '<small>' + noLoneChar(t('atlas.' + p.id + '.sub')) + '</small>' +
@@ -266,8 +281,8 @@
       '<div class="m-planets">' + PLANETS.map(function (p, i) {
         var planetSrc = i < 6 ? 'assets/planets/mobile/0' + (i + 1) + '.png?v=20261107510000' : 'assets/planets/' + p.file + '.png?v=20261107290000';
         return '<button type="button" class="m-planet planet-card" data-i="' + i + '" aria-label="' + esc(t('atlas.m.' + p.id + '.name')) + '" style="--aura:' + MOBILE_AURA[i] + ';--duration:' + MOBILE_DUR[i] + 's;--delay:' + MOBILE_DELAY[i] + 's">' +
-          '<span class="orb"><img src="' + planetSrc + '" alt="" draggable="false"></span>' +
-          '<span class="number">0' + (i + 1) + (i < 6 ? ' / 06' : '') + '</span>' +
+          '<span class="orb"><img loading="lazy" src="' + planetSrc + '" alt="" draggable="false"></span>' +
+          '<span class="number">0' + (i + 1) + ' / ' + ('0' + PLANETS.length).slice(-2) + '</span>' +
           '<strong>' + esc(t('atlas.m.' + p.id + '.name')) + '</strong>' +
           '<span class="desc">' + esc(t('atlas.m.' + p.id + '.desc')) + '</span></button>';
       }).join('') + '</div>' +
@@ -1068,10 +1083,14 @@
     var ch = chap(cid);
     return !!(ch && ch.sections[index] && ch.sections[index].html.indexOf('data-correct=') !== -1);
   }
+  // Safety and troubleshooting are reference material. Quizzes still record progress.
+  function openReference(cid) {
+    return cid === '09' || cid === '15' || cid === '17';
+  }
   function teachCanEnter(cid, index) {
     var ch = chap(cid);
     if (!ch || index < 0 || index >= ch.sections.length) return false;
-    if (!window.TEACH) return true;
+    if (!window.TEACH || openReference(cid)) return true;
     for (var i = 0; i < index; i++) {
       if (sectionHasQuiz(cid, i) && !TEACH.isPassed(cid, i)) return false;
     }
@@ -1334,7 +1353,7 @@
     stopLessonSpeech();
     try { localStorage.removeItem('web3-reader-theme'); } catch (eTheme) {}
     var c = chap(id); if (!c) return renderHome();
-    if (sec != null && !teachCanEnter(id, sec) && !enteredByPath()) {
+    if (sec != null && !teachCanEnter(id, sec) && !enteredByPath() && !(location.protocol === 'file:' && /[?]read=1$/.test(location.hash))) {
       var dest = 0;
       for (var ti = 0; ti < sec; ti++) if (teachCanEnter(id, ti)) dest = ti;
       var back = '#/c/' + id + ((dest || id === '13') ? '/' + dest : '');
@@ -1359,7 +1378,7 @@
     var glossary = id === '13' && sec == null;
     var blockLesson = /^(0[1-9]|1[0-3]|15|17)$/.test(id);
     var highlight = glossary || blockLesson ? '' : firstExcerpt(cur.s.text || '');
-    var pageTitle = (enteredByPath() && sec != null && cur && cur.s && cur.s.title) ? cur.s.title : c.title;
+    var pageTitle = (sec != null && cur.s.title) ? cur.s.title : c.title;
     document.title = t('title.ch', { id: c.id, title: pageTitle });
     if (glossary) {
       main.innerHTML = '<div class="course-reader star-page is-glossary">' + lessonCrumb(planet, planetIndex, c) + '<div class="center"></div></div>';
@@ -1368,6 +1387,11 @@
       if (!keep) window.scrollTo(0, 0);
       return;
     }
+    // A quick reference lookup should not displace the learner's course.
+    if (blockLesson && !openReference(id) && teachCanEnter(id, cur.i)) {
+      try { localStorage.setItem(LAST_LESSON, JSON.stringify({ id: id, index: cur.i })); } catch (e) {}
+    }
+    var quizRequired = !openReference(id) && sectionHasQuiz(id, cur.i) && !!window.TEACH;
     document.body.classList.toggle('is-lb', !!(blockLesson && window.LESSON_BLOCKS));
     if (blockLesson && window.LESSON_BLOCKS) {
       var lines = disclaimerParts();
@@ -1392,7 +1416,6 @@
         stopLabel: t('reader.listen.stop'),
         prevLabel: t('reader.prev'),
         nextLabel: t('reader.next'),
-        lockedLabel: t('reader.locked'),
         ended: pos === visible.length - 1 && ids.indexOf(id) === ids.length - 1,
         atStart: pos === 0 && ids.indexOf(id) <= 0,
         canEnter: function (si) { return teachCanEnter(id, si); },
@@ -1477,8 +1500,14 @@
       });
       if (window.LESSON_BLOCKS && LESSON_BLOCKS.sync) LESSON_BLOCKS.sync();
     }
-    if (nextBtn && nextBtn.disabled) nextBtn.setAttribute('data-end', '1');
-    if (sectionHasQuiz(id, cur.i) && window.TEACH && !TEACH.isPassed(id, cur.i) && nextBtn) {
+    if (nextBtn && nextBtn.disabled) {
+      nextBtn.setAttribute('data-end', '1');
+      if (blockLesson && !quizRequired) {
+        nextBtn.disabled = false;
+        nextBtn.textContent = t('reader.finish');
+      }
+    }
+    if (quizRequired && !TEACH.isPassed(id, cur.i) && nextBtn) {
       nextBtn.disabled = true;
       nextBtn.classList.add('is-locked');
       nextBtn.textContent = t('reader.locked');
@@ -2216,53 +2245,42 @@
   }
 
   /* ---------- 首页开场视频 ---------- */
-  var heroVisHandler = null;
-  var heroGestureHandler = null;
+  var releaseHero;
   function mountHero() {
-    if (heroVisHandler) document.removeEventListener('visibilitychange', heroVisHandler);
-    if (heroGestureHandler) {
-      window.removeEventListener('touchstart', heroGestureHandler);
-      window.removeEventListener('click', heroGestureHandler);
-      window.removeEventListener('scroll', heroGestureHandler);
-      heroGestureHandler = null;
+    if (releaseHero) releaseHero();
+    var frame = $('.hero-frame', main);
+    if (!frame || stillHero.matches) return;
+    var video = document.createElement('video');
+    video.className = phoneHero.matches ? 'hero-video-m' : 'hero-video';
+    video.setAttribute('aria-hidden', 'true');
+    video.muted = video.defaultMuted = video.loop = video.autoplay = video.playsInline = true;
+    video.disablePictureInPicture = true;
+    video.poster = phoneHero.matches ? HERO_MOBILE_POSTER : HERO_POSTER;
+    video.src = phoneHero.matches ? HERO_MOBILE : HERO_VIDEO;
+    function play() {
+      if (document.hidden || !video.paused || !video.isConnected) return;
+      var pending = video.play();
+      if (pending && pending.catch) pending.catch(function () {});
     }
-    var bound = [];
-    ['heroVideo', 'heroVideoMobile'].forEach(function (id) {
-      var video = document.getElementById(id);
-      if (!video || video.classList.contains('is-still')) return;
-      video.muted = true;
-      video.defaultMuted = true;
-      video.playsInline = true;
-      video.addEventListener('error', function () { video.classList.add('is-broken'); });
-      var tryAutoplay = function () {
-        var pending = video.play();
-        if (pending && pending.catch) pending.catch(function () {});
-      };
-      tryAutoplay();
-      video.addEventListener('loadeddata', tryAutoplay);
-      video.addEventListener('canplay', tryAutoplay);
-      bound.push({ video: video, tryAutoplay: tryAutoplay });
-    });
-    heroGestureHandler = function () {
-      window.removeEventListener('touchstart', heroGestureHandler);
-      window.removeEventListener('click', heroGestureHandler);
-      window.removeEventListener('scroll', heroGestureHandler);
-      heroGestureHandler = null;
-      bound.forEach(function (item) {
-        if (item.video.paused) item.tryAutoplay();
-      });
+    video.onerror = function () { video.classList.add('is-broken'); };
+    frame.appendChild(video);
+    play();
+    window.addEventListener('touchstart', play, { once: true, passive: true });
+    window.addEventListener('click', play, { once: true });
+    document.addEventListener('visibilitychange', play);
+    releaseHero = function () {
+      window.removeEventListener('touchstart', play);
+      window.removeEventListener('click', play);
+      document.removeEventListener('visibilitychange', play);
+      video.onerror = null;
+      video.remove();
+      video.removeAttribute('src');
+      video.load();
+      releaseHero = null;
     };
-    window.addEventListener('touchstart', heroGestureHandler, { passive: true });
-    window.addEventListener('click', heroGestureHandler, { passive: true });
-    window.addEventListener('scroll', heroGestureHandler, { passive: true });
-    heroVisHandler = function () {
-      if (document.hidden) return;
-      bound.forEach(function (item) {
-        if (item.video.paused) item.tryAutoplay();
-      });
-    };
-    document.addEventListener('visibilitychange', heroVisHandler);
   }
+  phoneHero.addListener(mountHero);
+  stillHero.addListener(mountHero);
   function prefersReduce() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
   /* 真实路径 /c/01/0/ 与旧哈希 #/c/01/0 指向同一页。哈希优先，这样原来的 #/... 链接保持原样。
      与 tools/generate-sitemap.js 里的 pathToHash 保持一致。 */
@@ -2329,6 +2347,7 @@
 
   /* ---------- 路由 ---------- */
   function route(keep) {
+    if (releaseHero) releaseHero();
     stopLessonSpeech();
     document.body.classList.remove('is-lb', 'is-lb-day');
     var h = currentHash(), m = h.match(/^#\/c\/(\d\d)(?:\/(\d+))?/);

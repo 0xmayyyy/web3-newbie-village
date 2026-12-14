@@ -269,3 +269,25 @@ body.is-lb main { max-width: none; margin: 0; padding: 0; }
 .lb-root .content .option.selected.correct span,
 .lb-root .content .option.selected.wrong,
 .lb-root .content .option.selected.wrong span { color: #fff; }
+
+/* Keep the lesson menu readable beside the language and theme controls. */
+@media (max-width:850px) {
+  .lb-root .mobilebar { white-space:nowrap; min-height:40px; flex-shrink:0; }
+}
+@media (max-width:480px) {
+  .lb-root .brand small { display:none; }
+  .lb-root .brand strong { white-space:nowrap; font-size:15px; }
+  .lb-root .top-right { gap:7px; }
+  .lb-root .topbar, .lb-root[data-mode=day] .topbar { padding-inline:12px; }
+}
+@media (max-width:360px), (max-width:420px) and (orientation:portrait) {
+  html[lang="en"] .lb-root .brand div { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+}
+@media (max-width:360px) {
+  .lb-root .brand-icon { display:none; }
+  html[lang="en"] .lb-root .brand-icon { display:block; }
+}
+@media (max-width:560px) {
+  .lb-root .hero, .lb-root[data-mode=day] .hero { grid-template-columns:minmax(0,1fr); }
+  .lb-root .hero > * { min-width:0; }
+}

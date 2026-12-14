@@ -55,7 +55,7 @@ h1,h2,h3{line-height:1.35}
 .search-results a:hover,.search-results a:focus{background:var(--yellow)}
 .search-results strong{display:block;font-size:14px}
 .search-results span{display:block;font-size:13px;color:var(--muted)}
-mark{background:#ffe08a;border-radius:3px;padding:0 1px;color:inherit}
+mark{background:#ffe08a;border-radius:3px;padding:0 1px;color:#302142}
 .empty{padding:12px 14px;margin:0;color:var(--muted)}
 
 /* 按钮 */
@@ -658,6 +658,8 @@ html[lang="en"] .hero-sub{font-family:Inter,sans-serif;font-weight:400}
 html[lang="zh-CN"] .hero-screen,html[lang="zh-CN"] .hero-sub{font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .hero-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font-family:"Space Grotesk","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;border:1px solid transparent;transition:background-color .2s,color .2s,border-color .2s}
+.hero-help{display:inline-flex;align-items:center;gap:5px;min-height:40px;margin-top:6px;font-size:14px;color:#efddfa;text-decoration:none;text-shadow:0 1px 6px #130a29}
+.hero-help:hover,.hero-help:focus-visible{color:#ffe2ad;text-decoration:underline;text-underline-offset:4px}
 .hero-btn-primary{background:#DCC39B;color:#0D1022;border-color:#DCC39B}
 .hero-btn-primary:hover{background:#e7d3b0;color:#0D1022}
 .hero-btn-secondary{background:rgba(13,16,34,.28);color:#F7F5F1;border-color:rgba(220,195,155,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}

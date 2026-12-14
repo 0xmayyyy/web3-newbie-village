@@ -492,7 +492,7 @@
       lab: en ? 'Market lab' : '行情实验室',
       back: en ? 'Explore every planet' : '探索全部星球',
       journey: 'YOUR LEARNING JOURNEY',
-      menu: en ? 'Lesson list' : '课程目录',
+      menu: en ? 'Lessons' : '目录',
       save: en ? 'Save a note' : '收藏笔记',
       saved: en ? 'Saved' : '已收藏',
       day: en ? 'Day mode' : '日间模式',
@@ -719,8 +719,6 @@
     var percent = root.querySelector('#lb-progress-percent');
     if (text) text.textContent = ctx.pack.progress(passedN, ctx.total);
     if (percent) percent.textContent = pct + '%';
-    var status = root.querySelector('#lb-status');
-    if (status) status.textContent = ctx.passed(ctx.index) ? ctx.nextLabel : ctx.lockedLabel;
   }
 
   function dressQuiz(quiz, pack, esc) {
@@ -851,7 +849,7 @@
       '<button type="button" id="lb-lang-en" aria-pressed="' + (lang === 'en' ? 'true' : 'false') + '">EN</button></div>' +
       '<button type="button" class="theme-switch" id="lb-mode"></button>' +
       '<span class="avatar" aria-hidden="true">M</span>' +
-      '<button type="button" class="mobilebar" id="lb-menu" aria-expanded="false" aria-controls="lb-sidebar">' + icon('menu') + esc(pack.menu) + '</button></div></header>' +
+      '<button type="button" class="mobilebar" id="lb-menu-button" aria-expanded="false" aria-controls="lb-sidebar">' + icon('menu') + esc(pack.menu) + '</button></div></header>' +
       '<div class="mobile-progress" aria-hidden="true"><span id="lb-mobile-progress" style="width:' + pct + '%"></span></div>' +
       '<div class="scrim" id="lb-scrim"></div>' +
       '<div class="shell"><aside class="sidebar" id="lb-sidebar" aria-label="' + esc(pack.lessons) + '">' +
@@ -876,8 +874,8 @@
       (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose course-reader" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div>' + (proseLead ? '<div class="lb-prose course-reader" id="lb-prose"></div>' : '') + '<p class="section-caption">' + clauseHtml(sectionCaption, esc) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div>' + (afterNodes && afterNodes.length ? '<div class="lb-prose course-reader" id="lb-after"></div>' : '') + '</section>' : '')) +
       (tip ? '<aside class="takeaway" id="lb-takeaway">' + icon('bulb', 'takeaway-icon') + '<div><b>' + esc(tipLabel) + '</b><div id="lb-takeaway-body"></div></div></aside>' : '') +
       '<div id="lb-quiz-slot"></div>' +
-      '<div class="lesson-footer"><div class="footer-status"><button type="button" class="lb-prev" id="reader-prev"' + (ctx.atStart ? ' disabled' : '') + '>' + esc(ctx.prevLabel || '') + '</button><strong id="lb-status">' + esc(ctx.passed(ctx.index) ? ctx.nextLabel : ctx.lockedLabel) + '</strong></div>' +
-      '<button type="button" class="next-button" id="reader-next"' + (ctx.ended ? ' disabled' : '') + '>' + esc(ctx.passed(ctx.index) ? ctx.nextLabel : ctx.lockedLabel) + '</button></div>' +
+      '<div class="lesson-footer"><div class="footer-status"><button type="button" class="lb-prev" id="reader-prev"' + (ctx.atStart ? ' disabled' : '') + '>' + esc(ctx.prevLabel || '') + '</button></div>' +
+      '<button type="button" class="next-button" id="reader-next"' + (ctx.ended ? ' disabled' : '') + '>' + esc(ctx.nextLabel) + '</button></div>' +
       '</div><footer class="site-note"><span>' + esc(ctx.disclaimer || '') + '</span><span>' + esc(ctx.privacy || '') + '</span></footer></main></div></div>';
 
     var root = main.querySelector('.lb-root');
@@ -888,8 +886,6 @@
       total: ctx.total,
       passed: ctx.passed,
       canEnter: ctx.canEnter,
-      nextLabel: ctx.nextLabel,
-      lockedLabel: ctx.lockedLabel,
       chapterId: ctx.chapterId || '01'
     };
     current = root._lb;
@@ -998,12 +994,12 @@
     function menu(open) {
       var side = root.querySelector('#lb-sidebar');
       var scrim = root.querySelector('#lb-scrim');
-      var button = root.querySelector('#lb-menu');
+      var button = root.querySelector('#lb-menu-button');
       if (side) side.classList.toggle('open', open);
       if (scrim) scrim.classList.toggle('open', open);
       if (button) button.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
-    var menuBtn = root.querySelector('#lb-menu');
+    var menuBtn = root.querySelector('#lb-menu-button');
     if (menuBtn) menuBtn.addEventListener('click', function () { menu(!root.querySelector('#lb-sidebar').classList.contains('open')); });
     var scrim = root.querySelector('#lb-scrim');
     if (scrim) scrim.addEventListener('click', function () { menu(false); });
