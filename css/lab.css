@@ -447,12 +447,12 @@ body.is-lab{
   box-shadow: 0 2px 8px rgba(62, 42, 14, 0.14), 0 0 0 1px rgba(255,255,255,0.65) inset;
   user-select: none;
 }
-.lab-root .anno-pill.golden, .lab-root .anno-pill.reclaim, .lab-root .anno-pill.support, .lab-root .anno-pill.oversold, .lab-root .anno-pill.bullish_div, .lab-root .anno-pill.vol_break{
+.lab-root .anno-pill.golden, .lab-root .anno-pill.reclaim, .lab-root .anno-pill.reclaim50, .lab-root .anno-pill.support, .lab-root .anno-pill.oversold, .lab-root .anno-pill.bullish_div, .lab-root .anno-pill.vol_break{
   border-color: rgba(30, 107, 69, 0.55);
   background: linear-gradient(180deg, #f3faf5, #dceee3);
   color: var(--bull);
 }
-.lab-root .anno-pill.death, .lab-root .anno-pill.reject, .lab-root .anno-pill.overbought, .lab-root .anno-pill.bearish_div, .lab-root .anno-pill.vol_dump{
+.lab-root .anno-pill.death, .lab-root .anno-pill.reject, .lab-root .anno-pill.reject50, .lab-root .anno-pill.overbought, .lab-root .anno-pill.bearish_div, .lab-root .anno-pill.vol_dump{
   border-color: rgba(180, 35, 24, 0.5);
   background: linear-gradient(180deg, #fff6f4, #f3ddd9);
   color: var(--bear);
@@ -1088,8 +1088,8 @@ body.is-lab.nav-showing #nav-peek{opacity:0}
   font-weight: 700 !important;
   text-shadow: 0 1px 2px rgba(0,0,0,.8);
 }
-.lab-root .anno-pill.golden, .lab-root .anno-pill.reclaim, .lab-root .anno-pill.support, .lab-root .anno-pill.oversold, .lab-root .anno-pill.bullish_div, .lab-root .anno-pill.vol_break{color:#6de0ad !important;}
-.lab-root .anno-pill.death, .lab-root .anno-pill.reject, .lab-root .anno-pill.overbought, .lab-root .anno-pill.bearish_div, .lab-root .anno-pill.vol_dump{color:#ff8d87 !important;}
+.lab-root .anno-pill.golden, .lab-root .anno-pill.reclaim, .lab-root .anno-pill.reclaim50, .lab-root .anno-pill.support, .lab-root .anno-pill.oversold, .lab-root .anno-pill.bullish_div, .lab-root .anno-pill.vol_break{color:#6de0ad !important;}
+.lab-root .anno-pill.death, .lab-root .anno-pill.reject, .lab-root .anno-pill.reject50, .lab-root .anno-pill.overbought, .lab-root .anno-pill.bearish_div, .lab-root .anno-pill.vol_dump{color:#ff8d87 !important;}
 .lab-root .anno-pill.resist, .lab-root .anno-pill.vol_shrink_up, .lab-root .anno-pill.vol_shrink_down{color:#f0c77c !important;}
 .lab-root .anno-pill.news{color:#8abaff !important;}
 .lab-root .anno-pill.macro{color:#f1d18e !important;}
@@ -1251,3 +1251,35 @@ body.is-lab .topbar.lab-nav-hidden{transform:translate3d(0,calc(-100% - 18px),0)
 }
 @media(max-width:699px){.lab-root .anno-toggles .unified-studies{grid-column:1/-1}}
 body.is-lab.nav-on-dark .topbar-in {background:rgba(16,27,43,.9);border-color:rgba(239,209,156,.32)}
+
+/* Deeper blue edges, and a clearly lit on-state for the eye toggles. */
+.lab-root .card,
+.lab-root .chart-wrap,
+.lab-root .px-strip,
+.lab-root .macd-panel,
+.lab-root .study-toolbar,
+.lab-root .anno-toggle,
+.lab-root .study-btn,
+.lab-root .chart-fullscreen-btn,
+.lab-root .side .panel .panel-body .ind-row,
+.lab-root .sum-box,
+.lab-root .ledger-item,
+.lab-root .feed-item {
+  border-color: rgba(86, 156, 214, 0.62) !important;
+}
+.lab-root .px-strip .anno-toggle:not(.on),
+.lab-root .anno-toggle:not(.on),
+.lab-root .study-btn:not(.active) {
+  background: rgba(12, 28, 48, 0.55) !important;
+  color: #8eabc4 !important;
+  border-color: rgba(86, 146, 196, 0.38) !important;
+  box-shadow: none !important;
+}
+.lab-root .px-strip .anno-toggle.on,
+.lab-root .anno-toggle.on,
+.lab-root .study-btn.active {
+  background: #1d78c8 !important;
+  color: #ffffff !important;
+  border-color: #b7e4ff !important;
+  box-shadow: 0 0 0 1px rgba(183, 228, 255, 0.55), 0 0 16px rgba(40, 140, 220, 0.45) !important;
+}

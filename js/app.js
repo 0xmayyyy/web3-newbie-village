@@ -1394,15 +1394,21 @@
         passed: function (si) { return !!(window.TEACH && TEACH.isPassed(id, si)); }
       });
     } else {
-      main.innerHTML =
-        '<div class="course-reader star-page">' + lessonCrumb(planet, slot, c) +
+      var article =
         '<article class="reading"><div class="meta"><span>LESSON ' + ('0' + (pos + 1)).slice(-2) + '</span><span>' + (pos + 1) + ' / ' + visible.length + '</span></div>' +
         listenBarHtml() +
         '<h2>' + esc(cur.s.title) + '</h2>' + (highlight ? '<div class="summary">' + esc(highlight) + '</div>' : '') +
         '<div class="prose" id="reader-prose"' + (c.id === '01' || c.id === '02' || c.id === '13' ? ' data-keep-sentences="1"' : '') + '>' + cur.s.html + '</div>' +
         '<div class="reading-footer"><button type="button" class="navbtn" id="reader-prev"' + (pos === 0 && slotIndex <= 0 ? ' disabled' : '') + '>' + esc(t('reader.prev')) + '</button>' +
         '<button type="button" class="done-link" id="done-btn" aria-pressed="' + isDone(c.id) + '">' + esc(isDone(c.id) ? t('ch.done') : t('ch.done.set')) + '</button>' +
-        '<button type="button" class="navbtn primary" id="reader-next"' + (pos === visible.length - 1 && slotIndex === slots.length - 1 ? ' disabled' : '') + '>' + esc(t('reader.next')) + '</button></div></article></div>';
+        '<button type="button" class="navbtn primary" id="reader-next"' + (pos === visible.length - 1 && slotIndex === slots.length - 1 ? ' disabled' : '') + '>' + esc(t('reader.next')) + '</button></div></article>';
+      var toolsNav = '';
+      if (id === '14') {
+        toolsNav = '<div class="tools-shell"><button type="button" class="tools-toc-open" id="tools-toc-open" aria-expanded="false" aria-controls="tools-toc">' + esc(cur.s.title) + '</button><div class="tools-scrim" id="tools-scrim" hidden></div><aside class="tools-toc" id="tools-toc"><p class="tools-toc-label">' + esc(c.title) + '</p><ol>' + visible.map(function (item, n) {
+          return '<li><button type="button" class="toc-btn' + (item.i === cur.i ? ' active' : '') + '" data-sec="' + item.i + '"><span class="idx">' + ('0' + (n + 1)).slice(-2) + '</span><span>' + esc(item.s.title) + '</span></button></li>';
+        }).join('') + '</ol></aside><div class="tools-main">' + article + '</div></div>';
+      }
+      main.innerHTML = '<div class="course-reader star-page' + (id === '14' ? ' tools-reader' : '') + '">' + lessonCrumb(planet, slot, c) + (toolsNav || article) + '</div>';
     }
     var prose = $('#reader-prose');
     if (!blockLesson && highlight && prose) {
@@ -1436,6 +1442,16 @@
         goHash(id, si);
       });
     });
+    if (id === '14') {
+      var tocBtn = $('#tools-toc-open'), toc = $('#tools-toc'), scrim = $('#tools-scrim');
+      function setToolsToc(on) {
+        if (toc) toc.classList.toggle('is-open', on);
+        if (scrim) scrim.hidden = !on;
+        if (tocBtn) tocBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      }
+      if (tocBtn) tocBtn.addEventListener('click', function () { setToolsToc(!toc.classList.contains('is-open')); });
+      if (scrim) scrim.addEventListener('click', function () { setToolsToc(false); });
+    }
     var select = $('#section-select');
     if (select) {
       Array.prototype.forEach.call(select.options, function (opt) {
