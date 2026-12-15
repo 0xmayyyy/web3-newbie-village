@@ -1283,21 +1283,21 @@ function chartOptions() {
     autoSize: true,
     layout: {
       background: { color: "transparent" },
-      textColor: "#6b645c",
+      textColor: "#aebfd3",
       fontFamily: "Outfit, PingFang SC, sans-serif",
       panes: {
-        separatorColor: "rgba(213, 183, 226, 0.55)",
+        separatorColor: "rgba(113, 155, 197, 0.36)",
         separatorHoverColor: "rgba(233, 201, 142, 0.95)",
       },
     },
     grid: {
-      vertLines: { color: "rgba(28,25,22,0.05)" },
-      horzLines: { color: "rgba(28,25,22,0.05)" },
+      vertLines: { color: "rgba(135,174,212,0.08)" },
+      horzLines: { color: "rgba(135,174,212,0.08)" },
     },
     crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
-    rightPriceScale: { borderColor: "rgba(28,25,22,0.08)", scaleMargins: { top: 0.06, bottom: 0.22 } },
+    rightPriceScale: { borderColor: "rgba(135,174,212,0.19)", scaleMargins: { top: 0.06, bottom: 0.22 } },
     timeScale: {
-      borderColor: "rgba(28,25,22,0.08)",
+      borderColor: "rgba(135,174,212,0.19)",
       timeVisible: true,
       secondsVisible: false,
     },
@@ -1365,7 +1365,7 @@ function paintLegends(time) {
   const chg = row.close - base;
   const pct = base ? (chg / base) * 100 : 0;
   const up = row.close >= (found.prev ? found.prev.close : row.open);
-  const col = up ? "#1e6b45" : "#b42318";
+  const col = up ? "#62dbb2" : "#ff9398";
   const sign = chg > 0 ? "+" : (chg < 0 ? "−" : "");
   const en = labLang() === "en";
   const tfBtn = document.querySelector(".tf-btn.active");
@@ -1390,7 +1390,7 @@ function paintLegends(time) {
     return;
   }
   const hist = pack.dif - pack.dea;
-  const hcol = hist >= 0 ? "#1e6b45" : "#b42318";
+  const hcol = hist >= 0 ? "#62dbb2" : "#ff9398";
   macd.innerHTML = '<span class="tv-meta">MACD 12 26 9</span> <span style="color:#e9c078">DIF ' + pack.dif.toFixed(3) +
     '</span> <span style="color:#a18af2">DEA ' + pack.dea.toFixed(3) + '</span> <span style="color:' + hcol + '">' +
     (en ? "Hist " : "柱 ") + hist.toFixed(3) + "</span>";
@@ -1404,12 +1404,12 @@ function ensurePriceChart() {
     host.insertAdjacentHTML("beforeend", '<div id="ohlc-legend" class="tv-legend"></div><div id="macd-legend" class="tv-legend"></div>');
   })();
   candleSeries = priceChart.addSeries(LightweightCharts.CandlestickSeries, {
-    upColor: "#1e6b45",
-    downColor: "#b42318",
-    borderUpColor: "#1e6b45",
-    borderDownColor: "#b42318",
-    wickUpColor: "#1e6b45",
-    wickDownColor: "#b42318",
+    upColor: "#38b99a",
+    downColor: "#ea626d",
+    borderUpColor: "#38b99a",
+    borderDownColor: "#ea626d",
+    wickUpColor: "#38b99a",
+    wickDownColor: "#ea626d",
   });
   volumeSeries = priceChart.addSeries(LightweightCharts.HistogramSeries, {
     priceFormat: { type: "volume" },
@@ -1441,8 +1441,8 @@ function ensureCycleChart() {
   if (cycleChart) return;
   cycleChart = LightweightCharts.createChart($("cycle-chart"), {
     ...chartOptions(),
-    rightPriceScale: { borderColor: "rgba(28,25,22,0.08)", scaleMargins: { top: 0.12, bottom: 0.08 } },
-    timeScale: { borderColor: "rgba(28,25,22,0.08)", timeVisible: false },
+    rightPriceScale: { borderColor: "rgba(135,174,212,0.19)", scaleMargins: { top: 0.12, bottom: 0.08 } },
+    timeScale: { borderColor: "rgba(135,174,212,0.19)", timeVisible: false },
     localization: {
       priceFormatter: (p) => p.toFixed(0),
     },
@@ -1453,7 +1453,7 @@ function ensureCycleChart() {
     title: labT("本周期", "This cycle"),
   });
   cyclePrevSeries = cycleChart.addSeries(LightweightCharts.LineSeries, {
-    color: "#3d6fbf",
+    color: "#77bbf3",
     lineWidth: 2,
     title: labT("上周期", "Prior cycle"),
   });
@@ -1472,7 +1472,7 @@ function applyChartSeries(rows) {
   volumeSeries.setData(rows.map((row) => ({
     time: row.time,
     value: row.volume,
-    color: row.close >= row.open ? "rgba(30,107,69,0.35)" : "rgba(180,35,24,0.3)",
+    color: row.close >= row.open ? "rgba(56,185,154,0.35)" : "rgba(234,98,109,0.3)",
   })));
   applyAnnotations(rows);
   if (typeof renderVillageStudies === "function") renderVillageStudies(rows);
@@ -1765,7 +1765,7 @@ function paintCycleNote() {
     ? windowNote + " Both lines are rebased so the first close in the window is 100. This cycle runs from " + fmtPx(s.c0) + " to " + fmtPx(s.currClose) + " (" + (s.currRet * 100).toFixed(1) + "%, index " + s.thisIdx.toFixed(2) + "). The prior cycle runs from " + fmtPx(s.p0) + " to " + fmtPx(s.prevClose) + " (" + (s.prevRet * 100).toFixed(1) + "%, index " + s.prevIdx.toFixed(2) + "). About 911 days after that halving, the prior cycle hit the FTX collapse. That path is not a forecast."
     : windowNote + "两条线都以窗口起点收盘价 = 100。窗口内本周期从 " + fmtPx(s.c0) + " 至 " + fmtPx(s.currClose) + "（" + (s.currRet * 100).toFixed(1) + "%，指数 " + s.thisIdx.toFixed(2) + "）；上周期同期从 " + fmtPx(s.p0) + " 至 " + fmtPx(s.prevClose) + "（" + (s.prevRet * 100).toFixed(1) + "%，指数 " + s.prevIdx.toFixed(2) + "）。上周期在减半后约第 911 天正值 FTX 破产暴跌，结构与本轮不同，不能把上轮路径当成预测。";
   if (cyclePrevSeries && s.ftxTime) {
-    v18SetMarkers(cyclePrevSeries, [{ time: s.ftxTime, position: "belowBar", color: "#3d6fbf", shape: "arrowUp", text: labT("上周期 FTX", "Prior cycle · FTX") }]);
+    v18SetMarkers(cyclePrevSeries, [{ time: s.ftxTime, position: "belowBar", color: "#77bbf3", shape: "arrowUp", text: labT("上周期 FTX", "Prior cycle · FTX") }]);
   }
 }
 async function loadCycle(seq = loadSeq) {
@@ -1797,7 +1797,7 @@ async function loadCycle(seq = loadSeq) {
       {
         time: curr[ftxIdx].time,
         position: "belowBar",
-        color: "#3d6fbf",
+        color: "#77bbf3",
         shape: "arrowUp",
         text: labT("上周期 FTX", "Prior cycle · FTX"),
       },
@@ -2366,14 +2366,14 @@ function isBullKind(kind) {
 }
 
 function markerStyle(kind) {
-  if (kind === "news") return { color: "#3d6fbf", shape: "circle", position: "aboveBar" };
+  if (kind === "news") return { color: "#77bbf3", shape: "circle", position: "aboveBar" };
   if (kind === "macro") return { color: "#7a5c14", shape: "circle", position: "belowBar" };
   const meta = annoMeta(kind) || {};
   if (meta.tone === "warn" || kind === "resist") {
-    return { color: "#9a7b38", shape: isBullKind(kind) ? "arrowUp" : "arrowDown", position: isBullKind(kind) ? "belowBar" : "aboveBar" };
+    return { color: "#efd19c", shape: isBullKind(kind) ? "arrowUp" : "arrowDown", position: isBullKind(kind) ? "belowBar" : "aboveBar" };
   }
-  if (isBullKind(kind)) return { color: "#1e6b45", shape: "arrowUp", position: "belowBar" };
-  return { color: "#b42318", shape: "arrowDown", position: "aboveBar" };
+  if (isBullKind(kind)) return { color: "#38b99a", shape: "arrowUp", position: "belowBar" };
+  return { color: "#ea626d", shape: "arrowDown", position: "aboveBar" };
 }
 
 function refreshAnnoDisplay() {
