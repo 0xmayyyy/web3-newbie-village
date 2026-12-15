@@ -8,7 +8,8 @@ const src=fs.readFileSync(require.resolve('../js/lab.js'),'utf8');
 const context={window:{}, document:{addEventListener(){}}};
 vm.runInNewContext(src.replace('  window.Lab = {',`window.check = {
   parseKlines,ema,macdCalc,macdVerdict,rsiWilder,bollinger,computeIndicators,detectTechAnnotations,
-  detectRsiZoneEvents,detectDivergences,computeLedger,smcStructure,mergeCandles,closedCount
+  detectRsiZoneEvents,detectDivergences,computeLedger,smcStructure,mergeCandles,closedCount,
+  oiHistoryPeriod,parseOpenInterestHist,oiChangeCode,oiReading,oiSignalCopy,oiStatusCopy
 }; window.Lab = {`),context);
 const m=context.window.check;
 const flat=(n=30)=>Array.from({length:n},(_,i)=>({time:i,open:100,close:100,high:101,low:99,volume:10,closed:true}));
@@ -106,6 +107,89 @@ function loadIndicatorLessons() {
   }
   return course.window;
 }
+test('EMA20 and EMA50 crosses replace the EMA200 reclaim and loss signals',()=>{
+  const rows=flat(80);
+  for(let i=60;i<79;i++) rows[i].open=rows[i].close=rows[i].high=rows[i].low=110;
+  const prev=rows.slice(0,79).map(r=>r.close);
+  const ema20=m.ema(prev,20).at(-1);
+  const ema50=m.ema(prev,50).at(-1);
+  assert.ok(ema50<ema20 && ema20<110);
+  const mid=(ema20+ema50)/2;
+  Object.assign(rows[79],{open:mid,close:mid,high:mid+1,low:Math.max(1,mid-1)});
+  const last=m.detectTechAnnotations(rows).filter(e=>e.index===79);
+  const found=last.map(e=>e.kind);
+  assert.ok(found.includes('reject'));
+  assert.ok(!found.includes('reject50') && !found.includes('reclaim') && !found.includes('reclaim50'));
+  const text=last.map(e=>`${e.title} ${e.detail}`).join('\n');
+  assert.match(text,/EMA20/);
+  assert.doesNotMatch(text,/EMA200/);
+  for(let i=60;i<79;i++) rows[i].open=rows[i].close=rows[i].high=rows[i].low=90;
+  const fallen=rows.slice(0,79).map(r=>r.close);
+  const low20=m.ema(fallen,20).at(-1);
+  const low50=m.ema(fallen,50).at(-1);
+  assert.ok(low20<low50 && low20>90);
+  const between=(low20+low50)/2;
+  Object.assign(rows[79],{open:between,close:between,high:between+1,low:Math.max(1,between-1)});
+  const up=m.detectTechAnnotations(rows).filter(e=>e.index===79).map(e=>e.kind);
+  assert.ok(up.includes('reclaim'));
+  assert.ok(!up.includes('reclaim50') && !up.includes('reject') && !up.includes('reject50'));
+});
+test('open interest uses aligned Binance history and does not invent a direction',()=>{
+  assert.equal(m.oiHistoryPeriod('4h'),'4h');
+  assert.equal(m.oiHistoryPeriod('5m'),'5m');
+  assert.equal(m.oiHistoryPeriod('15m'),'15m');
+  assert.equal(m.oiHistoryPeriod('1h'),'1h');
+  assert.equal(m.oiHistoryPeriod('1d'),'1d');
+  for(const tf of ['1m','1w','1M','2h','30m']) assert.equal(m.oiHistoryPeriod(tf),null,tf);
+  const points=m.parseOpenInterestHist([
+    {timestamp:3000,sumOpenInterest:'10'},
+    {timestamp:1000,sumOpenInterest:'8'},
+    {timestamp:2000,sumOpenInterest:'9'},
+  ]);
+  assert.deepEqual(Array.from(points,p=>p.timestamp),[1000,2000,3000]);
+  for(const bad of [null,{},[{timestamp:1000}],[{timestamp:1000,sumOpenInterest:'-1'}],[{timestamp:1000,sumOpenInterest:'1'},{timestamp:1000,sumOpenInterest:'2'}]]){
+    assert.throws(()=>m.parseOpenInterestHist(bad));
+  }
+  const candles=[
+    {openTime:1000,close:100,closed:true},
+    {openTime:2000,close:110,closed:true},
+    {openTime:3000,close:90,closed:false},
+    {openTime:4000,close:80,closed:true},
+  ];
+  const up=m.oiReading(candles,points);
+  assert.equal(up.status,'ok');
+  assert.equal(up.code,'up_up');
+  assert.equal(up.prevClose,100);
+  assert.equal(up.nowClose,110);
+  assert.equal(m.oiReading([
+    {openTime:1000,close:110,closed:true},
+    {openTime:2000,close:100,closed:true},
+  ],[{timestamp:1000,oi:9},{timestamp:2000,oi:8}]).code,'down_down');
+  assert.equal(m.oiChangeCode(1,2,5,4),'up_down');
+  assert.equal(m.oiChangeCode(2,1,4,5),'down_up');
+  assert.equal(m.oiChangeCode(1,1,4,5),'flat_up');
+  assert.equal(m.oiChangeCode(2,1,4,4),'down_flat');
+  assert.equal(m.oiChangeCode(1,2,4,4),'up_flat');
+  assert.equal(m.oiChangeCode(1,1,4,4),'flat_flat');
+  assert.equal(m.oiChangeCode(1,2,4,NaN),null);
+  assert.equal(m.oiReading([{openTime:1000,close:1,closed:true}],points).status,'insufficient');
+  assert.equal(m.oiReading(candles,[]).status,'insufficient');
+  for(const code of ['up_up','up_down','down_up','down_down','flat_up','flat_down','up_flat','down_flat','flat_flat']){
+    const copy=m.oiSignalCopy(code);
+    assert.equal(typeof copy.zh,'string');
+    assert.equal(typeof copy.en,'string');
+    assert.notEqual(copy.zh,copy.en);
+  }
+  assert.match(m.oiSignalCopy('up_up').zh,/价涨仓增/);
+  assert.match(m.oiSignalCopy('up_up').en,/open interest is rising/i);
+  assert.match(m.oiSignalCopy('down_down').zh,/价跌仓减/);
+  for(const status of ['interval','symbol','error','insufficient']){
+    const copy=m.oiStatusCopy(status);
+    assert.doesNotMatch(copy.zh,/价涨|价跌/);
+    assert.equal(typeof copy.en,'string');
+    assert.ok(copy.en.length>10);
+  }
+});
 test('indicator lessons agree with the lab on each value, including warm-up and flat prices',()=>{
   const {STAR_CH02_EMA:E,STAR_CH02_MACD:M,STAR_CH02_RSI:R,STAR_CH02_DIV:D}=loadIndicatorLessons();
   const same=(a,b)=>assert.deepEqual(Array.from(a),Array.from(b));
