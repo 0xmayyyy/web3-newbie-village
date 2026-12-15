@@ -16,28 +16,27 @@
   function labClearListen() {
     labListenOff.splice(0).forEach(function (off) { try { off(); } catch (e) {} });
   }
-  const UI_EN = {"brand.lab": "Market Lab", "hero.eye": "WEB3 NEWBIE VILLAGE · MARKET LAB", "hero.h1": "See the market clearly, then decide", "hero.p": "The candlestick chart is the main view, and every indicator can be switched on or off. Liquidations, macro events, and market catalysts sit below so they don't crowd the chart.", "hero.alt": "Advanced knowledge star", "live.connecting": "Connecting", "fs.aria": "View the candlestick chart and MACD full screen", "fs.title": "View the chart full screen", "fs.label": "Full screen", "tf.aria": "Interval", "tf.1m": "1m", "tf.5m": "5m", "tf.15m": "15m", "tf.1h": "1H", "tf.4h": "4H", "tf.1d": "1D", "tf.1w": "1W", "tf.1M": "1M", "coins.aria": "Switch coin", "px.aria": "Quote", "stats.aria": "24-hour stats", "px.high": "24h high", "px.low": "24h low", "px.vol": "24h volume", "px.turn": "24h turnover", "guide": "Chart marks · toggle freely · remembered in this browser", "learn": "? Indicator lesson", "learn.title": "What these indicators mean", "tip.follow": "What often follows", "studies.aria": "Technical indicators", "anno.aria": "Chart-mark switches", "anno.reclaim": "Reclaim EMA200", "anno.reject": "Lose EMA200", "anno.support": "Near support", "anno.resist": "Near resistance", "anno.overbought": "Overbought", "anno.oversold": "Oversold", "anno.bearish_div": "Bearish div.", "anno.bullish_div": "Bullish div.", "anno.vol_break": "Volume breakout", "anno.vol_shrink_up": "Quiet rise", "anno.vol_dump": "High-volume drop", "anno.vol_shrink_down": "Quiet drop", "anno.news": "News", "anno.macro": "Macro", "pane": "MACD (12,26,9) · shares the time axis and crosshair with the candles", "hover": "Hover a candle or MACD to read the same time", "ai.title": "Combined read", "ai.sub": "Technicals, liquidations, news, and macro, with support, resistance, and a view", "ai.pill": "Preparing the read", "ai.lead": "Preparing a read from the latest data…", "sum.support": "Support", "sum.resist": "Resistance", "sum.view": "Outlook", "disclaimer": "This is a rules-based reading of public prices and events, not investment advice. Price and indicators refresh from Binance. News and macro are a manually maintained recent snapshot. Liquidation bands are a model estimate (Bitcoin includes a published recap).", "ind.title": "Technical indicators", "ind.sub": "Calculated from daily closes. The text below follows only the indicators and marks that are switched on.", "led.title": "Signal check", "led.sub": "What price did after recent marks on this interval (for study, not a forecast)", "liq.title": "Liquidation heatmap", "liq.sub": "Intensity and location (a model estimate, not live exchange orders)", "news.title": "Market catalysts", "news.sub": "Policy, ETFs, exchange risk, and major events first · this copy is a static snapshot", "mac.title": "Macro events", "mac.sub": "Calendar area · the macro items are a static snapshot, not a live feed", "cyc.title": "Cycle comparison", "cyc.sub": "Two lines on one chart: gold is this cycle, blue is the prior cycle", "cyc.this": "This cycle", "cyc.prev": "Prior cycle", "cyc.aria": "This cycle compared with the prior cycle", "foot.coin": "Web3 新手村 · Market Lab", "notice": "Offline / demo: the market feed (public Binance data) did not load. There is no live candlestick chart. Do not read prices, the liquidation estimate, or the news snapshot on this page as live data.", "retry": "Retry", "anno.reclaim.t": "Show or hide reclaiming EMA200", "anno.reject.t": "Show or hide losing EMA200", "anno.support.t": "Show or hide nearby support", "anno.resist.t": "Show or hide nearby resistance", "anno.overbought.t": "Show or hide overbought", "anno.oversold.t": "Show or hide oversold", "anno.bearish_div.t": "Show or hide bearish divergence", "anno.bullish_div.t": "Show or hide bullish divergence", "anno.vol_break.t": "Show or hide volume breakout", "anno.vol_shrink_up.t": "Show or hide a quiet rise", "anno.vol_dump.t": "Show or hide a volume drop", "anno.vol_shrink_down.t": "Show or hide a quiet drop", "anno.news.t": "Show or hide market news", "anno.macro.t": "Show or hide macro events"};
+  const UI_EN = {"brand.lab": "Market Lab", "hero.eye": "WEB3 NEWBIE VILLAGE · MARKET LAB", "hero.h1": "See the market clearly, then decide", "hero.p": "The candlestick chart is the main view, and every indicator can be switched on or off. Liquidations, macro events, and market catalysts sit below so they don't crowd the chart.", "hero.alt": "Advanced knowledge star", "live.connecting": "Connecting", "fs.aria": "View the candlestick chart and MACD full screen", "fs.title": "View the chart full screen", "fs.label": "Full screen", "tf.aria": "Interval", "tf.1m": "1m", "tf.5m": "5m", "tf.15m": "15m", "tf.1h": "1H", "tf.4h": "4H", "tf.1d": "1D", "tf.1w": "1W", "tf.1M": "1M", "coins.aria": "Switch coin", "px.aria": "Quote", "stats.aria": "24-hour stats", "px.high": "24h high", "px.low": "24h low", "px.vol": "24h volume", "px.turn": "24h turnover", "guide": "Chart marks · toggle freely · remembered in this browser", "learn": "? Indicator lesson", "learn.title": "What these indicators mean", "tip.follow": "What often follows", "studies.aria": "Technical indicators", "anno.aria": "Chart-mark switches", "anno.reclaim": "Reclaim EMA200", "anno.reject": "Lose EMA200", "anno.support": "Near support", "anno.resist": "Near resistance", "anno.overbought": "Overbought", "anno.oversold": "Oversold", "anno.bearish_div": "Bearish div.", "anno.bullish_div": "Bullish div.", "anno.vol_break": "Volume breakout", "anno.vol_shrink_up": "Quiet rise", "anno.vol_dump": "High-volume drop", "anno.vol_shrink_down": "Quiet drop", "anno.news": "News", "anno.macro": "Macro", "pane": "MACD (12,26,9) · shares the time axis and crosshair with the candles", "hover": "Hover a candle or MACD to read the same time", "ai.title": "Daily overview", "ai.sub": "Daily levels and shorter intervals", "ai.pill": "Preparing the read", "ai.lead": "Preparing a read from the latest data…", "sum.support": "Support", "sum.resist": "Resistance", "sum.view": "Momentum and volatility", "disclaimer": "Open bars may change. News and macro events are historical examples. Liquidation amounts are simulated. For study only.", "ind.title": "Technical indicators", "ind.sub": "Follows the selected chart interval", "led.title": "Signal check", "led.sub": "What price did after recent marks on this interval (for study, not a forecast)", "liq.title": "Simulated liquidation bands", "liq.sub": "Illustration with simulated amounts", "news.title": "Market catalysts", "news.sub": "Policy, ETFs, exchange risk, and major events first · this copy is a static snapshot", "mac.title": "Macro events", "mac.sub": "Calendar area · the macro items are a static snapshot, not a live feed", "cyc.title": "Cycle comparison", "cyc.sub": "Latest 90 complete daily bars vs the prior cycle", "cyc.this": "This cycle", "cyc.prev": "Prior cycle", "cyc.aria": "This cycle compared with the prior cycle", "foot.coin": "Web3 新手村 · Market Lab", "notice": "Offline / demo: the market feed (public Binance data) did not load. There is no live candlestick chart. Do not read prices, the liquidation estimate, or the news snapshot on this page as live data.", "retry": "Retry", "anno.reclaim.t": "Show or hide reclaiming EMA200", "anno.reject.t": "Show or hide losing EMA200", "anno.support.t": "Show or hide nearby support", "anno.resist.t": "Show or hide nearby resistance", "anno.overbought.t": "Show or hide overbought", "anno.oversold.t": "Show or hide oversold", "anno.bearish_div.t": "Show or hide bearish divergence", "anno.bullish_div.t": "Show or hide bullish divergence", "anno.vol_break.t": "Show or hide volume breakout", "anno.vol_shrink_up.t": "Show or hide a quiet rise", "anno.vol_dump.t": "Show or hide a volume drop", "anno.vol_shrink_down.t": "Show or hide a quiet drop", "anno.news.t": "Show or hide market news", "anno.macro.t": "Show or hide macro events"};
   const NEWS_EN = {"10 月非农就业报告": {"title": "October nonfarm payrolls", "pin": "Oct NFP", "note": "About 165,000 jobs were added, and the market's odds of a December hike rose to about 76.8%.", "biasText": "Bearish", "time": "Released, Nov 6, 21:30"}, "10 月 CPI": {"title": "October CPI", "pin": "Oct CPI", "note": "The nearest risk event. After a warm jobs print, a hotter inflation number would price in even more hiking.", "biasText": "Leans bearish", "time": "Tue Nov 10, 21:30"}, "10 月 PPI": {"title": "October PPI", "pin": "Oct PPI", "note": "A check on producer prices. It can support or challenge the CPI story and the December path.", "biasText": "Leans bearish", "time": "Fri Nov 13, 21:30"}, "FOMC 利率决议与点阵图": {"title": "FOMC decision and dot plot", "pin": "FOMC decision", "note": "The Oct 28 meeting held the policy rate at 3.75%–4.00%. Futures have priced a large chance of a December hike.", "biasText": "Leans bearish", "time": "Dec 10, 03:00 UTC+8 (Dec 9, 14:00 ET)"}, "10 月 PCE 物价指数": {"title": "October PCE price index", "pin": "Oct PCE", "note": "The inflation gauge the Fed watches more closely. It can confirm or soften hike expectations.", "biasText": "Neutral, pending", "time": "Nov 25, 21:30"}, "10 月非农新增就业约 16.5 万，市场对 12 月 9 日加息概率升至约 76.8%": {"title": "October payrolls rose about 165,000, and the market's odds of a Dec 9 hike rose to about 76.8%", "pin": "Oct NFP", "note": "A warm labor print supported a more hawkish path and weighed on risk assets.", "biasText": "Bearish", "time": "11/06"}, "美国劳工部把涵盖数字资产的退休金投资规则送交白宫审查": {"title": "The US Labor Department sent a retirement-plan rule covering digital assets to the White House for review", "pin": "Retirement-plan crypto rule", "note": "If it is finalized, it could help longer-term demand. It is not in effect yet.", "biasText": "Bullish", "time": "11/05"}, "民主党拿下参众两院后，CLARITY 法案未在本届过会，将于 2027 年 1 月 3 日到期": {"title": "After Democrats won both chambers, the CLARITY Act was not passed this session and expires on Jan 3, 2027", "pin": "CLARITY Act", "note": "Risk assets jumped on election night, then faded with tech stocks. The regulatory path is still unclear.", "biasText": "Bearish", "time": "11/03–11/04"}, "美国现货比特币 ETF 五日净流出约 12.8 亿美元，2026 年累计净流入转负": {"title": "US spot bitcoin ETFs saw about $1.28 billion of net outflows over five days, and 2026 cumulative net inflows turned negative", "pin": "BTC ETF outflows", "note": "Faster institutional redemptions are the most direct funding pressure this week.", "biasText": "Bearish", "time": "11/02–11/06"}, "币安在 10 月 29 日大额被窃后于 11 月 1 日重开提现，并称已补回约 98% 受影响资产": {"title": "After the large Oct 29 theft, Binance reopened withdrawals on Nov 1 and said about 98% of affected assets had been restored", "pin": "Binance withdrawals reopened", "note": "The payout risk eased. Some stolen funds were still swapped into bitcoin, so the overhang is not fully gone.", "biasText": "Bullish", "time": "11/01–11/03"}, "美国现货以太坊 ETF 11 月至今净流出约 3.65 亿美元，11 月 2 日单日流出约 1.40 亿美元": {"title": "US spot ether ETFs saw about $365 million of net outflows so far in November, with about $140 million out on Nov 2", "pin": "ETH ETF outflows", "note": "Five sessions total about $365 million of net outflows, of which BlackRock's ETHA is about $346 million. Nov 4 saw about $53 million of net inflows, then the next two days turned negative again.", "biasText": "Bearish", "time": "11/02–11/06"}, "10 月现货以太坊 ETF 净流出约 16.1 亿美元，为产品上市以来最大单月赎回": {"title": "Spot ether ETFs lost about $1.61 billion in October, the largest monthly redemption since launch", "pin": "ETH ETF redemptions", "note": "The redemption wave started in late September and is the most direct funding backdrop for this ETH decline.", "biasText": "Bearish", "time": "October"}, "币安称 10 月 29 日约 63 亿美元被盗后，已补回约 98% 受影响资产，并于 11 月 1 日起分阶段重开提现": {"title": "Binance said that after about $6.3 billion was taken on Oct 29, about 98% of affected assets were restored and withdrawals reopened in stages from Nov 1", "pin": "Binance theft restored", "note": "BNB is sensitive to exchange operations and withdrawals. Easing payout risk helps the token, while the remaining assets are still being bought back in the market and OTC.", "biasText": "Bullish", "time": "10/29–11/05"}, "币安将储备证明覆盖代币扩至 44 种，并在 11 月 4 日 08:00（上海时间）再做快照": {"title": "Binance expanded proof-of-reserves coverage to 44 tokens and took another snapshot at 08:00 UTC+8 on Nov 4", "pin": "Binance proof of reserves", "note": "The transparency step helps repair trust. For the short-term price it is mostly a sentiment support.", "biasText": "Bullish", "time": "11/04"}, "BNB Chain 于 11 月 7 日上线 Red Alarm，用于标记高风险 dApp 与合约": {"title": "BNB Chain launched Red Alarm on Nov 7 to flag high-risk dApps and contracts", "pin": "Red Alarm launch", "note": "This is an ecosystem-safety step. It is medium-term, not an immediate price catalyst.", "biasText": "Bullish", "time": "11/07"}, "币安法国实体未获 MiCA 授权，账户将于 2026 年 12 月 31 日前关闭": {"title": "Binance's French entity did not receive MiCA authorization. Accounts close by Dec 31, 2026", "pin": "Binance France accounts", "note": "The effect is limited to the French entity. It is not a global shutdown, but it is a reminder about the European path.", "biasText": "Bearish", "time": "November"}, "波场上 USDT 流通约 942.5 亿美元（截至 11 月 3 日），继续高于以太坊，稳居最大 USDT 结算网络": {"title": "About $94.25 billion of USDT was circulating on Tron as of Nov 3, still ahead of Ethereum and still the largest USDT settlement network", "pin": "Tron USDT stock", "note": "At the end of Q3, Tron USDT was about $92.35 billion and Ethereum about $86.69 billion. Stablecoin turnover is the core fundamental support for TRX.", "biasText": "Bullish", "time": "11/03"}, "截至 11 月 3 日当周，波场稳定币市值增加约 2.565 亿美元，为当周主要公链中增幅最大": {"title": "In the week ending Nov 3, Tron's stablecoin market cap rose about $256.5 million, the largest gain among major chains that week", "pin": "Tron stablecoin growth", "note": "Almost all of the increase was USDT. Network demand is still there, but that does not automatically mean TRX rises in the short term.", "biasText": "Bullish", "time": "10/28–11/03"}, "波场提案 108 于 11 月 2 日生效，优化 TVM 合约存储键处理": {"title": "Tron proposal 108 took effect on Nov 2 and improves how TVM handles contract storage keys", "pin": "Tron proposal 108", "note": "A network-stability upgrade. It does not directly change TRX supply, staking yield, or fees.", "biasText": "Bullish", "time": "11/02"}, "Token Terminal 三季报：波场稳定币转账约 2.18 万亿美元，季度稳定币供应均值约 922.5 亿美元": {"title": "Token Terminal Q3: about $2.18 trillion of stablecoin transfers on Tron, with average quarterly stablecoin supply around $92.25 billion", "pin": "Tron Q3 report", "note": "The settlement-layer position got stronger. Staked-TRX ETF products also widened institutional access in the same period.", "biasText": "Bullish", "time": "Q3 / disclosed 11/02"}};
   const ANNO_EN = {"golden": {"label": "MACD bull cross", "outlook": "DIF crossed above DEA, so momentum may be improving. Crosses can repeat in a range. This is not a buy signal."}, "death": {"label": "MACD bear cross", "outlook": "DIF crossed below DEA, so momentum may be weakening. A strong trend can print a false bear cross. This is not a sell signal."}, "reclaim": {"label": "Reclaim EMA200", "outlook": "Price often steadies or follows the 200 line after a reclaim. A close back under the line is common. Wait to see if the close holds."}, "reject": {"label": "Lose EMA200", "outlook": "Price sometimes moves away from the 200 line after a break. A wick through the line that is quickly bought back can be a liquidity event, not a finished trend change."}, "support": {"label": "Nearby support", "outlook": "Buyers sometimes respond near this price. If it breaks on rising volume, that support can become resistance."}, "resist": {"label": "Nearby resistance", "outlook": "Rallies sometimes stall, fall back, or go sideways here. A strong close above it can turn that resistance into support."}, "overbought": {"label": "Overbought", "outlook": "A push can cool off or go sideways. In a strong trend, overbought conditions can last. A high RSI is not an instant top."}, "oversold": {"label": "Oversold", "outlook": "Oversold markets sometimes bounce. In a downtrend they can stay oversold. A low RSI is not an instant bottom."}, "bearish_div": {"label": "Bearish divergence", "outlook": "Rising price with weaker momentum sometimes rolls over. Divergence can show up several times, or fail and let price make another high."}, "bullish_div": {"label": "Bullish divergence", "outlook": "Falling price with weaker momentum sometimes steadies. Divergence is not a promise of a rally, and failed bullish divergences are common."}, "vol_break": {"label": "Volume breakout", "outlook": "A high-volume break sometimes continues in that direction. If price quickly falls back into the old range on shrinking volume, it may have been a false break."}, "vol_shrink_up": {"label": "Quiet rise", "outlook": "This only says volume was below the recent baseline during the rise. It does not predict the next candle. A quiet rise can continue or fade."}, "vol_dump": {"label": "High-volume drop", "outlook": "Heavier selling sometimes continues. Extreme volume can also be a flush that later bounces. This is not a forecast."}, "vol_shrink_down": {"label": "Quiet drop", "outlook": "This only says volume was below the recent baseline during the drop. It does not predict the next candle. A quiet drop can bounce or grind lower."}, "news": {"label": "Market news", "outlook": "News often moves price around the release, then gets priced in. The bullish or bearish tag is a study label for that context, not an instruction."}, "macro": {"label": "Macro event", "outlook": "High-impact data often widens the range around the release. Direction depends on the surprise versus expectations. A pending item is a risk marker, not a prediction."}};
   const COIN_EN = {"BTC": {"macroLeadEn": "Large ETF outflows and expectations of a December rate hike are weighing on price. ", "liqExtraEn": "A published recap dated Nov 8 also said a break under 72,476 would put about $515 million of cumulative long liquidations in play, and a break above 79,262 about $515 million of short liquidations. The bands are a Nov 7–8 model snapshot and move as price moves."}, "ETH": {"macroLeadEn": "Spot ether ETF redemptions and expectations of a December rate hike are weighing on price. "}, "BNB": {"macroLeadEn": "Rate-hike expectations and weaker risk appetite are weighing on the exchange token. "}, "TRX": {"macroLeadEn": "Rate-hike expectations and dollar liquidity are still weighing on high-turnover public-chain tokens, including TRX. "}};
+  // Remember the original text when the same mounted chart switches languages.
+  const localLabels = new WeakMap();
   function applyLabI18n(root) {
-    if (!root || labLang() !== 'en') return;
-    root.querySelectorAll('[data-lab-i18n]').forEach(function (el) {
-      const v = UI_EN[el.getAttribute('data-lab-i18n')];
-      if (v != null) el.textContent = v;
-    });
-    root.querySelectorAll('[data-lab-i18n-title]').forEach(function (el) {
-      const v = UI_EN[el.getAttribute('data-lab-i18n-title')];
-      if (v != null) el.setAttribute('title', v);
-    });
-    root.querySelectorAll('[data-lab-i18n-aria]').forEach(function (el) {
-      const v = UI_EN[el.getAttribute('data-lab-i18n-aria')];
-      if (v != null) el.setAttribute('aria-label', v);
-    });
-    root.querySelectorAll('[data-lab-i18n-alt]').forEach(function (el) {
-      const v = UI_EN[el.getAttribute('data-lab-i18n-alt')];
-      if (v != null) el.setAttribute('alt', v);
-    });
+    if (!root) return;
+    for (const [suffix,attr] of [['',''],['-title','title'],['-aria','aria-label'],['-alt','alt']]) {
+      const key = 'data-lab-i18n' + suffix;
+      root.querySelectorAll('[' + key + ']').forEach(el => {
+        const en = UI_EN[el.getAttribute(key)];
+        if (en == null) return;
+        if (!localLabels.has(el)) localLabels.set(el,{});
+        const original = localLabels.get(el);
+        if (!(attr in original)) original[attr] = attr ? el.getAttribute(attr) : el.textContent;
+        const value = labT(original[attr], en);
+        if (attr) el.setAttribute(attr,value);
+        else el.textContent = value;
+      });
+    }
   }
   function Litem(item) {
     if (!item || labLang() !== 'en' || !item.en) return item;
@@ -68,7 +67,7 @@
     const extra = ANNO_EN[kind];
     return extra ? Object.assign({}, base, extra) : base;
   }
-  const LAB_HTML = "<div id=\"v6-data-notice\" class=\"lab-notice\" role=\"status\" style=\"display:none;position:fixed;bottom:18px;left:18px;right:18px;max-width:560px;z-index:100001;padding:14px 18px;border-radius:15px;background:rgba(31,21,55,.97);color:#f0d7ad;border:1px solid rgba(222,172,91,.55);box-shadow:0 12px 35px #0008;font:14px/1.6 Outfit,system-ui\">\n  <span data-lab-i18n=\"notice\">离线 / 演示状态：行情源没有连上（Binance 公共接口）。这里没有实时 K 线。页面上的价格、清算估算和新闻快照都不要当成实时行情。</span>\n  <button type=\"button\" id=\"lab-retry\" data-lab-i18n=\"retry\" style=\"margin-left:10px;background:#5d428b;color:white;border:0;border-radius:8px;padding:5px 12px;cursor:pointer\">重试</button>\n</div>\n<div class=\"page\">\n<div class=\"lab-brand\">\n  <img class=\"lab-mark\" src=\"assets/lab/mark.svg\" width=\"46\" height=\"46\" alt=\"\">\n  <div class=\"wordmark\">Web3 新手村 <span class=\"brand-sep\">/</span> <span data-lab-i18n=\"brand.lab\">星际行情实验室</span></div>\n</div>\n\n    <div class=\"hero-line\"><div><div class=\"hero-live-row\"><div class=\"header-meta\">\n        <div class=\"live\" id=\"live-status\"><span class=\"dot\"></span><span data-lab-i18n=\"live.connecting\">连接中</span></div>\n        <div class=\"clock\" id=\"clock\">—</div>\n      </div></div>\n<div class=\"eyebrow\" data-lab-i18n=\"hero.eye\">WEB3 NEWBIE VILLAGE · MARKET LAB</div><h1><span data-lab-i18n=\"hero.h1\">把行情看清楚，再做判断</span><span class=\"star-dot\">✦</span></h1><p data-lab-i18n=\"hero.p\">专业 K 线放大到主视觉，指标自由开关；清算、宏观与市场催化事件放在下方，不抢图表空间。</p></div><div class=\"hero-planet\"><img src=\"assets/lab/planet.png\" alt=\"进阶知识星\" data-lab-i18n-alt=\"hero.alt\"></div></div><div class=\"board\" id=\"lab-board\">\n      <section class=\"card chart-card\" id=\"market-chart-card\">\n        <div class=\"card-head chart-head\">\n          <button type=\"button\" id=\"chart-fullscreen-btn\" class=\"chart-fullscreen-btn\" data-lab-i18n-aria=\"fs.aria\" aria-label=\"全屏查看K线与MACD\" aria-pressed=\"false\" data-lab-i18n-title=\"fs.title\" title=\"全屏查看图表\">⛶ <span data-lab-i18n=\"fs.label\">全屏图表</span></button>\n          <div class=\"tf-switch\" role=\"tablist\" data-lab-i18n-aria=\"tf.aria\" aria-label=\"周期\">\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"1m\" data-lab-i18n=\"tf.1m\">1分</button>\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"5m\" data-lab-i18n=\"tf.5m\">5分</button>\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"15m\" data-lab-i18n=\"tf.15m\">15分</button>\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"1h\" data-lab-i18n=\"tf.1h\">1H</button>\n            <button class=\"tf-btn active\" type=\"button\" data-tf=\"4h\" data-lab-i18n=\"tf.4h\">4H</button>\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"1d\" data-lab-i18n=\"tf.1d\">1D</button>\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"1w\" data-lab-i18n=\"tf.1w\">1W</button>\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"1M\" data-lab-i18n=\"tf.1M\">1M</button>\n          </div>\n<nav class=\"coins\" data-lab-i18n-aria=\"coins.aria\" aria-label=\"代币切换\">\n        <button class=\"coin active\" type=\"button\" data-symbol=\"BTC\">BTC</button>\n        <button class=\"coin\" type=\"button\" data-symbol=\"ETH\">ETH</button>\n        <button class=\"coin\" type=\"button\" data-symbol=\"BNB\">BNB</button>\n        <button class=\"coin\" type=\"button\" data-symbol=\"TRX\">TRX</button>\n      </nav>\n        </div>\n        \n        <div class=\"px-strip\" data-lab-i18n-aria=\"px.aria\" aria-label=\"行情摘要\">\n          <div class=\"px-ticker\">\n            <div class=\"px-main\">\n              <div class=\"px-label\" id=\"px-label\">BTC / USDT</div>\n              <div class=\"px\" id=\"last-price\">—</div>\n              <div class=\"px-sub\">\n                <span class=\"px-cny\" id=\"last-cny\">¥—</span>\n                <span class=\"chg\" id=\"last-chg\">—</span>\n              </div>\n            </div>\n            <div class=\"px-stats\" data-lab-i18n-aria=\"stats.aria\" aria-label=\"24小时行情\">\n              <div class=\"px-stat\">\n                <span class=\"px-stat-label\" data-lab-i18n=\"px.high\">24H最高价</span>\n                <span class=\"px-stat-value\" id=\"stat-high\">—</span>\n              </div>\n              <div class=\"px-stat\">\n                <span class=\"px-stat-label\" data-lab-i18n=\"px.low\">24H最低价</span>\n                <span class=\"px-stat-value\" id=\"stat-low\">—</span>\n              </div>\n              <div class=\"px-stat\">\n                <span class=\"px-stat-label\" data-lab-i18n=\"px.vol\">24H成交量</span>\n                <span class=\"px-stat-value\" id=\"stat-vol\">—</span>\n              </div>\n              <div class=\"px-stat\">\n                <span class=\"px-stat-label\" data-lab-i18n=\"px.turn\">24小时成交额</span>\n                <span class=\"px-stat-value\" id=\"stat-turnover\">—</span>\n              </div>\n            </div>\n          </div>\n          <div class=\"anno-guide\"><span data-lab-i18n=\"guide\">图表标记 · 自由开关 · 自动记忆</span><button type=\"button\" id=\"learn-anno\" data-lab-i18n-title=\"learn.title\" title=\"学习指标含义\"><span data-lab-i18n=\"learn\">? 指标课堂</span></button></div><div class=\"anno-toggles\" role=\"group\" data-lab-i18n-aria=\"anno.aria\" aria-label=\"K线标注开关\" id=\"anno-toggles\"><div class=\"unified-studies\" role=\"group\" data-lab-i18n-aria=\"studies.aria\" aria-label=\"技术指标\"><button class=\"study-btn active\" data-study=\"ema20\" aria-pressed=\"true\">EMA 20</button><button class=\"study-btn active\" data-study=\"ema50\" aria-pressed=\"true\">EMA 50</button><button class=\"study-btn active\" data-study=\"macd\" aria-pressed=\"true\">MACD</button><button class=\"study-btn active\" data-study=\"smc\" aria-pressed=\"true\">SMC <small>BOS / CHoCH / FVG</small></button></div>\n            <div class=\"anno-toggle-row\">\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"reclaim\" data-lab-i18n-title=\"anno.reclaim.t\" title=\"显示/隐藏 站上 EMA200\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.reclaim\">站上EMA200</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"reject\" data-lab-i18n-title=\"anno.reject.t\" title=\"显示/隐藏 跌破 EMA200\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.reject\">跌破EMA200</span></button>\n              <button type=\"button\" class=\"anno-toggle on\" data-anno-kind=\"support\" data-lab-i18n-title=\"anno.support.t\" title=\"显示/隐藏 近端支撑\" aria-pressed=\"true\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.support\">近端支撑</span></button>\n              <button type=\"button\" class=\"anno-toggle on\" data-anno-kind=\"resist\" data-lab-i18n-title=\"anno.resist.t\" title=\"显示/隐藏 近端压力\" aria-pressed=\"true\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.resist\">近端压力</span></button>\n            </div>\n            <div class=\"anno-toggle-row\">\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"overbought\" data-lab-i18n-title=\"anno.overbought.t\" title=\"显示/隐藏 超买\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.overbought\">超买</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"oversold\" data-lab-i18n-title=\"anno.oversold.t\" title=\"显示/隐藏 超卖\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.oversold\">超卖</span></button>\n              <button type=\"button\" class=\"anno-toggle on\" data-anno-kind=\"bearish_div\" data-lab-i18n-title=\"anno.bearish_div.t\" title=\"显示/隐藏 顶背离\" aria-pressed=\"true\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.bearish_div\">顶背离</span></button>\n              <button type=\"button\" class=\"anno-toggle on\" data-anno-kind=\"bullish_div\" data-lab-i18n-title=\"anno.bullish_div.t\" title=\"显示/隐藏 底背离\" aria-pressed=\"true\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.bullish_div\">底背离</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"vol_break\" data-lab-i18n-title=\"anno.vol_break.t\" title=\"显示/隐藏 放量突破\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.vol_break\">放量突破</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"vol_shrink_up\" data-lab-i18n-title=\"anno.vol_shrink_up.t\" title=\"显示/隐藏 缩量上涨\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.vol_shrink_up\">缩量上涨</span></button>\n            </div>\n            <div class=\"anno-toggle-row\">\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"vol_dump\" data-lab-i18n-title=\"anno.vol_dump.t\" title=\"显示/隐藏 放量下跌\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.vol_dump\">放量下跌</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"vol_shrink_down\" data-lab-i18n-title=\"anno.vol_shrink_down.t\" title=\"显示/隐藏 缩量下跌\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.vol_shrink_down\">缩量下跌</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"news\" data-lab-i18n-title=\"anno.news.t\" title=\"显示/隐藏 市场新闻\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.news\">市场新闻</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"macro\" data-lab-i18n-title=\"anno.macro.t\" title=\"显示/隐藏 宏观事件\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.macro\">宏观事件</span></button>\n            </div>\n          </div>\n        </div>\n        <div class=\"chart-wrap\">\n          <div id=\"price-chart\" role=\"img\" aria-label=\"BTCUSDT K线图\"><div id=\"ohlc-legend\" class=\"tv-legend\"></div><div id=\"macd-legend\" class=\"tv-legend\"></div></div>\n          <div id=\"anno-layer\" class=\"anno-layer\" aria-hidden=\"true\"></div>\n          <div id=\"anno-tip\" class=\"anno-tip\" hidden>\n            <div class=\"anno-tip-title\"></div>\n            <div class=\"anno-tip-detail\"></div>\n            <div class=\"anno-tip-outlook\">\n              <div class=\"anno-tip-outlook-label\" data-lab-i18n=\"tip.follow\">后续分析</div>\n              <div class=\"anno-tip-outlook-text\"></div>\n            </div>\n            <div class=\"anno-tip-price\"></div>\n          </div>\n          <button type=\"button\" id=\"history-hint\" class=\"history-hint\" hidden></button>\n        </div>\n        <div class=\"v18-pane-note\"><span data-lab-i18n=\"pane\">MACD (12,26,9) · 与 K 线共用时间轴及十字光标</span>　<span id=\"v18-hover\" data-lab-i18n=\"hover\">鼠标移到 K 线或 MACD，查看同一时间</span></div>\n        <p class=\"chart-note\" id=\"chart-note\" hidden></p>\n      </section>\n\n      <aside class=\"side\">\n        <section class=\"card panel summary-card\" data-panel=\"ai\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"ai.title\">AI 综合研判</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"ai.sub\">综合技术、清算、新闻与宏观，给出支撑 / 压力与看法</p>\n            </div>\n            <div class=\"panel-toggle-right\">\n              <div id=\"view-pill\" class=\"view-pill warn\" data-lab-i18n=\"ai.pill\">研判生成中</div>\n              <span class=\"chev\" aria-hidden=\"true\"></span>\n            </div>\n          </button>\n          <div class=\"panel-body\">\n            <p class=\"summary-lead\" id=\"summary-lead\" data-lab-i18n=\"ai.lead\">正在根据最新数据生成看法…</p>\n            <div class=\"summary-grid\">\n              <article class=\"sum-box\">\n                <h3 data-lab-i18n=\"sum.support\">支撑位</h3>\n                <p id=\"sum-support\">—</p>\n              </article>\n              <article class=\"sum-box\">\n                <h3 data-lab-i18n=\"sum.resist\">压力位</h3>\n                <p id=\"sum-resist\">—</p>\n              </article>\n              <article class=\"sum-box\">\n                <h3 data-lab-i18n=\"sum.view\">行情看法</h3>\n                <p id=\"sum-view\">—</p>\n              </article>\n            </div>\n            <p class=\"disclaimer\" data-lab-i18n=\"disclaimer\">以上为对公开行情与事件的规则化解读，不构成投资建议。价格与指标会随币安数据自动刷新；新闻与宏观为人工梳理的近期快照，清算带为模型估算（比特币含公开转述快照）。</p>\n          </div>\n        </section>\n        <section class=\"card panel\" data-panel=\"indicators\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"ind.title\">技术指标</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"ind.sub\">日线收盘价现场计算，各指标附中文判读</p>\n            </div>\n            <span class=\"chev\" aria-hidden=\"true\"></span>\n          </button>\n          <div class=\"panel-body\">\n            <div id=\"indicator-list\" class=\"ind-list\">\n              <div class=\"skeleton\"></div>\n              <div class=\"skeleton\"></div>\n              <div class=\"skeleton\"></div>\n              <div class=\"skeleton\"></div>\n            </div>\n            <p class=\"panel-note\" id=\"indicator-note\"></p>\n          </div>\n        </section>\n\n        <section class=\"card panel\" data-panel=\"ledger\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"led.title\">信号对账</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"led.sub\">当前周期最近若干次标注之后，价格实际怎么走（仅供学习对照）</p>\n            </div>\n            <span class=\"chev\" aria-hidden=\"true\"></span>\n          </button>\n          <div class=\"panel-body\">\n            <div id=\"ledger-list\" class=\"ledger-list\"></div>\n            <p class=\"panel-note\" id=\"ledger-note\"></p>\n          </div>\n        </section>\n\n        <section class=\"card panel\" data-panel=\"liq\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"liq.title\">强平热力图</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"liq.sub\">清算强度与位置（模型估算，非交易所实时挂单）</p>\n            </div>\n            <span class=\"chev\" aria-hidden=\"true\"></span>\n          </button>\n          <div class=\"panel-body\">\n            <div id=\"liq-map\" class=\"liq-map\"></div>\n            <p class=\"panel-note\" id=\"liq-note\"></p>\n          </div>\n        </section>\n\n        <section class=\"card panel\" data-panel=\"news\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"news.title\">市场催化事件</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"news.sub\">优先关注政策、ETF、交易所风险与重大市场事件 · 原版内容为静态快照</p>\n            </div>\n            <span class=\"chev\" aria-hidden=\"true\"></span>\n          </button>\n          <div class=\"panel-body\">\n            <div id=\"news-list\" class=\"feed\"></div>\n          </div>\n        </section>\n\n        <section class=\"card panel\" data-panel=\"macro\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"mac.title\">宏观事件</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"mac.sub\">经济日历展示区 · 原版宏观数据为静态快照，尚未接入实时免费日历</p>\n            </div>\n            <span class=\"chev\" aria-hidden=\"true\"></span>\n          </button>\n          <div class=\"panel-body\">\n            <div id=\"macro-list\" class=\"feed\"></div>\n          </div>\n        </section>\n\n        <section class=\"card panel\" data-panel=\"cycle\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"cyc.title\">刻舟求剑</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"cyc.sub\">同一张图叠线：金色为本周期，蓝色为上周期</p>\n            </div>\n            <span class=\"chev\" aria-hidden=\"true\"></span>\n          </button>\n          <div class=\"panel-body\">\n            <div class=\"legend\">\n              <span class=\"lg gold\" data-lab-i18n=\"cyc.this\">本周期</span>\n              <span class=\"lg blue\" data-lab-i18n=\"cyc.prev\">上周期</span>\n            </div>\n            <div id=\"cycle-chart\" role=\"img\" data-lab-i18n-aria=\"cyc.aria\" aria-label=\"本周期与上周期走势对照\"></div>\n            <p class=\"panel-note\" id=\"cycle-note\"></p>\n          </div>\n        </section>\n      </aside>\n\n    </div>\n\n    <footer class=\"foot\">\n      <span id=\"foot-coin\" data-lab-i18n=\"foot.coin\">Web3 新手村 · 星际行情实验室</span>\n      <span id=\"foot-source\">数据源：Binance 现货 BTCUSDT · 清算带转述自 CoinGlass / Base Camp / Chaincatcher</span>\n    </footer>\n  </div>\n";
+  const LAB_HTML = "<div id=\"v6-data-notice\" class=\"lab-notice\" role=\"status\" style=\"display:none;position:fixed;bottom:18px;left:18px;right:18px;max-width:560px;z-index:100001;padding:14px 18px;border-radius:15px;background:rgba(31,21,55,.97);color:#f0d7ad;border:1px solid rgba(222,172,91,.55);box-shadow:0 12px 35px #0008;font:14px/1.6 Outfit,system-ui\">\n  <span data-lab-i18n=\"notice\">离线 / 演示状态：行情源没有连上（Binance 公共接口）。这里没有实时 K 线。页面上的价格、清算估算和新闻快照都不要当成实时行情。</span>\n  <button type=\"button\" id=\"lab-retry\" data-lab-i18n=\"retry\" style=\"margin-left:10px;background:#5d428b;color:white;border:0;border-radius:8px;padding:5px 12px;cursor:pointer\">重试</button>\n</div>\n<div class=\"page\">\n<div class=\"lab-brand\">\n  <img class=\"lab-mark\" src=\"assets/lab/mark.svg\" width=\"46\" height=\"46\" alt=\"\">\n  <div class=\"wordmark\">Web3 新手村 <span class=\"brand-sep\">/</span> <span data-lab-i18n=\"brand.lab\">星际行情实验室</span></div>\n</div>\n\n    <div class=\"hero-line\"><div><div class=\"hero-live-row\"><div class=\"header-meta\">\n        <div class=\"live\" id=\"live-status\"><span class=\"dot\"></span><span data-lab-i18n=\"live.connecting\">连接中</span></div>\n        <div class=\"clock\" id=\"clock\">—</div>\n      </div></div>\n<div class=\"eyebrow\" data-lab-i18n=\"hero.eye\">WEB3 NEWBIE VILLAGE · MARKET LAB</div><h1><span data-lab-i18n=\"hero.h1\">把行情看清楚，再做判断</span><span class=\"star-dot\">✦</span></h1><p data-lab-i18n=\"hero.p\">专业 K 线放大到主视觉，指标自由开关；清算、宏观与市场催化事件放在下方，不抢图表空间。</p></div><div class=\"hero-planet\"><img src=\"assets/lab/planet.png\" alt=\"进阶知识星\" data-lab-i18n-alt=\"hero.alt\"></div></div><div class=\"board\" id=\"lab-board\">\n      <section class=\"card chart-card\" id=\"market-chart-card\">\n        <div class=\"card-head chart-head\">\n          <button type=\"button\" id=\"chart-fullscreen-btn\" class=\"chart-fullscreen-btn\" data-lab-i18n-aria=\"fs.aria\" aria-label=\"全屏查看K线与MACD\" aria-pressed=\"false\" data-lab-i18n-title=\"fs.title\" title=\"全屏查看图表\">⛶ <span data-lab-i18n=\"fs.label\">全屏图表</span></button>\n          <div class=\"tf-switch\" role=\"tablist\" data-lab-i18n-aria=\"tf.aria\" aria-label=\"周期\">\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"1m\" data-lab-i18n=\"tf.1m\">1分</button>\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"5m\" data-lab-i18n=\"tf.5m\">5分</button>\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"15m\" data-lab-i18n=\"tf.15m\">15分</button>\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"1h\" data-lab-i18n=\"tf.1h\">1H</button>\n            <button class=\"tf-btn active\" type=\"button\" data-tf=\"4h\" data-lab-i18n=\"tf.4h\">4H</button>\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"1d\" data-lab-i18n=\"tf.1d\">1D</button>\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"1w\" data-lab-i18n=\"tf.1w\">1W</button>\n            <button class=\"tf-btn\" type=\"button\" data-tf=\"1M\" data-lab-i18n=\"tf.1M\">1M</button>\n          </div>\n<nav class=\"coins\" data-lab-i18n-aria=\"coins.aria\" aria-label=\"代币切换\">\n        <button class=\"coin active\" type=\"button\" data-symbol=\"BTC\">BTC</button>\n        <button class=\"coin\" type=\"button\" data-symbol=\"ETH\">ETH</button>\n        <button class=\"coin\" type=\"button\" data-symbol=\"BNB\">BNB</button>\n        <button class=\"coin\" type=\"button\" data-symbol=\"TRX\">TRX</button>\n      </nav>\n        </div>\n        \n        <div class=\"px-strip\" data-lab-i18n-aria=\"px.aria\" aria-label=\"行情摘要\">\n          <div class=\"px-ticker\">\n            <div class=\"px-main\">\n              <div class=\"px-label\" id=\"px-label\">BTC / USDT</div>\n              <div class=\"px\" id=\"last-price\">—</div>\n              <div class=\"px-sub\">\n                <span class=\"px-cny\" id=\"last-cny\">¥—</span>\n                <span class=\"chg\" id=\"last-chg\">—</span>\n              </div>\n            </div>\n            <div class=\"px-stats\" data-lab-i18n-aria=\"stats.aria\" aria-label=\"24小时行情\">\n              <div class=\"px-stat\">\n                <span class=\"px-stat-label\" data-lab-i18n=\"px.high\">24H最高价</span>\n                <span class=\"px-stat-value\" id=\"stat-high\">—</span>\n              </div>\n              <div class=\"px-stat\">\n                <span class=\"px-stat-label\" data-lab-i18n=\"px.low\">24H最低价</span>\n                <span class=\"px-stat-value\" id=\"stat-low\">—</span>\n              </div>\n              <div class=\"px-stat\">\n                <span class=\"px-stat-label\" data-lab-i18n=\"px.vol\">24H成交量</span>\n                <span class=\"px-stat-value\" id=\"stat-vol\">—</span>\n              </div>\n              <div class=\"px-stat\">\n                <span class=\"px-stat-label\" data-lab-i18n=\"px.turn\">24小时成交额</span>\n                <span class=\"px-stat-value\" id=\"stat-turnover\">—</span>\n              </div>\n            </div>\n          </div>\n          <div class=\"anno-guide\"><span data-lab-i18n=\"guide\">图表标记 · 自由开关 · 自动记忆</span><button type=\"button\" id=\"learn-anno\" data-lab-i18n-title=\"learn.title\" title=\"学习指标含义\"><span data-lab-i18n=\"learn\">? 指标课堂</span></button></div><div class=\"anno-toggles\" role=\"group\" data-lab-i18n-aria=\"anno.aria\" aria-label=\"K线标注开关\" id=\"anno-toggles\"><div class=\"unified-studies\" role=\"group\" data-lab-i18n-aria=\"studies.aria\" aria-label=\"技术指标\"><button class=\"study-btn active\" data-study=\"ema20\" aria-pressed=\"true\">EMA 20</button><button class=\"study-btn active\" data-study=\"ema50\" aria-pressed=\"true\">EMA 50</button><button class=\"study-btn active\" data-study=\"macd\" aria-pressed=\"true\">MACD</button><button class=\"study-btn active\" data-study=\"smc\" aria-pressed=\"true\">SMC <small>BOS / CHoCH / FVG</small></button></div>\n            <div class=\"anno-toggle-row\">\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"reclaim\" data-lab-i18n-title=\"anno.reclaim.t\" title=\"显示/隐藏 站上 EMA200\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.reclaim\">站上EMA200</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"reject\" data-lab-i18n-title=\"anno.reject.t\" title=\"显示/隐藏 跌破 EMA200\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.reject\">跌破EMA200</span></button>\n              <button type=\"button\" class=\"anno-toggle on\" data-anno-kind=\"support\" data-lab-i18n-title=\"anno.support.t\" title=\"显示/隐藏 近端支撑\" aria-pressed=\"true\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.support\">近端支撑</span></button>\n              <button type=\"button\" class=\"anno-toggle on\" data-anno-kind=\"resist\" data-lab-i18n-title=\"anno.resist.t\" title=\"显示/隐藏 近端压力\" aria-pressed=\"true\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.resist\">近端压力</span></button>\n            </div>\n            <div class=\"anno-toggle-row\">\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"overbought\" data-lab-i18n-title=\"anno.overbought.t\" title=\"显示/隐藏 超买\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.overbought\">超买</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"oversold\" data-lab-i18n-title=\"anno.oversold.t\" title=\"显示/隐藏 超卖\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.oversold\">超卖</span></button>\n              <button type=\"button\" class=\"anno-toggle on\" data-anno-kind=\"bearish_div\" data-lab-i18n-title=\"anno.bearish_div.t\" title=\"显示/隐藏 顶背离\" aria-pressed=\"true\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.bearish_div\">顶背离</span></button>\n              <button type=\"button\" class=\"anno-toggle on\" data-anno-kind=\"bullish_div\" data-lab-i18n-title=\"anno.bullish_div.t\" title=\"显示/隐藏 底背离\" aria-pressed=\"true\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.bullish_div\">底背离</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"vol_break\" data-lab-i18n-title=\"anno.vol_break.t\" title=\"显示/隐藏 放量突破\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.vol_break\">放量突破</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"vol_shrink_up\" data-lab-i18n-title=\"anno.vol_shrink_up.t\" title=\"显示/隐藏 缩量上涨\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.vol_shrink_up\">缩量上涨</span></button>\n            </div>\n            <div class=\"anno-toggle-row\">\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"vol_dump\" data-lab-i18n-title=\"anno.vol_dump.t\" title=\"显示/隐藏 放量下跌\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.vol_dump\">放量下跌</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"vol_shrink_down\" data-lab-i18n-title=\"anno.vol_shrink_down.t\" title=\"显示/隐藏 缩量下跌\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.vol_shrink_down\">缩量下跌</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"news\" data-lab-i18n-title=\"anno.news.t\" title=\"显示/隐藏 市场新闻\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.news\">市场新闻</span></button>\n              <button type=\"button\" class=\"anno-toggle\" data-anno-kind=\"macro\" data-lab-i18n-title=\"anno.macro.t\" title=\"显示/隐藏 宏观事件\" aria-pressed=\"false\"><span class=\"eye\" aria-hidden=\"true\"></span><span class=\"anno-toggle-label\" data-lab-i18n=\"anno.macro\">宏观事件</span></button>\n            </div>\n          </div>\n        </div>\n        <div class=\"chart-wrap\">\n          <div id=\"price-chart\" role=\"img\" aria-label=\"BTCUSDT K线图\"><div id=\"ohlc-legend\" class=\"tv-legend\"></div><div id=\"macd-legend\" class=\"tv-legend\"></div></div>\n          <div id=\"anno-layer\" class=\"anno-layer\" aria-hidden=\"true\"></div>\n          <div id=\"anno-tip\" class=\"anno-tip\" hidden>\n            <div class=\"anno-tip-title\"></div>\n            <div class=\"anno-tip-detail\"></div>\n            <div class=\"anno-tip-outlook\">\n              <div class=\"anno-tip-outlook-label\" data-lab-i18n=\"tip.follow\">后续分析</div>\n              <div class=\"anno-tip-outlook-text\"></div>\n            </div>\n            <div class=\"anno-tip-price\"></div>\n          </div>\n          <button type=\"button\" id=\"history-hint\" class=\"history-hint\" hidden></button>\n        </div>\n        <div class=\"v18-pane-note\"><span data-lab-i18n=\"pane\">MACD (12,26,9) · 与 K 线共用时间轴及十字光标</span>　<span id=\"v18-hover\" data-lab-i18n=\"hover\">鼠标移到 K 线或 MACD，查看同一时间</span></div>\n        <p class=\"chart-note\" id=\"chart-note\" hidden></p>\n      </section>\n\n      <aside class=\"side\">\n        <section class=\"card panel summary-card\" data-panel=\"ai\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"ai.title\">日线概览</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"ai.sub\">日线均线和区间高低点，另列短周期数据</p>\n            </div>\n            <div class=\"panel-toggle-right\">\n              <div id=\"view-pill\" class=\"view-pill warn\" data-lab-i18n=\"ai.pill\">研判生成中</div>\n              <span class=\"chev\" aria-hidden=\"true\"></span>\n            </div>\n          </button>\n          <div class=\"panel-body\">\n            <p class=\"summary-lead\" id=\"summary-lead\" data-lab-i18n=\"ai.lead\">正在根据最新数据生成看法…</p>\n            <div class=\"summary-grid\">\n              <article class=\"sum-box\">\n                <h3 data-lab-i18n=\"sum.support\">支撑位</h3>\n                <p id=\"sum-support\">—</p>\n              </article>\n              <article class=\"sum-box\">\n                <h3 data-lab-i18n=\"sum.resist\">压力位</h3>\n                <p id=\"sum-resist\">—</p>\n              </article>\n              <article class=\"sum-box\">\n                <h3 data-lab-i18n=\"sum.view\">动量与波动</h3>\n                <p id=\"sum-view\">—</p>\n              </article>\n            </div>\n            <p class=\"disclaimer\" data-lab-i18n=\"disclaimer\">指标随行情源刷新，未收盘数值可能变化。新闻与宏观为历史材料，清算金额为模拟数据。仅供学习。</p>\n          </div>\n        </section>\n        <section class=\"card panel\" data-panel=\"indicators\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"ind.title\">技术指标</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"ind.sub\">按上方图表所选周期计算</p>\n            </div>\n            <span class=\"chev\" aria-hidden=\"true\"></span>\n          </button>\n          <div class=\"panel-body\">\n            <div id=\"indicator-list\" class=\"ind-list\">\n              <div class=\"skeleton\"></div>\n              <div class=\"skeleton\"></div>\n              <div class=\"skeleton\"></div>\n              <div class=\"skeleton\"></div>\n            </div>\n            <p class=\"panel-note\" id=\"indicator-note\"></p>\n          </div>\n        </section>\n\n        <section class=\"card panel\" data-panel=\"ledger\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"led.title\">信号对账</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"led.sub\">当前周期最近若干次标注之后，价格实际怎么走（仅供学习对照）</p>\n            </div>\n            <span class=\"chev\" aria-hidden=\"true\"></span>\n          </button>\n          <div class=\"panel-body\">\n            <div id=\"ledger-list\" class=\"ledger-list\"></div>\n            <p class=\"panel-note\" id=\"ledger-note\"></p>\n          </div>\n        </section>\n\n        <section class=\"card panel\" data-panel=\"liq\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"liq.title\">清算带模拟</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"liq.sub\">教学示意，金额为模拟值</p>\n            </div>\n            <span class=\"chev\" aria-hidden=\"true\"></span>\n          </button>\n          <div class=\"panel-body\">\n            <div id=\"liq-map\" class=\"liq-map\"></div>\n            <p class=\"panel-note\" id=\"liq-note\"></p>\n          </div>\n        </section>\n\n        <section class=\"card panel\" data-panel=\"news\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"news.title\">市场催化事件</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"news.sub\">优先关注政策、ETF、交易所风险与重大市场事件 · 原版内容为静态快照</p>\n            </div>\n            <span class=\"chev\" aria-hidden=\"true\"></span>\n          </button>\n          <div class=\"panel-body\">\n            <div id=\"news-list\" class=\"feed\"></div>\n          </div>\n        </section>\n\n        <section class=\"card panel\" data-panel=\"macro\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"mac.title\">宏观事件</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"mac.sub\">经济日历展示区 · 原版宏观数据为静态快照，尚未接入实时免费日历</p>\n            </div>\n            <span class=\"chev\" aria-hidden=\"true\"></span>\n          </button>\n          <div class=\"panel-body\">\n            <div id=\"macro-list\" class=\"feed\"></div>\n          </div>\n        </section>\n\n        <section class=\"card panel\" data-panel=\"cycle\">\n          <button class=\"panel-toggle\" type=\"button\" aria-expanded=\"false\">\n            <div class=\"panel-toggle-text\">\n              <h2 class=\"card-title\" data-lab-i18n=\"cyc.title\">刻舟求剑</h2>\n              <p class=\"card-sub\" data-lab-i18n=\"cyc.sub\">近 90 根完整日线与上周期同期对比</p>\n            </div>\n            <span class=\"chev\" aria-hidden=\"true\"></span>\n          </button>\n          <div class=\"panel-body\">\n            <div class=\"legend\">\n              <span class=\"lg gold\" data-lab-i18n=\"cyc.this\">本周期</span>\n              <span class=\"lg blue\" data-lab-i18n=\"cyc.prev\">上周期</span>\n            </div>\n            <div id=\"cycle-chart\" role=\"img\" data-lab-i18n-aria=\"cyc.aria\" aria-label=\"本周期与上周期走势对照\"></div>\n            <p class=\"panel-note\" id=\"cycle-note\"></p>\n          </div>\n        </section>\n      </aside>\n\n    </div>\n\n    <footer class=\"foot\">\n      <span id=\"foot-coin\" data-lab-i18n=\"foot.coin\">Web3 新手村 · 星际行情实验室</span>\n      <span id=\"foot-source\">数据源：Binance 现货 BTCUSDT · 清算带转述自 CoinGlass / Base Camp / Chaincatcher</span>\n    </footer>\n  </div>\n";
   function ensureLabFonts() {
     if (document.getElementById('lab-fonts')) return;
     const link = document.createElement('link');
@@ -94,11 +93,7 @@
     const b = document.getElementById('learn-anno');
     if (!b) return;
     labListen(b, 'click', function () {
-      const ok = confirm(labT(
-        '进阶知识星的技术指标课程正在规划中。\n\n当前可在图表上自由切换指标，原有设置会保存在本机浏览器。\n\n现在返回新手村首页吗？',
-        'The indicators course on the advanced star is still being planned.\n\nYou can toggle indicators on the chart. Those choices stay in this browser.\n\nGo back to the village home?'
-      ));
-      if (ok) location.hash = '#/';
+      location.hash = '#/star/02';
     });
   }
   function bindLabSmcListeners() {
@@ -520,6 +515,7 @@ const state = {
 };
 
 let loadSeq = 0;
+let tailRequest = null;
 
 function currentCoin() {
   return COINS[state.coin] || COINS.BTC;
@@ -553,7 +549,7 @@ const TF_LIMITS = {
   "1h": 400,
   "4h": 400,
   "1d": 400,
-  "1w": 200,
+  "1w": 400,
   "1M": 120,
 };
 
@@ -591,7 +587,7 @@ function fmt(n, digits = 0) {
 }
 
 function fmtPx(n) {
-  return fmt(n, currentCoin().digits);
+  return fmt(n, currentCoin().lastDigits);
 }
 
 function fmtLast(n) {
@@ -669,13 +665,14 @@ function roundPx(n) {
 }
 
 function priceAxisDigits(p) {
-  if (currentCoin().id === "BTC") return p >= 1000 ? 1 : 2;
-  return currentCoin().digits;
+  // The price scale formatter is shared with the MACD pane.
+  if (Math.abs(p)<0.01 && p!==0) return Math.min(10, 3-Math.floor(Math.log10(Math.abs(p))));
+  return currentCoin().lastDigits;
 }
 
 function liqsFor(price) {
   const coin = currentCoin();
-  if (coin.liqs && coin.liqs.length) return coin.liqs;
+  // Use a consistent illustrative model, never mix a dated snapshot with a live price.
   if (price == null || Number.isNaN(price)) return [];
   const scale = coin.liqScale || 0.2;
   const bands = [
@@ -719,16 +716,25 @@ function last(arr) {
   return { value: null, index: -1 };
 }
 
-function parseKlines(rows) {
-  return rows.map((row) => ({
-    time: Math.floor(row[0] / 1000),
-    open: +row[1],
-    high: +row[2],
-    low: +row[3],
-    close: +row[4],
-    volume: +row[5],
-    openTime: row[0],
-  }));
+// Keep the completion state of a snapshot fixed until a new kline arrives.
+// A stale partial bar must not become confirmed just because the clock ticked.
+function parseKlines(rows, now = Date.now()) {
+  if (!Array.isArray(rows)) throw new Error(labT('K 线格式无效', 'Invalid candles'));
+  return rows.map((r,i) => {
+    const fields = Array.isArray(r) ? r.slice(0,7) : [];
+    const [openTime,open,high,low,close,volume,closeTime] = fields.map(Number);
+    if (fields.length !== 7 || fields.some(x=>x == null || String(x).trim()==='' || !Number.isFinite(+x)) ||
+        !Number.isSafeInteger(openTime) || !Number.isSafeInteger(closeTime) || openTime < 0 || closeTime <= openTime ||
+        low <= 0 || high < Math.max(open,close) || low > Math.min(open,close) || volume < 0 ||
+        (i && openTime !== Number(rows[i-1][6])+1)) {
+      throw new Error(labT('K 线异常或不连续', 'Invalid or missing bars'));
+    }
+    return {time:Math.floor(openTime/1000),openTime,closeTime,open,high,low,close,volume,closed:closeTime<now};
+  });
+}
+
+function closedCount(rows) {
+  return rows.length - (rows.length && rows[rows.length-1].closed === false ? 1 : 0);
 }
 
 async function fetchJSON(url) {
@@ -737,11 +743,11 @@ async function fetchJSON(url) {
   return res.json();
 }
 
-async function fetchJSONFallback(urls) {
+async function fetchJSONFallback(urls, validate = data => data) {
   let lastError = null;
   for (const url of urls) {
     try {
-      return await fetchJSON(url);
+      return validate(await fetchJSON(url));
     } catch (err) {
       lastError = err;
     }
@@ -762,9 +768,11 @@ async function fetchKlines(interval, limit, extra = {}) {
   if (location.protocol !== 'file:') urls.push('/api/klines?' + query);
   urls.push('https://data-api.binance.vision/api/v3/klines?' + query);
   urls.push('https://api.binance.com/api/v3/klines?' + query);
-  const data = await fetchJSONFallback(urls);
-  if (!Array.isArray(data)) throw new Error(labLang() === "en" ? "Invalid candlestick data" : "K线数据无效");
-  return parseKlines(data);
+  return fetchJSONFallback(urls, data => {
+    const rows = parseKlines(data);
+    if (!rows.length && !extra.endTime) throw new Error(labT('暂无 K 线', 'No candles'));
+    return rows;
+  });
 }
 
 async function fetchTicker() {
@@ -773,7 +781,11 @@ async function fetchTicker() {
   if (location.protocol !== 'file:') urls.push('/api/ticker?symbol=' + pair);
   urls.push('https://data-api.binance.vision/api/v3/ticker/24hr?symbol=' + pair);
   urls.push('https://api.binance.com/api/v3/ticker/24hr?symbol=' + pair);
-  return fetchJSONFallback(urls);
+  return fetchJSONFallback(urls, t => {
+    if (!Number.isFinite(+t.lastPrice) || +t.lastPrice <= 0 || (t.symbol && t.symbol !== pair))
+      throw new Error(labT('报价无效','Invalid quote'));
+    return t;
+  });
 }
 
 function sma(values, period) {
@@ -825,14 +837,14 @@ function rsiWilder(closes, period = 14) {
   }
   let avgGain = gain / period;
   let avgLoss = loss / period;
-  out[period] = avgLoss === 0 ? 100 : 100 - 100 / (1 + avgGain / avgLoss);
+  out[period] = avgLoss === 0 ? (avgGain === 0 ? 50 : 100) : 100 - 100 / (1 + avgGain / avgLoss);
   for (let i = period + 1; i < closes.length; i += 1) {
     const delta = closes[i] - closes[i - 1];
     const g = delta > 0 ? delta : 0;
     const l = delta < 0 ? -delta : 0;
     avgGain = (avgGain * (period - 1) + g) / period;
     avgLoss = (avgLoss * (period - 1) + l) / period;
-    out[i] = avgLoss === 0 ? 100 : 100 - 100 / (1 + avgGain / avgLoss);
+    out[i] = avgLoss === 0 ? (avgGain === 0 ? 50 : 100) : 100 - 100 / (1 + avgGain / avgLoss);
   }
   return out;
 }
@@ -875,9 +887,9 @@ function bollinger(closes, period = 20, mult = 2) {
 }
 
 function computeIndicators(daily, livePrice) {
-  const rows = daily.map((row) => ({ ...row }));
-  if (rows.length && livePrice != null) {
-    const lastRow = rows[rows.length - 1];
+  const rows = daily.slice();
+  if (rows.length && rows[rows.length-1].closed === false && Date.now()<=rows[rows.length-1].closeTime && Number.isFinite(livePrice)) {
+    const lastRow = rows[rows.length - 1] = {...rows[rows.length - 1]};
     lastRow.close = livePrice;
     lastRow.high = Math.max(lastRow.high, livePrice);
     lastRow.low = Math.min(lastRow.low, livePrice);
@@ -890,7 +902,7 @@ function computeIndicators(daily, livePrice) {
   const ema50 = ema(closes, 50);
   const ema200 = ema(closes, 200);
   const i = closes.length - 1;
-  const prev = Math.max(0, i - 1);
+  const prev = i - 1;
   const bandwidth = bb.mid[i] ? ((bb.upper[i] - bb.lower[i]) / bb.mid[i]) * 100 : null;
   const bbPos = (bb.upper[i] - bb.lower[i])
     ? ((closes[i] - bb.lower[i]) / (bb.upper[i] - bb.lower[i])) * 100
@@ -919,6 +931,8 @@ function computeIndicators(daily, livePrice) {
 }
 
 function rsiVerdict(rsi) {
+  if (!Number.isFinite(rsi)) return insufficient(15);
+  if (rsi === 70) return labT('正好处于 70 分界线。','At the 70 threshold.');
   if (labLang() === "en") {
     if (rsi < 30) return "Oversold. A bounce is possible, but wait for selling to slow. A low RSI alone is not a reason to buy the dip.";
     if (rsi < 40) return "Weak, but not oversold (not under 30). This looks more like a pause in a decline than a panic extreme.";
@@ -935,53 +949,23 @@ function rsiVerdict(rsi) {
   return "进入超买区，追高性价比下降，注意回吐与背离。";
 }
 
+function insufficient(n) {
+  return labT(`数据不足，至少需要 ${n} 根 K 线。`, `At least ${n} bars are needed.`);
+}
+function macdNumber(n) {
+  if (!Number.isFinite(n)) return '—';
+  return n && Math.abs(n) < .01 ? Number(n.toPrecision(4)).toString() : n.toFixed(3);
+}
 function macdVerdict(ind) {
-  if (labLang() === "en") {
-    const zero = ind.macd < 0 ? "below zero" : "above zero";
-    const cross = ind.macd < ind.signal ? "a bearish crossover" : "a bullish crossover";
-    const energy = ind.hist > ind.histPrev
-      ? (ind.hist < 0 ? "the histogram is narrowing, so downside momentum is fading" : "the positive histogram is expanding, so upside momentum is building")
-      : (ind.hist < 0 ? "the negative histogram is widening, so downside momentum is still being released" : "the positive histogram is shrinking, so upside momentum is fading");
-    const extra = (ind.macd < 0 && ind.macd < ind.signal) ? " Sellers still have the edge, and there is no bullish crossover yet." : "";
-    return `Still ${zero}, after ${cross}. ${energy}.${extra}`;
-  }
-  const zero = ind.macd < 0 ? "零轴下方" : "零轴上方";
-  const cross = ind.macd < ind.signal ? "死叉" : "金叉";
-  const energy = ind.hist > ind.histPrev
-    ? (ind.hist < 0 ? "柱状图略收窄，下跌动能有所衰减" : "红色柱扩张，上涨动能增强")
-    : (ind.hist < 0 ? "绿色柱扩大，空头动能仍在释放" : "红色柱缩短，上涨动能减弱");
-  const extra = (ind.macd < 0 && ind.macd < ind.signal)
-    ? "，空头仍占优，但尚未出现金叉。"
-    : "。";
-  return `仍在${zero}${cross}；${energy}${extra}`;
-}
-
-function bbVerdict(ind) {
-  const pos = ind.bbPos;
-  const place = pos < 25 ? "带内偏下" : pos > 75 ? "带内偏上" : "带内中轴附近";
-  const width = ind.bandwidth > 10 ? "带宽仍偏宽，波动尚未完全收敛" : "带宽收窄，波动进入收缩阶段";
-  return `价格位于${place}约 ${fmt(pos, 0)}% 处。${width}；下轨约 ${fmtPx(ind.bbLower)} 是带内支撑，中轨约 ${fmtPx(ind.bbMid)} 是近端回升阻力。`;
-}
-
-function emaVerdict(ind) {
-  const dist = (key) => ((ind.price / ind[key] - 1) * 100);
-  const parts = ["EMA20", "EMA50", "EMA200"].map((name, i) => {
-    const key = ["ema20", "ema50", "ema200"][i];
-    const d = dist(key);
-    return `${name} ${fmtPx(ind[key])}（${d >= 0 ? "上方" : "下方"} ${Math.abs(d).toFixed(1)}%）`;
-  });
-  const broken = [];
-  if (ind.price < ind.ema20) broken.push("EMA20");
-  if (ind.price < ind.ema50) broken.push("EMA50");
-  if (ind.price < ind.ema200) broken.push("EMA200");
-  let arrange = "均线尚未形成完全空头或多头排列。";
-  if (ind.ema20 < ind.ema50 && ind.ema50 < ind.ema200) arrange = "三条均线已呈空头排列。";
-  else if (ind.ema20 > ind.ema50 && ind.ema50 > ind.ema200) arrange = "三条均线呈多头排列。";
-  else if (ind.ema20 < ind.ema50 && ind.ema20 > ind.ema200) arrange = "EMA20 已落到 EMA50 下方，但两者仍高于 EMA200，完全空头排列尚未成立。";
-  const rel = broken.length
-    ? `现价已跌破 ${broken.join(" / ")}。`
-    : "现价仍位于主要均线之上。";
-  return `${parts.join("；")}。${rel}${arrange}`;
+  const {hist:h, histPrev:p} = ind;
+  if (!Number.isFinite(h)) return insufficient(34);
+  if (Number.isFinite(p) && p<=0 && h>0) return labT('DIF 上穿 DEA。','DIF crossed above DEA.');
+  if (Number.isFinite(p) && p>=0 && h<0) return labT('DIF 下穿 DEA。','DIF crossed below DEA.');
+  if (!h) return labT('DIF 与 DEA 重合。','DIF and DEA are equal.');
+  const side = h>0 ? labT('DIF 在 DEA 上方。','DIF is above DEA. ') : labT('DIF 在 DEA 下方。','DIF is below DEA. ');
+  if (!Number.isFinite(p)) return side;
+  return side + (h===p ? labT('柱长不变。','Histogram unchanged.') :
+    Math.abs(h)>Math.abs(p) ? labT('柱子变长。','Histogram expanding.') : labT('柱子变短。','Histogram contracting.'));
 }
 
 function starsHtml(n) {
@@ -1036,25 +1020,9 @@ function renderLiq(price) {
     ...mid.map(htmlRow),
     ...below.map(htmlRow),
   ].join("");
-  const shorts = rowsSrc.filter((item) => item.side === "short").sort((a, b) => a.lo - b.lo);
-  const longs = rowsSrc.filter((item) => item.side === "long").sort((a, b) => b.hi - a.hi);
-  const bandText = (item) => labLang() === "en"
-    ? `${fmtPx(item.lo)}–${fmtPx(item.hi)}, about $${(item.usd / 1e6).toFixed(0)}m (densest near ${fmtPx(item.peak)})`
-    : `${fmtPx(item.lo)}–${fmtPx(item.hi)} 约 ${fmtYi(item.usd)} 亿美元（最强单点约 ${fmtPx(item.peak)}）`;
-  const parts = [];
-  if (shorts[0]) parts.push(labLang() === "en"
-    ? `The nearer, thicker short-liquidation band above price is ${bandText(shorts[0])}${shorts[1] ? `; next is ${bandText(shorts[1])}` : ""}. `
-    : `价格上方空头清算带更厚且更近：${bandText(shorts[0])}${shorts[1] ? `，其次 ${bandText(shorts[1])}` : ""}。`);
-  if (longs[0]) parts.push(labLang() === "en"
-    ? `The main long-liquidation band below price is ${bandText(longs[0])}${longs[1] ? `; further down, ${bandText(longs[1])}` : ""}. `
-    : `价格下方主要多头清算带在 ${bandText(longs[0])}${longs[1] ? `，再下 ${bandText(longs[1])}` : ""}。`);
-  let extra = labLang() === "en"
-    ? (currentCoin().liqExtraEn || "Bands are scaled around the current price. They are not live exchange orders, and they move as price moves.")
-    : (currentCoin().liqExtra || "清算带按现价附近比例估算，非交易所实时挂单，会随价格迁移。");
-  if (state.marketMode === "offline" || state.marketMode === "retry") {
-    extra = labT("离线：以下不是实时清算挂单。", "Offline: this is not a live liquidation book. ") + extra;
-  }
-  $("liq-note").textContent = parts.join("") + extra;
+  $("liq-note").textContent = labT(
+    "模拟示意。区间按现价上下偏移 1.5% 至 4%，金额为预设示例，不能用来判断真实仓位。",
+    "Illustration only. Bands are 1.5% to 4% from price. Amounts are examples, not observed positions.");
 }
 
 function renderIndicators(ind, extra) {
@@ -1069,7 +1037,9 @@ function renderIndicators(ind, extra) {
     const values = [studyOn('ema20') && fmtPx(ind.ema20),studyOn('ema50') && fmtPx(ind.ema50)].filter(Boolean);
     const relations = enabled.map((name,i) => {
       const v = name === 'EMA20' ? ind.ema20 : ind.ema50;
-      const below = ind.price >= v;
+      if (!Number.isFinite(v)) return name + ' · ' + insufficient(Number(name.slice(3)));
+      if (ind.price === v) return name + labT(' 与价格重合',' equals price');
+      const below = ind.price > v;
       return labLang() === "en"
         ? `${name} ${below ? "sits under price and can act as dynamic support" : "sits over price and can act as dynamic resistance"}`
         : `${name} ${below ? "位于现价下方，可能形成动态支撑" : "位于现价上方，可能形成动态压力"}`;
@@ -1078,7 +1048,7 @@ function renderIndicators(ind, extra) {
   }
   if (studyOn('macd')) items.push({
     name:'MACD(12,26,9)',
-    value:labT(`快线 ${fmtPx(ind.macd)}，信号线 ${fmtPx(ind.signal)}，柱 ${fmtPx(ind.hist)}`,`MACD ${fmtPx(ind.macd)}, signal ${fmtPx(ind.signal)}, histogram ${fmtPx(ind.hist)}`),
+    value:labT(`快线 ${macdNumber(ind.macd)}，信号线 ${macdNumber(ind.signal)}，柱 ${macdNumber(ind.hist)}`,`MACD ${macdNumber(ind.macd)}, signal ${macdNumber(ind.signal)}, histogram ${macdNumber(ind.hist)}`),
     verdict:macdVerdict(ind)
   });
   if (studyOn('smc')) items.push({
@@ -1089,11 +1059,11 @@ function renderIndicators(ind, extra) {
   if (annoOn('reclaim') || annoOn('reject')) items.push({
     name:labT('EMA200 穿越信号','EMA200 cross'),
     value:[annoOn('reclaim')&&labT('站上 EMA200','Reclaim EMA200'),annoOn('reject')&&labT('跌破 EMA200','Lose EMA200')].filter(Boolean).join(' / '),
-    verdict:labT(`当前 EMA200 约 ${fmtPx(ind.ema200)}；现价${ind.price >= ind.ema200 ? '在其上方' : '在其下方'}。图表仅标记已启用的穿越事件。`,`EMA200 is about ${fmtPx(ind.ema200)}. Price is ${ind.price >= ind.ema200 ? "above" : "below"} it. The chart marks only the crosses that are switched on.`)
+    verdict:ind.ema200 == null ? insufficient(200) : ind.price === ind.ema200 ? labT("与现价重合。","At price.") : labT(`当前 EMA200 约 ${fmtPx(ind.ema200)}；现价${ind.price >= ind.ema200 ? '在其上方' : '在其下方'}。图表仅标记已启用的穿越事件。`,`EMA200 is about ${fmtPx(ind.ema200)}. Price is ${ind.price >= ind.ema200 ? "above" : "below"} it. The chart marks only the crosses that are switched on.`)
   });
   if (annoOn('overbought') || annoOn('oversold')) items.push({
     name:labT('RSI(14) · 超买超卖','RSI(14) · overbought / oversold'),
-    value:labT(`${ind.rsi.toFixed(2)}（前一日 ${ind.rsiPrev.toFixed(2)}）`,`${ind.rsi.toFixed(2)} (prior day ${ind.rsiPrev.toFixed(2)})`),
+    value:labT(`${fmt(ind.rsi,2)}（上一根 ${fmt(ind.rsiPrev,2)}）`,`${fmt(ind.rsi,2)} (prior bar ${fmt(ind.rsiPrev,2)})`),
     verdict:rsiVerdict(ind.rsi)
   });
   if (annoOn('support') || annoOn('resist')) items.push({
@@ -1121,103 +1091,37 @@ function renderIndicators(ind, extra) {
     </article>
   `).join("") : '<p class="panel-note">' + labT('当前未开启任何图表指标或信号标记。','No chart indicator or signal mark is switched on.') + '</p>';
   const noteEl = $("indicator-note");
-  if (noteEl) noteEl.textContent = labT('仅解读当前图表已开启的指标与信号；切换币种、周期或开关后同步更新。','The read below follows only the indicators and marks that are switched on. It updates when you change coin, interval, or a switch.') + (extra ? ' ' + extra : '');
+  if (noteEl) noteEl.textContent = extra || '';
 }
-document.addEventListener('click', function(e){
-  if(e.target.closest('[data-study], [data-anno-kind], #study-reset')){
-    setTimeout(()=>{
-      if(window.villageLastIndicatorData){
-        const {ind,extra}=window.villageLastIndicatorData;
-        renderIndicators(ind,extra);
-      }
-    },0);
-  }
-});
 
 function renderSummary(ind, extraNote) {
-  let score = 0;
-  if (ind.price < ind.ema20) score -= 1;
-  if (ind.price < ind.ema50) score -= 1;
-  if (ind.price < ind.ema200) score -= 1;
-  if (ind.rsi < 40) score -= 1;
-  if (ind.rsi > 60) score += 1;
-  if (ind.hist < 0 && ind.macd < ind.signal) score -= 1;
-  if (ind.hist > 0 && ind.macd > ind.signal) score += 1;
-  score -= 1;
-  let view = "中性观望";
-  let tone = "warn";
-  if (score <= -4) {
-    view = "观望偏空";
-    tone = "bear";
-  } else if (score <= -2) {
-    view = "中性偏空";
-    tone = "warn";
-  } else if (score >= 3) {
-    view = "偏多";
-    tone = "bull";
-  } else if (score >= 1) {
-    view = "中性偏多";
-    tone = "bull";
-  }
-  const broken = ["EMA20", "EMA50", "EMA200"].filter((name, i) => ind.price < [ind.ema20, ind.ema50, ind.ema200][i]);
-  const tech = broken.length
-    ? `价格已跌破日线 ${broken.join(" / ")}`
-    : "价格仍在主要均线附近徘徊";
-  const macdText = ind.hist < 0 ? "MACD 仍在零轴下方" : "MACD 已回到零轴上方";
-  const bands = liqsFor(ind.price);
-  const shorts = bands.filter((item) => item.side === "short").sort((a, b) => a.lo - b.lo);
-  const longs = bands.filter((item) => item.side === "long").sort((a, b) => b.hi - a.hi);
-  const s0 = shorts[0];
-  const s1 = shorts[1];
-  const l0 = longs[0];
-  const l1 = longs[1];
-  const coin = currentCoin();
-  const belowZone = l0 ? `${fmtPx(ind.swingLow)}–${fmtPx(l0.hi)}` : fmtPx(ind.swingLow);
-  const aboveZone = s0 ? `${fmtPx(s0.lo)}–${fmtPx(ind.ema200)}` : `${fmtPx(ind.swingHigh10)}–${fmtPx(ind.ema200)}`;
-  const lead = `技术面上，${tech}，RSI ${ind.rsi.toFixed(2)} ${ind.rsi < 45 ? "偏弱" : "中性"}而${macdText}；宏观面上，${coin.macroLead}11 月 10 日 21:30（上海时间）公布的 CPI 是近端最大事件风险。下方 ${belowZone} 是近期低点与多头清算带的重叠防守；上方 ${aboveZone} 是空头清算带与 200 日线的重叠压力。${extraNote || ""}CPI 公布前更适合观望，而不是追多或盲目抄底。`;
-  const deepNote = coin.id === "BTC" ? "；更深则看 72,476 一带累计多头清算区。" : "。";
-  const support = l0
-    ? `主支撑 ${fmtPx(ind.swingLow)}（近 15 日低点）与 ${fmtPx(l0.lo)}–${fmtPx(l0.hi)} 多头清算带（最强点约 ${fmtPx(l0.peak)}）；失守后看${l1 ? ` ${fmtPx(l1.lo)}–${fmtPx(l1.hi)} 及` : ""}布林下轨约 ${fmtPx(ind.bbLower)}${deepNote}`
-    : `主支撑 ${fmtPx(ind.swingLow)}（近 15 日低点）；失守后看布林下轨约 ${fmtPx(ind.bbLower)}。`;
-  const resist = s0
-    ? `近端 ${fmtPx(s0.lo)}–${fmtPx(s0.hi)} 空头清算带（最强点约 ${fmtPx(s0.peak)}），叠合日线 EMA200 约 ${fmtPx(ind.ema200)}；${s1 ? `再上 ${fmtPx(s1.lo)}–${fmtPx(s1.hi)}，以及` : ""}布林中轨 / EMA20 一带约 ${fmtPx(ind.ema20)}–${fmtPx(ind.bbMid)}。近 10 日反弹高点约 ${fmtPx(ind.swingHigh10)} 也构成回抽压力。`
-    : `近端看日线 EMA200 约 ${fmtPx(ind.ema200)}，以及布林中轨 / EMA20 一带约 ${fmtPx(ind.ema20)}–${fmtPx(ind.bbMid)}。近 10 日反弹高点约 ${fmtPx(ind.swingHigh10)} 也构成回抽压力。`;
-  const structure = broken.length ? "空头结构尚未扭转，" : "多空尚未形成明确趋势，";
-  if (labLang() === "en") {
-    const viewEn = {"观望偏空":"Cautious, leaning down","中性偏空":"Neutral, leaning down","偏多":"Leaning up","中性偏多":"Neutral, leaning up","中性观望":"Neutral / wait"};
-    const viewOut = viewEn[view] || view;
-    const techEn = broken.length ? ("price is below the daily " + broken.join(" / ")) : "price is still hovering around the main moving averages";
-    const macdEn = ind.hist < 0 ? "MACD is still below zero" : "MACD is back above zero";
-    const rsiWord = ind.rsi < 45 ? "weak" : "neutral";
-    const macroEn = currentCoin().macroLeadEn || "";
-    const leadEn = "Technically, " + techEn + ". RSI " + ind.rsi.toFixed(2) + " is " + rsiWord + ", and " + macdEn + ". On the macro side, " + macroEn + "CPI at 21:30 (UTC+8) on Nov 10 is the nearest event risk. Below, " + belowZone + " is where the recent low overlaps long-liquidation bands. Above, " + aboveZone + " is where short-liquidation bands overlap the 200-day line. " + (extraNote || "") + "Before that CPI print, waiting is more reasonable than chasing strength or trying to catch a falling price.";
-    const deepEn = currentCoin().id === "BTC" ? " Deeper than that, the stacked long-liquidation zone near 72,476 is the next area." : "";
-    const supportEn = l0
-      ? ("Main support is " + fmtPx(ind.swingLow) + " (15-day low) and the long-liquidation band " + fmtPx(l0.lo) + "–" + fmtPx(l0.hi) + " (densest near " + fmtPx(l0.peak) + "). If that gives way, watch " + (l1 ? (fmtPx(l1.lo) + "–" + fmtPx(l1.hi) + " and ") : "") + "the lower Bollinger band near " + fmtPx(ind.bbLower) + "." + deepEn)
-      : ("Main support is " + fmtPx(ind.swingLow) + " (15-day low). If that gives way, watch the lower Bollinger band near " + fmtPx(ind.bbLower) + ".");
-    const resistEn = s0
-      ? ("Nearby, the short-liquidation band " + fmtPx(s0.lo) + "–" + fmtPx(s0.hi) + " (densest near " + fmtPx(s0.peak) + ") overlaps the daily EMA200 near " + fmtPx(ind.ema200) + ". " + (s1 ? ("Above that, " + fmtPx(s1.lo) + "–" + fmtPx(s1.hi) + ", and ") : "") + "the Bollinger midline / EMA20 area is about " + fmtPx(ind.ema20) + "–" + fmtPx(ind.bbMid) + ". The 10-day rebound high near " + fmtPx(ind.swingHigh10) + " is also overhead.")
-      : ("Nearby resistance is the daily EMA200 around " + fmtPx(ind.ema200) + ", and the Bollinger midline / EMA20 area around " + fmtPx(ind.ema20) + "–" + fmtPx(ind.bbMid) + ". The 10-day rebound high near " + fmtPx(ind.swingHigh10) + " is also overhead.");
-    const structureEn = broken.length ? "The downward structure has not reversed. " : "Neither side has a clear trend yet. ";
-    $("view-pill").className = "view-pill " + tone;
-    $("view-pill").textContent = viewOut;
-    $("summary-lead").textContent = leadEn;
-    $("sum-support").textContent = supportEn;
-    $("sum-resist").textContent = resistEn;
-    $("sum-view").textContent = viewOut + ". " + structureEn + "The event risk is CPI. On a short horizon, defend the lower liquidation band and the recent low first.";
-    return;
-  }
-  $("view-pill").className = "view-pill " + tone;
-  $("view-pill").textContent = view;
-  $("summary-lead").textContent = lead;
-  $("sum-support").textContent = support;
-  $("sum-resist").textContent = resist;
-  $("sum-view").textContent = `${view}。${structure}事件风险在 CPI，短线优先防守下方清算带与近期低点。`;
+  const enough = Number.isFinite(ind.ema200);
+  const levels = [ind.ema20,ind.ema50,ind.ema200];
+  const above = levels.filter(v=>ind.price>v).length;
+  const below = levels.filter(v=>ind.price<v).length;
+  setText('view-pill',labT('日线参考','Daily reference'));
+  setText('summary-lead', enough ? labT(
+    `现价高于 ${above} 条、低于 ${below} 条日线均线（EMA 20、50、200）。日线 RSI 为 ${fmt(ind.rsi,2)}。`,
+    `Price is above ${above} and below ${below} daily EMAs (20, 50, 200). Daily RSI is ${fmt(ind.rsi,2)}.`) : insufficient(200));
+  setText('sum-support',labT('近 15 根日线最低价 ','15-day low ') + fmtPx(ind.swingLow));
+  setText('sum-resist',labT('近 10 根日线最高价 ','10-day high ') + fmtPx(ind.swingHigh10));
+  setText('sum-view',labT('日线 MACD · ','Daily MACD · ') + macdVerdict(ind) + ' ' + extraNote);
+}
+
+// Chart, legend and interpretation share the same loaded history and live close.
+function showChartIndicators(rows) {
+  if (!rows.length) return;
+  const interval = tfLabel(state.tf);
+  const ind = computeIndicators(rows);
+  const status = rows[rows.length-1].closed ? labT('已收盘','closed') : labT('未收盘，数值会变','open, values may change');
+  renderIndicators(ind, labT(`当前周期为 ${interval}（${status}）。EMA 用首组均值起算，RSI 用 Wilder 平滑，MACD 柱为 DIF − DEA。历史信号只统计已收盘 K 线。`,
+    `${interval} (${status}). SMA-seeded EMA, Wilder RSI, MACD histogram = DIF − DEA. Historical signals use closed bars.`));
+  return ind;
 }
 
 function updateHeader(ticker, price) {
   const lastPrice = price ?? +ticker.lastPrice;
-  const open = +ticker.prevClosePrice || +ticker.openPrice;
+  const open = +ticker.openPrice || +ticker.prevClosePrice;
   const chg = ticker.priceChange != null && ticker.priceChange !== ""
     ? +ticker.priceChange
     : lastPrice - open;
@@ -1368,8 +1272,7 @@ function paintLegends(time) {
   const col = up ? "#62dbb2" : "#ff9398";
   const sign = chg > 0 ? "+" : (chg < 0 ? "−" : "");
   const en = labLang() === "en";
-  const tfBtn = document.querySelector(".tf-btn.active");
-  const tf = tfBtn ? tfBtn.textContent.trim() : (state.tf || "");
+  const tf = tfLabel(state.tf);
   const sym = currentCoin().id + " / USDT";
   const num = (n) => fmtLast(Math.abs(n));
   const o = en ? "O" : "开";
@@ -1391,9 +1294,9 @@ function paintLegends(time) {
   }
   const hist = pack.dif - pack.dea;
   const hcol = hist >= 0 ? "#62dbb2" : "#ff9398";
-  macd.innerHTML = '<span class="tv-meta">MACD 12 26 9</span> <span style="color:#e9c078">DIF ' + pack.dif.toFixed(3) +
-    '</span> <span style="color:#a18af2">DEA ' + pack.dea.toFixed(3) + '</span> <span style="color:' + hcol + '">' +
-    (en ? "Hist " : "柱 ") + hist.toFixed(3) + "</span>";
+  macd.innerHTML = '<span class="tv-meta">MACD 12 26 9</span> <span style="color:#e9c078">DIF ' + macdNumber(pack.dif) +
+    '</span> <span style="color:#a18af2">DEA ' + macdNumber(pack.dea) + '</span> <span style="color:' + hcol + '">' +
+    (en ? "Hist " : "柱 ") + macdNumber(hist) + "</span>";
 }
 function ensurePriceChart() {
   if (priceChart) return;
@@ -1472,9 +1375,10 @@ function applyChartSeries(rows) {
   volumeSeries.setData(rows.map((row) => ({
     time: row.time,
     value: row.volume,
-    color: row.close >= row.open ? "rgba(56,185,154,0.35)" : "rgba(234,98,109,0.3)",
+    color: row.close >= row.open ? "rgba(56,185,154,0.42)" : "rgba(234,98,109,0.38)",
   })));
   applyAnnotations(rows);
+  showChartIndicators(rows);
   if (typeof renderVillageStudies === "function") renderVillageStudies(rows);
   if (typeof bindSmcRange === "function") bindSmcRange();
   bindHistoryLoader();
@@ -1491,6 +1395,12 @@ function applyChartData(rows) {
 function updateLastCandle(price) {
   if (!state.chartRows.length || price == null || !candleSeries) return;
   const row = state.chartRows[state.chartRows.length - 1];
+  if (row.closed || Date.now()>row.closeTime) {
+    if (!tailRequest && Date.now()>row.closeTime) {
+      tailRequest = refreshChartTail(loadSeq).catch(()=>setMarketState('retry')).finally(()=>{tailRequest=null;});
+    }
+    return;
+  }
   row.close = price;
   row.high = Math.max(row.high, price);
   row.low = Math.min(row.low, price);
@@ -1501,6 +1411,18 @@ function updateLastCandle(price) {
     low: row.low,
     close: row.close,
   });
+  // Update only the forming bar. Replacing all series on every tick would move
+  // the visible range and recalculate confirmed pivots unnecessarily.
+  const ind = showChartIndicators(state.chartRows);
+  const time = row.time;
+  if (villageStudies.ema20 && Number.isFinite(ind.ema20)) villageEma20.update({time,value:ind.ema20});
+  if (villageStudies.ema50 && Number.isFinite(ind.ema50)) villageEma50.update({time,value:ind.ema50});
+  if (Number.isFinite(ind.macd)) villageMacdDif.update({time,value:ind.macd});
+  if (Number.isFinite(ind.signal)) {
+    villageMacdDea.update({time,value:ind.signal});
+    villageMacdHist.update({time,value:ind.hist,color:histogramColor(ind.hist)});
+  }
+  villageMacdDataByTime.set(String(time),{dif:ind.macd,dea:ind.signal});
   paintLegends(labHoverTime);
 }
 
@@ -1694,6 +1616,12 @@ async function refreshChartTail(seq = loadSeq) {
   }
   const oldLast = state.chartRows[state.chartRows.length - 1].time;
   const before = state.chartRows.length;
+  // After a long pause don't connect separated windows as adjacent candles.
+  if (rows[0].openTime > state.chartRows[before-1].closeTime+1) {
+    state.chartRows = rows;
+    applyChartData(rows);
+    return;
+  }
   let merged = mergeCandles(state.chartRows, rows);
   if (merged.length > HISTORY_CAP) merged = merged.slice(merged.length - HISTORY_CAP);
   const keptFirst = merged[0].time;
@@ -1716,13 +1644,9 @@ function htfNote(ind1, ind4) {
   const bits = [];
   const en = labLang() === "en";
   if (ind4 && ind4.rsi != null) bits.push(en ? `4h RSI ${ind4.rsi.toFixed(2)}` : `4 小时 RSI ${ind4.rsi.toFixed(2)}`);
-  if (ind4 && ind4.hist != null) bits.push(en
-    ? (ind4.hist > ind4.histPrev
-      ? (ind4.hist < 0 ? "the MACD histogram is narrowing, so downside momentum is fading" : "the positive MACD histogram is expanding, so upside momentum is building")
-      : (ind4.hist < 0 ? "the negative MACD histogram is widening, so downside momentum is still being released" : "the positive MACD histogram is shrinking, so upside momentum is fading"))
-    : (ind4.hist > ind4.histPrev ? "MACD 柱缩短、空头动能衰减" : "MACD 柱仍在扩大"));
+  if (ind4 && ind4.hist != null) bits.push('4h MACD · ' + macdVerdict(ind4));
   if (ind1 && ind1.rsi != null) bits.push(en ? `1h RSI ${ind1.rsi.toFixed(2)}` : `1 小时 RSI ${ind1.rsi.toFixed(2)}`);
-  if (ind1 && ind1.bandwidth != null) bits.push(en ? `1h Bollinger width ${ind1.bandwidth.toFixed(2)}%` : `1 小时布林带宽 ${ind1.bandwidth.toFixed(2)}%`);
+  if (ind1 && ind1.bandwidth != null) bits.push(en ? `1h Bollinger width (20 bars, 2 sample SD) ${ind1.bandwidth.toFixed(2)}%` : `1 小时布林带宽（20 根，2 倍样本标准差） ${ind1.bandwidth.toFixed(2)}%`);
   if (!bits.length) return "";
   return en ? `Shorter timeframes: ${bits.join("; ")}. ` : `短线方面：${bits.join("，")}。`;
 }
@@ -1743,7 +1667,6 @@ async function loadAnalytics(livePrice, seq = loadSeq) {
   const ind1 = computeIndicators(h1, livePrice);
   state.indicators = ind;
   const extra = htfNote(ind1, ind4);
-  renderIndicators(ind, extra + labT(`指标均用币安 ${pair} 现场计算：RSI 为 Wilder 平滑，布林带为 20 日均线 ± 2 倍样本标准差，EMA 以对应周期 SMA 做种子。日线最新一根用实时成交价替代未收盘收盘价。`,`Indicators are calculated here from Binance ${pair}. RSI uses Wilder smoothing, Bollinger Bands are the 20-period mean ± 2 sample standard deviations, and EMA is seeded with the SMA of the same length. The newest daily bar uses the live trade price instead of the still-open daily close.`));
   renderSummary(ind, extra);
   renderLiq(livePrice || ind.price);
 }
@@ -1754,32 +1677,24 @@ function paintCycleNote() {
   if (!s || !el) return;
   const en = labLang() === "en";
   const id = currentCoin().id;
-  const windowNote = en
-    ? (id === "BTC"
-      ? "Aligned by days after the halving. This cycle is counted from Apr 20, 2024, and the chart shows 2026-08-11 through the latest session. The prior cycle is the same stretch after the May 11, 2020 halving (about 2022-09-01 to 2022-11-29)."
-      : "Aligned to the same calendar window after Bitcoin's halving. This is a market-cycle comparison, not " + id + "'s own halving. This cycle runs from 2026-08-11 through the latest session; the prior cycle is about 2022-09-01 to 2022-11-29.")
-    : (id === "BTC"
-      ? "按减半后天数对齐：本周期从 2024 年 4 月 20 日起算，对应 2026-08-11 至最新交易日；上周期为 2020 年 5 月 11 日减半后的同一段（2022-09-01 至 2022-11-29 一带）。"
-      : "按比特币减半后的同一日历窗口对齐（市场周期对照，并非 " + id + " 自身减半）：本周期 2026-08-11 至最新交易日；上周期 2022-09-01 至 2022-11-29 一带。");
-  el.textContent = en
-    ? windowNote + " Both lines are rebased so the first close in the window is 100. This cycle runs from " + fmtPx(s.c0) + " to " + fmtPx(s.currClose) + " (" + (s.currRet * 100).toFixed(1) + "%, index " + s.thisIdx.toFixed(2) + "). The prior cycle runs from " + fmtPx(s.p0) + " to " + fmtPx(s.prevClose) + " (" + (s.prevRet * 100).toFixed(1) + "%, index " + s.prevIdx.toFixed(2) + "). About 911 days after that halving, the prior cycle hit the FTX collapse. That path is not a forecast."
-    : windowNote + "两条线都以窗口起点收盘价 = 100。窗口内本周期从 " + fmtPx(s.c0) + " 至 " + fmtPx(s.currClose) + "（" + (s.currRet * 100).toFixed(1) + "%，指数 " + s.thisIdx.toFixed(2) + "）；上周期同期从 " + fmtPx(s.p0) + " 至 " + fmtPx(s.prevClose) + "（" + (s.prevRet * 100).toFixed(1) + "%，指数 " + s.prevIdx.toFixed(2) + "）。上周期在减半后约第 911 天正值 FTX 破产暴跌，结构与本轮不同，不能把上轮路径当成预测。";
+  const windowNote = s.window + labT(' · 按比特币减半后的天数对齐。',' · Aligned by days after Bitcoin halvings.');
+  el.textContent = windowNote + labT(' 各自起点为 100。近 90 个完整交易日及上周期同期涨跌分别为 ',' Each starts at 100. Change over the latest 90 full daily bars and the matched window: ') +
+    [s.currRet,s.prevRet].map(x=>(100*x).toFixed(2)+'%').join(' / ');
   if (cyclePrevSeries && s.ftxTime) {
     v18SetMarkers(cyclePrevSeries, [{ time: s.ftxTime, position: "belowBar", color: "#77bbf3", shape: "arrowUp", text: labT("上周期 FTX", "Prior cycle · FTX") }]);
   }
 }
 async function loadCycle(seq = loadSeq) {
   const pair = currentCoin().pair;
-  const currentStart = Date.UTC(2026, 7, 11);
-  const prevStart = Date.UTC(2022, 8, 1);
-  const prevEnd = Date.UTC(2022, 10, 30);
-  const [curr, prev] = await Promise.all([
-    fetchKlines("1d", 140, { startTime: currentStart }),
-    fetchKlines("1d", 140, { startTime: prevStart, endTime: prevEnd }),
-  ]);
+  const day = 86400000;
+  const start = Math.floor(Date.now()/day)*day - 90*day;
+  const prevStart = start - (Date.UTC(2024,3,20)-Date.UTC(2020,4,11));
+  const [curr,prev] = await Promise.all([start,prevStart].map(startTime =>
+    fetchKlines("1d",90,{startTime,endTime:startTime+90*day-1})));
   if (isStale(seq) || currentCoin().pair !== pair) return;
-  const n = Math.min(curr.length, prev.length);
-  if (!n) throw new Error(labLang() === "en" ? "Not enough cycle data" : "周期数据不足");
+  const n = curr.length;
+  if (n!==90 || prev.length!==90 || curr[0].openTime!==start || prev[0].openTime!==prevStart)
+    throw new Error(labT("同期数据不足","Incomplete comparison window"));
   const c0 = curr[0].close;
   const p0 = prev[0].close;
   const thisLine = [];
@@ -1808,19 +1723,10 @@ async function loadCycle(seq = loadSeq) {
   cycleChart.timeScale().fitContent();
   const currRet = curr[n - 1].close / c0 - 1;
   const prevRet = prev[n - 1].close / p0 - 1;
-  state.cycleSnap = { c0, p0, currClose: curr[n - 1].close, prevClose: prev[n - 1].close, currRet, prevRet, thisIdx: thisLine[n - 1].value, prevIdx: prevLine[n - 1].value, ftxTime: (ftxIdx > 0 && ftxIdx < n) ? curr[ftxIdx].time : null };
+  const dates = a => [a[0],a[a.length-1]].map(r=>new Date(r.openTime).toISOString().slice(0,10)).join(" – ");
+  state.cycleSnap = { window:dates(curr)+" / "+dates(prev)+" UTC", c0, p0, currClose: curr[n - 1].close, prevClose: prev[n - 1].close, currRet, prevRet, thisIdx: thisLine[n - 1].value, prevIdx: prevLine[n - 1].value, ftxTime: (ftxIdx > 0 && ftxIdx < n) ? curr[ftxIdx].time : null };
   paintCycleNote();
-  const windowNote = labLang() === "en"
-    ? (currentCoin().id === "BTC"
-      ? "Aligned by days after the halving. This cycle is counted from Apr 20, 2024, and the chart shows 2026-08-11 through the latest session. The prior cycle is the same stretch after the May 11, 2020 halving (about 2022-09-01 to 2022-11-29)."
-      : `Aligned to the same calendar window after Bitcoin's halving. This is a market-cycle comparison, not ${currentCoin().id}'s own halving. This cycle runs from 2026-08-11 through the latest session; the prior cycle is about 2022-09-01 to 2022-11-29.`)
-    : (currentCoin().id === "BTC"
-      ? "按减半后天数对齐：本周期从 2024 年 4 月 20 日起算，对应 2026-08-11 至最新交易日；上周期为 2020 年 5 月 11 日减半后的同一段（2022-09-01 至 2022-11-29 一带）。"
-      : `按比特币减半后的同一日历窗口对齐（市场周期对照，并非 ${currentCoin().id} 自身减半）：本周期 2026-08-11 至最新交易日；上周期 2022-09-01 至 2022-11-29 一带。`);
-  const cycleEl = $("cycle-note");
-  if (cycleEl) cycleEl.textContent = labLang() === "en"
-    ? `${windowNote} Both lines are rebased so the first close in the window is 100. This cycle runs from ${fmtPx(c0)} to ${fmtPx(curr[n - 1].close)} (${(currRet * 100).toFixed(1)}%, index ${thisLine[n - 1].value.toFixed(2)}). The prior cycle runs from ${fmtPx(p0)} to ${fmtPx(prev[n - 1].close)} (${(prevRet * 100).toFixed(1)}%, index ${prevLine[n - 1].value.toFixed(2)}). About 911 days after that halving, the prior cycle hit the FTX collapse. That path is not a forecast.`
-    : `${windowNote}两条线都以窗口起点收盘价 = 100。窗口内本周期从 ${fmtPx(c0)} 至 ${fmtPx(curr[n - 1].close)}（${(currRet * 100).toFixed(1)}%，指数 ${thisLine[n - 1].value.toFixed(2)}）；上周期同期从 ${fmtPx(p0)} 至 ${fmtPx(prev[n - 1].close)}（${(prevRet * 100).toFixed(1)}%，指数 ${prevLine[n - 1].value.toFixed(2)}）。上周期在减半后约第 911 天正值 FTX 破产暴跌，结构与本轮不同，不能把上轮路径当成预测。`;
+
 }
 
 async function refreshTickerAndLive(seq = loadSeq) {
@@ -1837,7 +1743,6 @@ async function refreshTickerAndLive(seq = loadSeq) {
     const ind1 = state.h1.length ? computeIndicators(state.h1, state.price) : null;
     state.indicators = ind;
     const extra = htfNote(ind1, ind4);
-    renderIndicators(ind, extra + labT(`指标均用币安 ${pair} 现场计算，日线最新一根用实时成交价替代未收盘收盘价。`,`Indicators are calculated here from Binance ${pair}. The newest daily bar uses the live trade price instead of the still-open daily close.`));
     renderSummary(ind, extra);
     renderLiq(state.price);
   }
@@ -1907,7 +1812,7 @@ function findSwingPivots(rows, values, left, right, useHigh) {
     for (let j = i - left; j <= i + right; j += 1) {
       if (j === i) continue;
       const other = useHigh ? rows[j].high : rows[j].low;
-      if (useHigh ? other > px : other < px) {
+      if (useHigh ? other >= px : other <= px) {
         ok = false;
         break;
       }
@@ -1934,11 +1839,11 @@ function pushAnno(events, row, index, kind, detail, extra) {
 
 function detectRsiZoneEvents(rows, rsi, events) {
   for (let i = 1; i < rows.length; i += 1) {
-    if (rsi[i] == null) continue;
-    if (rsi[i] > 70 && (rsi[i - 1] == null || rsi[i - 1] <= 70)) {
+    if (rsi[i] == null || rsi[i-1] == null) continue;
+    if (rsi[i] > 70 && rsi[i - 1] <= 70) {
       pushAnno(events, rows[i], i, "overbought", labT(`RSI(14) 上穿 70，当前约 ${rsi[i].toFixed(1)}，进入超买区`, `RSI(14) crossed above 70 and is about ${rsi[i].toFixed(1)}. That is the overbought zone.`));
     }
-    if (rsi[i] < 30 && (rsi[i - 1] == null || rsi[i - 1] >= 30)) {
+    if (rsi[i] < 30 && rsi[i - 1] >= 30) {
       pushAnno(events, rows[i], i, "oversold", labT(`RSI(14) 下穿 30，当前约 ${rsi[i].toFixed(1)}，进入超卖区`, `RSI(14) crossed under 30 and is about ${rsi[i].toFixed(1)}. That is the oversold zone.`));
     }
   }
@@ -2013,9 +1918,10 @@ function detectVolumeEvents(rows, events) {
     const avg = volAvg[i - 1]; // 与前20根已完成K线比较，不让当前K线稀释基准
     if (avg == null || avg <= 0) continue;
     const row = rows[i];
-    const up = row.close >= row.open;
+    if (row.close === row.open) continue;
+    const up = row.close > row.open;
     const body = Math.abs(row.close - row.open);
-    const lookRanges = ranges.slice(Math.max(0, i - 19), i);
+    const lookRanges = ranges.slice(Math.max(0, i - 20), i);
     const medRange = medianOf(lookRanges.length ? lookRanges : [ranges[i]]);
     const notableBody = medRange > 0 ? (row.high - row.low) >= medRange * 0.7 : body > 0;
     const priorHigh = Math.max(...rows.slice(i - 20, i).map((r) => r.high));
@@ -2048,7 +1954,7 @@ function detectVolumeEvents(rows, events) {
     const priorVols = vols.slice(Math.max(0, i - 2), i + 1);
     const isLocalQuiet = quiet && (veryQuiet || vols[i] <= Math.min(...priorVols));
 
-    if (i < rows.length - 1 && up && isLocalQuiet && notableBody && i - lastShrinkUp.i >= 5) {
+    if (up && isLocalQuiet && notableBody && i - lastShrinkUp.i >= 5) {
       lastShrinkUp.i = i;
       pushAnno(
         events,
@@ -2058,7 +1964,7 @@ function detectVolumeEvents(rows, events) {
         labT(`收阳且成交量为前 20 根均量的 ${(rel * 100).toFixed(0)}%；仅提示量价状态，不预测后续涨跌`, `An up candle with volume at ${(rel * 100).toFixed(0)}% of the 20-bar average. This only describes the volume/price state; it does not forecast the next move.`),
       );
     }
-    if (i < rows.length - 1 && !up && isLocalQuiet && notableBody && i - lastShrinkDown.i >= 5) {
+    if (!up && isLocalQuiet && notableBody && i - lastShrinkDown.i >= 5) {
       lastShrinkDown.i = i;
       pushAnno(
         events,
@@ -2161,16 +2067,13 @@ function detectEventPins(rows, events) {
 }
 
 function detectTechAnnotations(rows) {
+  rows = rows.slice(0,closedCount(rows));
   const closes = rows.map((row) => row.close);
-  const ema20 = ema(closes, 20);
-  const ema50 = ema(closes, 50);
   const ema200 = ema(closes, 200);
   const rsi = rsiWilder(closes, 14);
   const events = [];
   const macdCross = macdCalc(closes, 12, 26, 9);
   for (let i = 1; i < rows.length; i += 1) {
-    // 只使用已收盘 K 线，避免未收盘时反复交叉造成误报。
-    if (i === rows.length - 1) continue;
     const prevLine = macdCross.line[i - 1];
     const prevSignal = macdCross.signal[i - 1];
     const line = macdCross.line[i];
@@ -2198,8 +2101,8 @@ function detectTechAnnotations(rows) {
     for (let i = 3; i < look.length - 3; i += 1) {
       const hi = look[i].high;
       const lo = look[i].low;
-      const isSwingHigh = look.slice(i - 3, i + 4).every((row, j) => j === 3 || row.high <= hi);
-      const isSwingLow = look.slice(i - 3, i + 4).every((row, j) => j === 3 || row.low >= lo);
+      const isSwingHigh = look.slice(i - 3, i + 4).every((row, j) => j === 3 || row.high < hi);
+      const isSwingLow = look.slice(i - 3, i + 4).every((row, j) => j === 3 || row.low > lo);
       if (isSwingHigh) {
         pushAnno(events, look[i], offset + i, "resist", labT(`近端摆动高点约 ${fmtPx(hi)}，可作回抽压力参考`, `A nearby swing high around ${fmtPx(hi)}, useful as a reference for overhead pressure.`));
       } else if (isSwingLow) {
@@ -2268,15 +2171,18 @@ function fmtChgPct(x) {
 }
 
 function computeLedger(rows, events) {
+  rows = rows.slice(0,closedCount(rows));
   const out = {};
   LEDGER_KINDS.forEach((kind) => {
     const evs = events
       .filter((e) => e.kind === kind)
       .map((e) => {
         const index = e.index != null ? e.index : rows.findIndex((r) => r.time === e.time);
-        return { ...e, index };
+        // A pivot cannot be traded or evaluated until its right-hand bars exist.
+        const lag = e.kind.endsWith('_div') ? 5 : ['support','resist'].includes(e.kind) ? 3 : 0;
+        return { ...e, index: index < 0 ? -1 : index + lag };
       })
-      .filter((e) => e.index >= 0)
+      .filter((e) => e.index >= 0 && e.index < rows.length)
       .sort((a, b) => a.time - b.time)
       .slice(-10);
     const horizons = [1, 5, 10].map((h) => {
@@ -2347,7 +2253,7 @@ function renderLedger() {
     </article>`;
   }).join("");
   if (note) {
-    note.textContent = labT("统计的是标注出现后第 1 / 5 / 10 根 K 线收盘价相对信号当根收盘价的涨跌；日线、周线、月线分别按日 / 周 / 月计数。这是当前图上样本的学习对照，不是胜率承诺，也不构成投资建议。", "This compares the close 1, 5, and 10 candles later with the close of the signal candle. Daily, weekly, and monthly charts count in days, weeks, and months. It is a study of the samples on this chart, not a promised win rate, and not investment advice.");
+    note.textContent = labT("从信号确认收盘起，比较之后第 1、5、10 根已收盘 K 线。支撑和压力等右侧 3 根，背离等 5 根。日线、周线、月线分别按日 / 周 / 月计数。这是当前图上样本的学习对照，不是胜率承诺，也不构成投资建议。", "Compare completed bars 1, 5 and 10 after confirmation. Allow 3 bars for swing levels and 5 for divergence. Daily, weekly, and monthly charts count in days, weeks, and months. It is a study of the samples on this chart, not a promised win rate, and not investment advice.");
   }
 }
 
@@ -2674,6 +2580,7 @@ function bindAnnoToggles() {
     saveAnnoVisible();
     syncAnnoToggleButtons();
     refreshAnnoDisplay();
+    showChartIndicators(state.chartRows);
     hideAnnoTip();
   });
 }
@@ -2699,12 +2606,26 @@ function bindTf() {
   document.querySelectorAll(".tf-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
       document.querySelectorAll(".tf-btn").forEach((el) => el.classList.toggle("active", el === btn));
-      state.tf = btn.dataset.tf;
+      const previous = state.tf;
+      const requested = btn.dataset.tf;
+      const seq = loadSeq;
+      document.querySelectorAll('.tf-btn').forEach(b=>b.disabled=true);
       hideAnnoTip();
       try {
-        await loadChart(state.tf, loadSeq);
+        const rows = await fetchKlines(requested, TF_LIMITS[requested]);
+        if (isStale(seq)) return;
+        resetHistory();
+        state.tf = requested;
+        state.chartRows = rows;
+        applyChartData(rows);
+        setChartNote();
       } catch (err) {
+        if (isStale(seq)) return;
+        state.tf = previous;
+        document.querySelectorAll('.tf-btn').forEach(b=>b.classList.toggle('active',b.dataset.tf===previous));
         setChartNote(labT("切换周期失败：", "Couldn't switch interval: ") + err.message, true);
+      } finally {
+        document.querySelectorAll('.tf-btn').forEach(b=>{b.disabled=false;b.classList.toggle('active',b.dataset.tf===state.tf);});
       }
     });
   });
@@ -2762,7 +2683,15 @@ async function selectCoin(id) {
   state.h1 = [];
   state.h4 = [];
   state.chartRows = [];
+  window.villageLastIndicatorData = null;
   state.indicators = null;
+  state.cycleSnap = null;
+  if (cycleThisSeries) cycleThisSeries.setData([]);
+  if (cyclePrevSeries) cyclePrevSeries.setData([]);
+  for (const series of [villageEma20,villageEma50,villageMacdHist,villageMacdDif,villageMacdDea]) if (series) series.setData([]);
+  window.villageSmcOverlayData = null;
+  drawVillageSmcOverlay();
+  paintLegends();
   state.annotations = [];
   state.signalEvents = [];
   state.ledger = null;
@@ -2804,7 +2733,7 @@ async function selectCoin(id) {
     await Promise.all([
       loadChart(state.tf, seq),
       loadAnalytics(state.price, seq),
-      loadCycle(seq),
+      loadCycle(seq).catch(()=>{ if (!isStale(seq)) setText('cycle-note',labT('暂无完整的同期数据。','Comparison data unavailable.')); }),
     ]);
     if (isStale(seq)) return;
     setMarketState("live");
@@ -2842,7 +2771,7 @@ async function reloadLabData() {
       await Promise.all([
         loadChart(state.tf, seq),
         loadAnalytics(state.price, seq),
-        loadCycle(seq),
+        loadCycle(seq).catch(()=>{ if (!isStale(seq)) setText('cycle-note',labT('暂无完整的同期数据。','Comparison data unavailable.')); }),
       ]);
     }
     if (!isStale(seq) && labAlive) setMarketState("live");
@@ -2915,6 +2844,10 @@ function labParams() {
 }
 
 function applyLabEntry() {
+  state.chartRows = [];
+  state.indicators = state.cycleSnap = state.price = state.ticker = null;
+  state.daily = []; state.h1 = []; state.h4 = [];
+  window.villageLastIndicatorData = null;
   state.coin = readInitialCoin();
   let params;
   try { params = labParams(); } catch (e) { return; }
@@ -2969,78 +2902,50 @@ async function boot() {
 const VILLAGE_DEFAULT_STUDIES={ema20:true,ema50:true,macd:true,smc:true};
 let villageStudies={...VILLAGE_DEFAULT_STUDIES};let villageEma20=null,villageEma50=null,villageSmcHi=null,villageSmcLo=null,villageMacdChart=null,villageMacdHist=null,villageMacdDif=null,villageMacdDea=null;let villageMacdDataByTime=null;
 try{let s=JSON.parse(localStorage.getItem('village-studies-v7')||'null');if(s)for(let k of Object.keys(VILLAGE_DEFAULT_STUDIES))if(typeof s[k]==='boolean')villageStudies[k]=s[k]}catch(e){}
-function initVillageStudies(){document.querySelectorAll('[data-study]').forEach(b=>b.addEventListener('click',()=>{let k=b.dataset.study;villageStudies[k]=!villageStudies[k];persistVillageStudies();syncVillageStudies();if(typeof state!=='undefined'&&state.chartRows.length)renderVillageStudies(state.chartRows);if(window.villageLastIndicatorData){const pack=window.villageLastIndicatorData;renderIndicators(pack.ind,pack.extra)}}));let reset=document.getElementById('study-reset');if(reset)reset.addEventListener('click',()=>{villageStudies={...VILLAGE_DEFAULT_STUDIES};persistVillageStudies();syncVillageStudies();if(typeof state!=='undefined'&&state.chartRows.length)renderVillageStudies(state.chartRows);if(window.villageLastIndicatorData){const pack=window.villageLastIndicatorData;renderIndicators(pack.ind,pack.extra)}});syncVillageStudies()}
+function initVillageStudies() {
+  function redraw() {
+    persistVillageStudies();
+    syncVillageStudies();
+    if (!state.chartRows.length) return;
+    renderVillageStudies(state.chartRows);
+    showChartIndicators(state.chartRows);
+    paintLegends(labHoverTime);
+  }
+  document.querySelectorAll('[data-study]').forEach(btn => btn.addEventListener('click', () => {
+    const key = btn.dataset.study;
+    villageStudies[key] = !villageStudies[key];
+    redraw();
+  }));
+  const reset = document.getElementById('study-reset');
+  if (reset) reset.addEventListener('click', () => {
+    villageStudies = {...VILLAGE_DEFAULT_STUDIES};
+    redraw();
+  });
+  syncVillageStudies();
+}
 function persistVillageStudies(){try{localStorage.setItem('village-studies-v7',JSON.stringify(villageStudies))}catch(e){}}
 function syncVillageStudies(){document.querySelectorAll('[data-study]').forEach(b=>{let on=villageStudies[b.dataset.study];b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});document.querySelector('.v18-pane-note')?.classList.toggle('muted',!villageStudies.macd);if(typeof paintLegends==='function')paintLegends(labHoverTime)}
+function histogramColor(value) {
+  return value >= 0 ? 'rgba(75,203,170,.65)' : 'rgba(230,113,133,.65)';
+}
 function lineFrom(rows,arr){return rows.flatMap((r,i)=>Number.isFinite(arr[i])?[{time:r.time,value:arr[i]}]:[])}
 function renderVillageStudies(rows){if(!rows?.length||!priceChart)return;const closes=rows.map(r=>r.close);const e20=ema(closes,20),e50=ema(closes,50);if(!villageEma20){villageEma20=priceChart.addSeries(LightweightCharts.LineSeries, {color:'#f4cb82',lineWidth:2,priceLineVisible:false,lastValueVisible:false,title:''});villageEma50=priceChart.addSeries(LightweightCharts.LineSeries, {color:'#9d8af3',lineWidth:2,priceLineVisible:false,lastValueVisible:false,title:''});villageSmcHi=priceChart.addSeries(LightweightCharts.LineSeries, {color:'rgba(247,164,135,.65)',lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false,title:''});villageSmcLo=priceChart.addSeries(LightweightCharts.LineSeries, {color:'rgba(100,220,190,.65)',lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false,title:''})}villageEma20.setData(villageStudies.ema20?lineFrom(rows,e20):[]);villageEma50.setData(villageStudies.ema50?lineFrom(rows,e50):[]);
-// V10: independent, closed-candle SMC structure implementation.
-// Inspired by public SMC terminology, not a port of LuxAlgo's licensed code.
-// Only confirmed swing breaks and currently unmitigated three-candle FVG zones.
-const n=rows.length;
-const closedN=Math.max(0,n-1); // exclude potentially forming latest candle
-const swingWindow=12;
-const events=[];
-let structureTrend=0,activeHigh=null,activeLow=null;
-let usedHigh=-1,usedLow=-1;
-// A swing is confirmed only after swingWindow subsequent completed candles.
-for(let i=swingWindow*2;i<closedN;i++){
- const p=i-swingWindow;
- let isHigh=true,isLow=true;
- for(let j=p-swingWindow;j<=i;j++){
-   if(j===p)continue;
-   if(rows[j].high>=rows[p].high)isHigh=false;
-   if(rows[j].low<=rows[p].low)isLow=false;
- }
- if(isHigh)activeHigh={i:p,price:rows[p].high};
- if(isLow)activeLow={i:p,price:rows[p].low};
- const r=rows[i],prev=rows[i-1];
- const breaksHigh=activeHigh&&activeHigh.i!==usedHigh&&prev.close<=activeHigh.price&&r.close>activeHigh.price;
- const breaksLow=activeLow&&activeLow.i!==usedLow&&prev.close>=activeLow.price&&r.close<activeLow.price;
- if(breaksHigh){
-   events.push({kind:structureTrend===-1?'CHoCH':'BOS',price:activeHigh.price,from:activeHigh.i,to:i,bull:true});
-   structureTrend=1;usedHigh=activeHigh.i;
- }
- if(breaksLow){
-   events.push({kind:structureTrend===1?'CHoCH':'BOS',price:activeLow.price,from:activeLow.i,to:i,bull:false});
-   structureTrend=-1;usedLow=activeLow.i;
- }
-}
-villageSmcHi.setData([]);villageSmcLo.setData([]);
-// A bullish gap is between candle 1 high and candle 3 low; bearish is inverse.
-// Keep only zones that have NOT been fully traded through by subsequent candles.
-const zones=[];
-const tr=rows.slice(0,closedN).map((r,i)=>i?Math.max(r.high-r.low,Math.abs(r.high-rows[i-1].close),Math.abs(r.low-rows[i-1].close)):r.high-r.low);
-const atr=tr.map((_,i)=>{if(i<13)return null;let v=0;for(let k=i-13;k<=i;k++)v+=tr[k];return v/14;});
-const lastClose=rows[Math.max(0,closedN-1)].close;
-for(let i=Math.max(14,closedN-200);i<closedN;i++){
- const a=rows[i-2],c=rows[i];
- let z=null;
- if(c.low>a.high)z={top:c.low,bottom:a.high,bull:true,from:i};
- else if(c.high<a.low)z={top:a.low,bottom:c.high,bull:false,from:i};
- if(!z)continue;
- const gap=z.top-z.bottom,vol=atr[i];
- if(!vol||gap<vol*.12||gap>vol*1.6||gap/c.close>.018)continue;
- let top=z.top,bottom=z.bottom,filled=false;
- for(let j=i+1;j<closedN;j++){
-   if(z.bull){if(rows[j].low<=bottom){filled=true;break;}top=Math.min(top,rows[j].low);}
-   else{if(rows[j].high>=top){filled=true;break;}bottom=Math.max(bottom,rows[j].high);}
- }
- if(filled||top-bottom<vol*.025)continue;
- z.top=top;z.bottom=bottom;
- const distance=Math.abs((top+bottom)/2-lastClose);
- if(distance>Math.max((atr[closedN-1]||vol)*5,lastClose*.045))continue;
- z.distance=distance;zones.push(z);
-}
-const activeZones=[true,false].flatMap(bull=>zones.filter(z=>z.bull===bull).sort((a,b)=>a.distance-b.distance).slice(0,1));
-window.villageSmcOverlayData={rows,events:events.slice(-16),zones:activeZones};
+const closedN=closedCount(rows);
+window.villageSmcOverlayData=smcStructure(rows);
 requestAnimationFrame(drawVillageSmcOverlay);
 // MACD pane is created once inside ensurePriceChart; toggling affects its series visibility.
 if(!villageMacdDif)return;
 for(const series of [villageMacdHist,villageMacdDif,villageMacdDea])series.applyOptions({visible:!!villageStudies.macd});
-const e12=ema(closes,12),e26=ema(closes,26),dif=e12.map((x,i)=>x!=null&&e26[i]!=null?x-e26[i]:null);let dea=ema(dif.filter(x=>x!=null),9);let offset=dif.findIndex(x=>x!=null);const alignedDea=dif.map((_,i)=>i-offset>=0?dea[i-offset]:null);villageMacdDif.setData(lineFrom(rows,dif));villageMacdDea.setData(lineFrom(rows,alignedDea));villageMacdHist.setData(rows.flatMap((r,i)=>Number.isFinite(dif[i])&&Number.isFinite(alignedDea[i])?[{time:r.time,value:(dif[i]-alignedDea[i])*2,color:dif[i]>=alignedDea[i]?'rgba(75,203,170,.65)':'rgba(230,113,133,.65)'}]:[]));villageMacdDataByTime=new Map(rows.map((r,i)=>[String(r.time),{dif:dif[i],dea:alignedDea[i]}]));window.villageMacdPriceByTime=new Map(rows.map(r=>[String(r.time),r]));
+const {line:dif,signal:alignedDea,hist}=macdCalc(closes);
+villageMacdDif.setData(lineFrom(rows,dif));
+villageMacdDea.setData(lineFrom(rows,alignedDea));
+villageMacdHist.setData(rows.flatMap((r,i)=>Number.isFinite(hist[i]) ? [{
+  time:r.time,value:hist[i],color:histogramColor(hist[i])
+}] : []));
+villageMacdDataByTime=new Map(rows.map((r,i)=>[String(r.time),{dif:dif[i],dea:alignedDea[i]}]));
+window.villageMacdPriceByTime=new Map(rows.map(r=>[String(r.time),r]));
 const crosses=[];
-for(let i=1;i<rows.length-1;i++){
+for(let i=1;i<closedN;i++){
  if(![dif[i],alignedDea[i],dif[i-1],alignedDea[i-1]].every(Number.isFinite))continue;
  const before=dif[i-1]-alignedDea[i-1],now=dif[i]-alignedDea[i];
  if(before<=0&&now>0)crosses.push({time:rows[i].time,position:'belowBar',color:'#52d9a5',shape:'arrowUp',text:labT('金叉','Bull cross')});
@@ -3050,6 +2955,69 @@ for(let i=1;i<rows.length-1;i++){
 v18SetMarkers(villageMacdDif, villageStudies.macd?crosses.slice(-24):[]);}
 
 
+
+function smcStructure(rows) {
+  if (!rows.length) return {rows,events:[],zones:[]};
+  // V10: independent, closed-candle SMC structure implementation.
+  // Inspired by public SMC terminology, not a port of LuxAlgo's licensed code.
+  // Only confirmed swing breaks and currently unmitigated three-candle FVG zones.
+  const closedN=closedCount(rows);
+  const swingWindow=12;
+  const events=[];
+  let structureTrend=0,activeHigh=null,activeLow=null;
+  let usedHigh=-1,usedLow=-1;
+  // A swing is confirmed only after swingWindow subsequent completed candles.
+  for(let i=swingWindow*2;i<closedN;i++){
+   const p=i-swingWindow;
+   let isHigh=true,isLow=true;
+   for(let j=p-swingWindow;j<=i;j++){
+     if(j===p)continue;
+     if(rows[j].high>=rows[p].high)isHigh=false;
+     if(rows[j].low<=rows[p].low)isLow=false;
+   }
+   if(isHigh)activeHigh={i:p,price:rows[p].high};
+   if(isLow)activeLow={i:p,price:rows[p].low};
+   const r=rows[i],prev=rows[i-1];
+   const breaksHigh=activeHigh&&activeHigh.i!==usedHigh&&prev.close<=activeHigh.price&&r.close>activeHigh.price;
+   const breaksLow=activeLow&&activeLow.i!==usedLow&&prev.close>=activeLow.price&&r.close<activeLow.price;
+   if(breaksHigh){
+     events.push({kind:structureTrend===-1?'CHoCH':'BOS',price:activeHigh.price,from:activeHigh.i,to:i,bull:true});
+     structureTrend=1;usedHigh=activeHigh.i;
+   }
+   if(breaksLow){
+     events.push({kind:structureTrend===1?'CHoCH':'BOS',price:activeLow.price,from:activeLow.i,to:i,bull:false});
+     structureTrend=-1;usedLow=activeLow.i;
+   }
+  }
+
+  // A bullish gap is between candle 1 high and candle 3 low; bearish is inverse.
+  // Keep only zones that have NOT been fully traded through by subsequent candles.
+  const zones=[];
+  const tr=rows.slice(0,closedN).map((r,i)=>i?Math.max(r.high-r.low,Math.abs(r.high-rows[i-1].close),Math.abs(r.low-rows[i-1].close)):r.high-r.low);
+  const atr=tr.map((_,i)=>{if(i<13)return null;let v=0;for(let k=i-13;k<=i;k++)v+=tr[k];return v/14;});
+  const lastClose=rows[Math.max(0,closedN-1)].close;
+  for(let i=Math.max(14,closedN-200);i<closedN;i++){
+   const a=rows[i-2],c=rows[i];
+   let z=null;
+   if(c.low>a.high)z={top:c.low,bottom:a.high,bull:true,from:i};
+   else if(c.high<a.low)z={top:a.low,bottom:c.high,bull:false,from:i};
+   if(!z)continue;
+   const gap=z.top-z.bottom,vol=atr[i];
+   if(!vol||gap<vol*.12||gap>vol*1.6||gap/c.close>.018)continue;
+   let top=z.top,bottom=z.bottom,filled=false;
+   for(let j=i+1;j<closedN;j++){
+     if(z.bull){if(rows[j].low<=bottom){filled=true;break;}top=Math.min(top,rows[j].low);}
+     else{if(rows[j].high>=top){filled=true;break;}bottom=Math.max(bottom,rows[j].high);}
+   }
+   if(filled||top-bottom<vol*.025)continue;
+   z.top=top;z.bottom=bottom;
+   const distance=Math.abs((top+bottom)/2-lastClose);
+   if(distance>Math.max((atr[closedN-1]||vol)*5,lastClose*.045))continue;
+   z.distance=distance;zones.push(z);
+  }
+  const activeZones=[true,false].flatMap(bull=>zones.filter(z=>z.bull===bull).sort((a,b)=>a.distance-b.distance).slice(0,1));
+  return {rows,events:events.slice(-16),zones:activeZones};
+}
 
 function drawVillageSmcOverlay(){
  const host=document.getElementById('price-chart');if(!host||!window.priceChart&&!priceChart)return;
@@ -3147,15 +3115,11 @@ function initLabFullscreen(){
         const ind4 = state.h4 && state.h4.length ? computeIndicators(state.h4, state.price) : null;
         const ind1 = state.h1 && state.h1.length ? computeIndicators(state.h1, state.price) : null;
         const extra = htfNote(ind1, ind4);
-        const pair = currentCoin().pair;
-        renderIndicators(state.indicators, extra + labT(
-          "指标均用币安 " + pair + " 现场计算：RSI 为 Wilder 平滑，布林带为 20 日均线 ± 2 倍样本标准差，EMA 以对应周期 SMA 做种子。日线最新一根用实时成交价替代未收盘收盘价。",
-          "Indicators are calculated here from Binance " + pair + ". RSI uses Wilder smoothing, Bollinger Bands are the 20-period mean ± 2 sample standard deviations, and EMA is seeded with the SMA of the same length. The newest daily bar uses the live trade price instead of the still-open daily close."
-        ));
         renderSummary(state.indicators, extra);
       }
       if (state.chartRows && state.chartRows.length) {
         applyAnnotations(state.chartRows);
+        showChartIndicators(state.chartRows);
         let range = null;
         try { range = priceChart && priceChart.timeScale().getVisibleLogicalRange(); } catch (e) {}
         if (typeof renderVillageStudies === "function") renderVillageStudies(state.chartRows);

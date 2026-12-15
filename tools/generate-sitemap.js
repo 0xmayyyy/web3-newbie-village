@@ -168,14 +168,8 @@ function labCopy() {
   return { zh: zh[1], en: JSON.parse('"' + en[1] + '"') };
 }
 
-const PLANETS = [
-  { id: 'entry', chapters: [{ id: '01' }, { id: '02' }, { id: '13' }] },
-  { id: 'safety', chapters: [{ id: '09' }, { id: '17' }, { id: '15' }] },
-  { id: 'trade', chapters: [{ id: '03' }, { id: '04' }, { id: '05' }, { id: '06' }, { id: '07' }] },
-  { id: 'wallet', chapters: [{ id: '08' }, { id: '10' }] },
-  { id: 'world', chapters: [{ id: '12' }], sections12: [0, 1, 2, 3, 4, 6, 7] },
-  { id: 'chance', chapters: [{ id: '11' }, { id: '12' }], sections12: [5, 8, 9, 10, 11] }
-];
+const order = require('../js/course-order');
+const PLANETS = order.planets;
 
 const STAR_FILE = {
   '01': 'js/data-advanced.js',
@@ -231,15 +225,15 @@ function collect(site) {
     planet.chapters.forEach(function (item) {
       const chapter = byId[item.id];
       const chapterEn = byIdEn[item.id];
-      if (!chapter || !chapterEn) throw new Error('星球章节不存在：' + planet.id + '/' + item.id);
-      const indexes = item.id === '12' && planet.sections12 ? planet.sections12 : chapter.sections.map(function (_, i) { return i; });
+      if (!chapter || !chapterEn) throw new Error('星球章节不存在：' + planet.id + '/' + item.route);
+      const indexes = item.sections || chapter.sections.map(function (_, i) { return i; });
       const titles = indexes.map(function (i) { return chapter.sections[i].title; });
       const titlesEn = indexes.map(function (i) { return chapterEn.sections[i].title; });
       add({
         group: 'planetChapter',
-        path: '/p/' + planet.id + '/' + item.id + '/',
-        hash: '#/p/' + planet.id + '/' + item.id,
-        titleZh: fill(zh['title.ch'], { id: chapter.id, title: chapter.title }),
+        path: '/p/' + planet.id + '/' + item.route + '/',
+        hash: '#/p/' + planet.id + '/' + item.route,
+        titleZh: fill(zh['title.ch'], { id: item.number, title: item.label ? zh[item.label] : chapter.title }),
         descZh: clip(chapter.intro + '：' + titles.join('、'), 160),
         descEn: clip(chapterEn.intro + ': ' + titlesEn.join(', '), 160),
         lastmod: latest(['js/data.js', 'js/data-en.js']),
@@ -255,7 +249,7 @@ function collect(site) {
       group: 'basicChapter',
       path: '/c/' + chapter.id + '/',
       hash: '#/c/' + chapter.id,
-      titleZh: fill(zh['title.ch'], { id: chapter.id, title: chapter.title }),
+      titleZh: order.number(chapter.id) ? fill(zh['title.ch'], { id: order.number(chapter.id), title: chapter.title }) : fill(zh['star.docTitle'], { title: chapter.title }),
       descZh: clip(chapter.intro, 160),
       descEn: clip(chapterEn.intro, 160),
       lastmod: latest(['js/data.js', 'js/data-en.js']),
@@ -268,7 +262,7 @@ function collect(site) {
         group: 'basicLesson',
         path: '/c/' + chapter.id + '/' + sectionIndex + '/',
         hash: '#/c/' + chapter.id + '/' + sectionIndex,
-        titleZh: fill(zh['title.ch'], { id: chapter.id, title: section.title }),
+        titleZh: order.number(chapter.id,sectionIndex) ? fill(zh['title.ch'], { id: order.lesson(chapter.id,sectionIndex), title: section.title }) : fill(zh['star.docTitle'], { title: section.title }),
         descZh: summarize(lessonPlain(section.text, section.title)),
         descEn: summarize(lessonPlain(sectionEn.text, sectionEn.title)),
         lastmod: latest(['js/data.js', 'js/data-en.js']),
@@ -300,21 +294,21 @@ function collect(site) {
       group: 'starChapter',
       path: '/star/' + id + '/',
       hash: '#/star/' + id,
-      titleZh: fill(zh['star.docTitle'], { title: chapter.title.zh }),
+      titleZh: fill(zh['title.ch'], { id: order.advanced(id), title: chapter.title.zh }),
       descZh: clip(blurb.zh || chapter.title.zh, 160),
       descEn: clip(blurb.en || chapter.title.en, 160),
       lastmod: fileDate(source),
       changefreq: 'monthly',
       priority: '0.7'
     });
-    (chapter.lessons || []).forEach(function (lesson) {
+    (chapter.lessons || []).forEach(function (lesson, index) {
       if (lesson.status !== 'live') return;
       const one = lesson.one || lesson.title;
       add({
         group: 'starLesson',
         path: '/star/' + id + '/' + lesson.id + '/',
         hash: '#/star/' + id + '/' + lesson.id,
-        titleZh: fill(zh['star.docTitle'], { title: lesson.title.zh }),
+        titleZh: fill(zh['title.ch'], { id: order.advancedLesson(id,index), title: lesson.title.zh }),
         descZh: clip(one.zh || lesson.title.zh, 160),
         descEn: clip(one.en || lesson.title.en, 160),
         lastmod: fileDate(source),

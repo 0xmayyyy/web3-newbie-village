@@ -116,7 +116,10 @@
           if (feedback) {
             feedback.style.display = 'block';
             feedback.classList.toggle('wrong', !good);
-            feedback.textContent = good ? (quiz.getAttribute('data-ok') || '') : (btn.getAttribute('data-note') || quiz.getAttribute('data-bad') || '');
+            var note = good ? (quiz.getAttribute('data-ok') || '') : (btn.getAttribute('data-note') || quiz.getAttribute('data-bad') || '');
+            var en = document.documentElement.lang.indexOf('en') === 0;
+            var label = good ? (en ? 'Correct. ' : '答对了。') : (en ? 'Try again. ' : '再试一次。');
+            feedback.textContent = /^(答对了|答错了|对[。！]|再想一想|Correct|Not quite|Try again)/i.test(note) ? note : label + note;
           }
           paintStatus(root);
           if (good && requirementsMet(root)) {

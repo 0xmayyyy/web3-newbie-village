@@ -44,6 +44,12 @@ window.ADVANCED_STAR = {
             en: 'Pick any three BTC 4H candles and point out the open, high, low, and close.'
           },
           lab: { symbol: 'BTCUSDT', interval: '4h', studies: 'none' },
+          check: {
+            ask: {zh:'一根 K 线开盘价 100，最高价 110，最低价 95，收盘价 106。实体连接哪两个价格？', en:'A candle opens at 100, reaches 110 and 95, and closes at 106. Which two prices does the body connect?'},
+            options: [{id:'A',zh:'100 和 106',en:'100 and 106'},{id:'B',zh:'106 和 110',en:'106 and 110'},{id:'C',zh:'95 和 100',en:'95 and 100'}],
+            answer:'A',
+            note: {zh:'实体连接开盘价和收盘价。上下影线分别延伸到最高价和最低价。',en:'The body connects the open and close. The wicks extend to the high and low.'}
+          },
           quiz: {
             q: { zh: 'OHLC 能判断最高价发生在最低价之前吗？', en: 'Can OHLC tell you whether the high happened before the low?' },
             options: [
@@ -170,7 +176,7 @@ B: {
                 zh: '答错了。这些高点和低点已经依次抬高，不是还分不出来。',
                 en: 'Wrong. These highs and lows have already risen in order, so this is not still unclear.'
               },
-D: { zh: '这不是这道题要选的。回到题目里的说法再看一次。', en: 'That is not the choice this question wants. Look again at what the question says.' }
+D: { zh: '高点和低点都在抬高，横盘通常有反复重叠的区间。', en: 'Both highs and lows are rising. A range typically shows overlapping swings.' }
 }
           },
           quizzes: [
@@ -271,7 +277,7 @@ C: {
                 zh: '答错了。过去有效不等于未来有效。不能由这块区域推出下一根必涨。',
                 en: 'Wrong. What worked before is not the same as what must work next. This zone does not mean the next candle must rise.'
               },
-D: { zh: '这不是这道题要选的。回到题目里的说法再看一次。', en: 'That is not the choice this question wants. Look again at what the question says.' }
+D: { zh: '这里记录的是下探后回升。判断压力失效还要看到向上突破的证据。', en: 'These are rebounds from lows. Calling resistance broken would require evidence of an upside break.' }
 }
           },
           quizzes: [
@@ -474,7 +480,7 @@ C: {
                 zh: '答错了。缩量上涨不一定会下跌。不能单靠成交量预测下一根。',
                 en: 'Wrong. A rise on less volume will not necessarily fall. Volume alone cannot predict the next candle.'
               },
-D: { zh: '这不是这道题要选的。回到题目里的说法再看一次。', en: 'That is not the choice this question wants. Look again at what the question says.' }
+D: { zh: '收盘 111 高于开盘 108。量增不能把阳线变成阴线。', en: '111 is above the open of 108. More volume cannot turn this into a down candle.' }
 }
           },
           quizzes: [

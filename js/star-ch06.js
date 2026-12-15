@@ -3,271 +3,173 @@
   P.chapters['06'] = {
     title: bi('链上数据与资金流向', 'On-chain data and flows'),
     lessons: [
-      lesson({
-        id: '01', title: bi('区块浏览器：成功不等于到账', 'A block explorer: success is not the same as arrival'),
-        scene: bi('看到「某巨鲸向交易所转入 X 枚」，价格是不是已经跌完了？', 'When you see “a whale deposited X coins to an exchange,” has price already finished dropping?'),
-        one: bi('转账成功只说明上了链，巨鲸把币转进交易所常常是卖出的前兆，转到他自己的冷钱包则常常是先拿住。', 'A successful transfer only means it is on the chain, a whale moving coins into an exchange is often an early sign of selling, and a move to his own cold wallet is often just holding.'),
-        explain: bi('先核对链的名字、代币合约和收款地址。\n同名代币可以是另一份合约。\n确认数变多，只是后面又接上了区块，不是收款身份证明。\n本课数据全部是模拟，不提供真实浏览器链接。\n巨鲸警报里的「转入交易所 X 枚」，是币到了交易所，不是已经卖掉。\n「自己的冷钱包」是巨鲸自己的地址，不是你的钱包。', 'First check the chain name, the token contract, and the recipient address.\nA token with the same name can be a different contract.\nA higher confirmation count only means more blocks were added after it, and it is not proof of who received the coins.\nEvery figure in this lesson is simulated, and there is no link to a real explorer.\nA whale alert that says X coins moved to an exchange means the coins arrived there, not that they were already sold.\n“His own cold wallet” is the whale’s own address, not your wallet.'),
-        topic: {
-          title: bi('巨鲸转账消息出来时', 'When a whale-transfer post shows up'),
-          body: bi('「某巨鲸向交易所转入 X 枚」，后面常常出现卖出，价格偏软。\n转到巨鲸自己的冷钱包，常常是拿走不卖，短线卖压反而轻。\n消息刚出来的那一刻，通常还没有成交，价格往往还没动。\n链或合约对错了，你看的那个币价通常不会因为这笔而动。\n转入交易所也可以是去做保证金，并不马上卖。\n先看转到哪，再看有没有真的卖出。', '“A whale deposited X coins to an exchange” is often followed by selling, and price leans soft.\nA move to the whale’s own cold wallet is often taking coins away to hold, and near-term selling is lighter.\nIn the moment the post appears there is usually no trade yet, and price often has not moved.\nIf the chain or the contract is the wrong one, the coin price you are watching usually does not move because of it.\nA deposit to an exchange can also be margin, and it is not sold at once.\nFirst see where it went, then whether it was actually sold.')
-        },
-        example: bi('教学模拟：DemoChain 上的 DEMO_TX_001，金额 100，确认数 3。\n状态是成功，只说明被打包。\n若收款地址是交易所，读法就是「向交易所转入」，后面才防卖出。', 'Teaching simulation: DEMO_TX_001 on DemoChain, amount 100, 3 confirmations.\nSuccess only means it was included.\nIf the recipient is an exchange, you read it as a deposit to an exchange, and the selling to watch for comes later.'),
-        pitfalls: [
-          bi('只看成功两个字', 'Reading only the word success'),
-          bi('把巨鲸的冷钱包当成自己的钱包', 'Treating the whale’s cold wallet as your own wallet'),
-          bi('同名代币当成同一份资产', 'Treating a same-name token as the same asset')
+      P.evidence({
+        id: '01', title: bi('大额转账：钱真的进了交易所吗？', 'Large transfers and wallet ownership'),
+        scene: bi("看到交易所地址收到 1,000 枚币，能说有大户充值吗？", "An exchange address received 1,000 tokens. Was it a whale deposit?"),
+        one: bi("区块浏览器能看到资产从哪个地址转到哪个地址。要解释这笔钱去了哪里，还要弄清这些地址分别由谁控制。", "An explorer shows transfers between addresses. Interpreting them requires knowing who controls each address."),
+        example: bi("交易所地址收到 1,000 枚币。已确认 700 枚来自平台自有钱包，200 枚来自外部，另外 100 枚来源不明。", "An exchange address receives 1,000 tokens. Its own wallets sent 700, known external addresses sent 200 and 100 are unclassified."),
+        ask: bi("能确认从外部转入的有多少枚？", "How many tokens are confirmed external inflows?"),
+        result: bi("200 枚", "200 tokens"),
+        mistake: bi("300 枚", "300 tokens"),
+        claim: bi("1,000 枚全部来自同一个外部大户", "A single outside whale sent all 1,000"),
+        source: bi("平台公开的钱包清单和标签更新时间", "Disclosed wallets and label dates"),
+        pitfall: bi("把归属不明的地址直接当作外部用户", "Assuming an unknown address is an outside customer"),
+        method: bi("先把同一家平台控制的地址放进一个圈。圈外转进来，平台持有的数量增加。钱从圈内的一个地址转到另一个地址，只是换了存放位置。", "Draw a boundary around addresses controlled by one platform. A transfer in from outside increases the balance inside. Moving coins between two addresses inside only changes storage."),
+        alternate: bi("1,000 枚", "1,000 tokens"),
+        proof: bi("700 枚只是搬了地方，100 枚暂时不能归类。只有 200 枚确认来自外部，实际外部转入量还可能更高。", "700 moved internally and 100 are unresolved. Only 200 are confirmed external, though the true inflow could be higher."),
+        walk: bi("假设平台热钱包有 30 枚币，离线保管的钱包有 70 枚。平台从前者转 20 枚到后者，忽略手续费。现在两个钱包分别有 10 枚和 90 枚，加起来还是 100 枚。只盯着第二个地址，就会误以为有新钱进来了。", "Suppose an exchange has 30 tokens in a hot wallet and 70 offline. Move 20 from the first to the second, ignoring fees. The balances become 10 and 90, still 100 in total. Watching only the receiving wallet would suggest fresh money."),
+        takeaway: bi("网站给地址起的名字叫地址标签。不同网站的标签可能过期或互相冲突。先查平台公开说明和标签日期。归属不清时，把这笔单独列出来，等有证据再归类。", "An address label names a possible owner. Labels can be stale or disagree. Check the platform’s disclosures and label dates. Set uncertain transfers aside until you can classify them."),
+        concept: [
+          bi("两个网站给同一地址标了不同的主人，怎么处理？", "Two services disagree about who owns an address. What should you do?"),
+          bi("暂列为归属不明，核实来源和日期", "Keep it unclassified and verify sources and dates"),
+          bi("按转账金额大的那一方算", "Choose the larger transfer"),
+          bi("直接当成用户充值", "Count it as a customer deposit"),
+          bi("金额无法识别钱包的主人。误认归属会把内部转账算成外部存款。", "Amounts cannot establish ownership. A wrong label can turn an internal transfer into a supposed deposit.")
         ],
-        practice: bi('看到巨鲸警报时，先读是转入交易所，还是转到巨鲸自己的冷钱包。', 'When you see a whale alert, first read whether it is a deposit to an exchange or a move to the whale’s own cold wallet.'),
-        check: {
-          ask: bi('巨鲸向交易所转入很大一笔，还没有成交，后面更常见的是？', 'A whale deposits a large amount to an exchange, and there is no trade yet, what is more common next?'),
-          options: [
-            opt('A', '标题出来，价格通常已经跌完', 'Once the headline is out, price has usually finished dropping'),
-            opt('B', '后面常常才出现卖出，价格偏软', 'Selling often shows up later, and price leans soft'),
-            opt('C', '转入交易所通常是去抄底', 'A deposit to an exchange is usually for buying the dip'),
-            opt('D', '金额大就说明已经卖掉了', 'A large amount means it has already been sold')
-          ],
-          answer: 'B',
-          note: bi('大额转入交易所，后面常常才出现卖出，价格偏软。', 'A large deposit to an exchange is often followed by selling later, and price leans soft.'),
-          miss: bi('大额转入交易所，后面常常才出现卖出，价格偏软。', 'A large deposit to an exchange is often followed by selling later, and price leans soft.')
-        },
-        quizzes: [
-          quiz('同一条警报改成转到巨鲸自己的冷钱包，短线常常怎样？', 'The same alert is changed to a move to the whale’s own cold wallet, what is common in the short term?', [
-            opt('A', '和转入交易所一样，常常偏软', 'The same as an exchange deposit, often soft'),
-            opt('B', '卖压常常更轻，因为币离开了可卖的地方', 'Selling is often lighter, because the coins left the place they can be sold'),
-            opt('C', '冷钱包是你的地址，要先核对私钥', 'The cold wallet is your address, so check the private key first'),
-            opt('D', '一进冷钱包通常就会再转回交易所', 'Once in a cold wallet it usually moves back to an exchange')
-          ], 'B', {
-            A: ['冷钱包和交易所是相反的去向。', 'A cold wallet and an exchange are opposite destinations.'],
-            B: ['币离开交易所，短线可卖的库存常常变少，卖压更轻。', 'Coins leave the exchange, so the inventory that can be sold often shrinks, and near-term selling is lighter.'],
-            C: ['自己的冷钱包是巨鲸的地址，不是你的钱包。', 'His own cold wallet is the whale’s address, not your wallet.'],
-            D: ['进冷钱包不是马上转回交易所的固定走法。', 'Entering a cold wallet is not a fixed path of moving straight back to an exchange.']
-          }),
-          quiz('消息刚出来，交易所还没有这笔成交，价格通常怎样？', 'The post has just appeared, and the exchange has no trade for it yet, what does price usually do?', [
-            opt('A', '还没有成交，价格往往还没动', 'With no trade yet, price often has not moved'),
-            opt('B', '没有成交，价格通常先涨一截', 'With no trade yet, price usually rises a notch first'),
-            opt('C', '没有成交，也通常先大跌一截', 'With no trade, it usually drops a large notch first'),
-            opt('D', '价格不动，就说明后面不会再卖', 'If price does not move, there will be no sale later')
-          ], 'A', {
-            A: ['消息刚出来、还没有成交，价格往往还没动。', 'When the post has just appeared and there is no trade yet, price often has not moved.'],
-            B: ['没有成交不是先涨的理由，价格往往还没动。', 'No trade yet is not a reason for a rise first, and price often has not moved.'],
-            C: ['没有成交时，价格往往还没动，不是先大跌。', 'With no trade yet, price often has not moved, and it does not drop hard first.'],
-            D: ['这一刻不动，不表示后面不会卖。', 'No move in this moment does not mean there will be no sale later.']
-          }),
-          quiz('警报里的链或合约对不上你看的那个币，这个币价通常？', 'The chain or contract in the alert does not match the coin you watch, what does that coin’s price usually do?', [
-            opt('A', '先当成转入交易所，方向偏软', 'Read it first as an exchange deposit, so it leans soft'),
-            opt('B', '同名就会带着这个币一起动', 'The same name carries this coin along with it'),
-            opt('C', '确认多了就会补上这一跌', 'More confirmations fill in this drop'),
-            opt('D', '通常没有影响，因为不是那一份资产', 'Usually no effect, because it is not that asset')
-          ], 'D', {
-            A: ['链都对不上，就还不是你这个币的转入交易所。', 'If the chain does not match, it is not an exchange deposit of the coin you watch.'],
-            B: ['同名可以是另一份合约，不会自动带着这个币动。', 'The same name can be another contract, and it does not automatically carry this coin.'],
-            C: ['确认数只说明又接上了区块，补不齐一份对不上的资产。', 'The confirmation count only means more blocks were added, and it does not turn a mismatched asset into the right one.'],
-            D: ['不是那一条链、那一份合约，你看的价格通常不为它而动。', 'If it is not that chain and that contract, the price you watch usually does not move for it.']
-          })
+        calculationHints: [
+          bi("这笔计算把来源还没查明的部分也算进去了。", "This counts transfers whose source has not been verified."),
+          bi("收款地址收到的每笔钱都来自平台外面吗？", "Did every transfer originate outside the platform?")
         ],
-        study: { kind: 'panel', headers: [bi('字段', 'Field'), bi('模拟值', 'Simulated value')], cells: [[bi('链', 'Chain'), 'DemoChain'], [bi('交易', 'Transaction'), 'DEMO_TX_001'], [bi('区块', 'Block'), '1001'], [bi('金额', 'Amount'), '100 DEMO_BTC'], [bi('确认', 'Confirmations'), '3']], rows: [
-          bi('教学模拟。成功不等于收款人已被你核对。', 'Teaching simulation. Success does not mean you have checked the recipient.')
-        ] }
+        conceptHints: [
+          bi("金额再大也无法证明地址属于谁。", "Transfer size does not establish ownership."),
+          bi("还没查明来源，凭什么确定这是用户充值？", "What establishes a customer deposit if the source is unknown?")
+        ],
+        sourceWhy: bi("先查转出地址是否也属于平台，再看标签是什么时候更新的。过期的标签可能把自家钱包认成外部钱包。", "Check who owns the sending wallet and when the label was updated. An old label can misclassify an internal transfer."),
+        claimWhy: bi("其中 700 枚来自平台自己的钱包。还有 100 枚连来源都没查清，不能全算在一个外部大户头上。", "The platform itself sent 700 coins and the origin of another 100 is unknown. They cannot all be attributed to one outside holder."),
+        sourceChecks: [
+          [bi("只看收款地址余额", "Receiving address balance alone"), bi("余额能告诉你有多少币，单独看它找不到转出方的身份。", "A balance does not identify the sender.")],
+          [bi("只看一张大额转账截图", "A large transfer screenshot"), bi("截图可能只显示地址的一部分，留意标签是从哪儿来的。", "Screenshots may truncate addresses or omit label provenance.")]
+        ],
+        claimChecks: [
+          [bi("有一部分币在平台内部移动", "Some tokens moved internally"), bi("题干已经标出了平台自己的钱包，可以据此检查来源。", "The exercise identifies transfers from the platform’s own wallets.")],
+          [bi("还有一部分地址归属未确认", "Some origins remain unconfirmed"), bi("这句话保留了题里明确写出的未知信息。", "The exercise explicitly leaves a portion unclassified.")]
+        ],
       }),
-      lesson({
+      P.evidence({
         id: '02', title: bi('交易所净流入：进交易所不等于卖掉', 'Exchange netflow: coins in do not mean coins sold'),
-        scene: bi('净流入比平时每天高出一截，后面价格通常怎样？', 'Net inflow is a notch above its usual daily level, what does price usually do next?'),
-        one: bi('币进交易所常常偏空，稳定币进交易所常常偏多。', 'Coins flowing into exchanges often lean bearish, and stablecoins flowing in often lean bullish.'),
-        explain: bi('净流入看外面转进来的比转出去的多多少。\n同一家交易所内部从钱包划到现货，不算新的进出。\n标签不清楚的数量要单独列出，不能塞进净额。\n比平时每天的水平高出一截，才叫明显变大。\n进交易所也不等于已经成交卖出。', 'Net inflow looks at how much more came in from outside than went out.\nA move from wallet to spot inside the same exchange is not a new deposit or withdrawal.\nAmounts with unclear labels are listed on the side, and they are not pushed into the net.\nA notch above the usual daily level is what counts as clearly larger.\nCoins entering an exchange are not the same as coins already sold.'),
-        topic: {
-          title: bi('币和稳定币进出交易所时', 'When coins and stablecoins move in and out of exchanges'),
-          body: bi('比特币这类币净流入明显变大，可卖的库存变多，后面价格常常偏软。\n稳定币净流入明显变大，买盘的弹药变多，后面常常偏多。\n净流出明显变大，币离开交易所，短线卖压常常减轻。\n流出也可能只是转到另一家交易所，卖压只是换了地方。\n标签把外部转账标成内部，净额就会看反。\n大涨途中也可以一边创新高、一边币在净流入，强趋势可以盖过这一条。', 'When net inflow of coins such as bitcoin gets clearly larger, more inventory can be sold, and price is often softer afterward.\nWhen stablecoin net inflow gets clearly larger, there is more ammunition for buying, and it often leans bullish afterward.\nWhen net outflow gets clearly larger, coins leave the exchange, and near-term selling is often lighter.\nAn outflow can also be a move to another exchange, so the selling just changed address.\nIf a label marks an external transfer as internal, you read the net backwards.\nA strong rise can also make new highs while coins are flowing in, and the trend can override this one line.')
-        },
-        example: bi('教学模拟：外部流入 1000，流出 700，内部划转 500 排除，净流入是 +300。\n未知 200 另外放着。\n这 +300 若比平时每天高出一截，才按偏空去读。', 'Teaching simulation: external inflow 1000, outflow 700, internal transfer 500 excluded, net inflow +300.\nUnknown 200 sits on the side.\nIf this +300 is a notch above the usual daily level, then you read it as a soft lean.'),
-        pitfalls: [
-          bi('净流入大说明大家在买', 'A large net inflow means people are buying'),
-          bi('把币的流入和稳定币的流入读成同一个方向', 'Reading coin inflow and stablecoin inflow as the same direction')
+        scene: bi("交易所一天收到 900 枚，净流入也是 900 吗？", "Does receiving 900 units mean net inflow of 900?"),
+        one: bi("看一家交易所今天多留下了多少币，要同时看有多少从外面转进来，又有多少转出去。两者相减叫净流入。", "Netflow measures external inflows minus external outflows over the same period."),
+        example: bi("已确认外部转入 900，转出 640，另有 100 枚在平台两个已知地址间移动。", "Known external inflow 900, outflow 640 and an internal transfer of 100."),
+        ask: bi("按上述口径，净流入多少？", "What is net inflow under this definition?"),
+        result: bi("260 枚", "260 units"),
+        mistake: bi("360 枚", "360 units"),
+        claim: bi("新增余额一定用于卖出", "All new balances will be sold"),
+        source: bi("地址标签来源与统计窗口", "Label provenance and measurement window"),
+        pitfall: bi("把内部调拨计入外部流入", "Include an internal transfer as an inflow"),
+        method: bi("可以把交易所想成有两个仓库的商店。外面送来 50 箱，店里发走 20 箱，另有 10 箱从一号仓挪到二号仓。整家店只多了 30 箱，搬仓的那 10 箱不能再算一次。", "Picture a shop receiving 50 boxes and shipping 20. It also moves 10 boxes between two of its warehouses. The shop gained 30 boxes. The internal move adds nothing."),
+        alternate: bi("1,540 枚", "1,540 units"),
+        proof: bi("900 − 640 = 260。存入后可能用于保管、抵押或交易，流量不透露用途。", "900 − 640 = 260. Custody, collateral and trading are all possible uses."),
+        walk: bi("换成交易所也一样。先选同一种币、同一段时间和同一家交易所。假设一天转入 50 枚、转出 80 枚，50 − 80 ＝ −30。负数表示转出去的更多，也叫净流出 30 枚。", "Choose one asset, time period and exchange. If 50 tokens come in and 80 leave, the result is 50 − 80 = −30. That is a net outflow of 30 tokens."),
+        takeaway: bi("有人转币进去准备卖，有人只是换地方保管，也有人拿它作保证金。链上记录能看到转入，却看不到用户后来有没有在平台里成交。", "A depositor might plan to sell, move custody or use collateral. An on-chain deposit alone cannot show a subsequent exchange trade."),
+        concept: [
+          bi("转入 40 枚，转出 65 枚，应该怎么说？", "40 tokens come in and 65 leave. What happened?"),
+          bi("净流出 25 枚", "Net outflow of 25"),
+          bi("净流入 25 枚", "Net inflow of 25"),
+          bi("平台卖了 105 枚", "The platform sold 105"),
+          bi("40 − 65 ＝ −25。方向由正负号决定，两笔相加也看不出成交量。", "40 − 65 = −25. The sign gives direction. Transfers do not reveal trades.")
         ],
-        practice: bi('先分清流进来的是币还是稳定币，再和它平时每天的水平比。', 'First separate whether what flowed in is coins or stablecoins, then compare it with the usual daily level.'),
-        check: {
-          ask: bi('比特币净流入比平时每天的水平高出一截，后面更常见的是？', 'Bitcoin net inflow is a notch above its usual daily level, what is more common next?'),
-          options: [
-            opt('A', '可卖的币变多，价格常常偏软', 'More coins can be sold, and price is often softer'),
-            opt('B', '和稳定币流入一样，是买盘变多', 'The same as stablecoin inflow, buying ammunition increased'),
-            opt('C', '净流入大说明大家在买，常常偏多', 'A large net inflow means people are buying, so it often leans bullish'),
-            opt('D', '比平时高一截通常没方向', 'A notch above usual usually has no direction')
-          ],
-          answer: 'A',
-          note: bi('币的净流入比平时每天高一截，可卖的库存变多，后面常常偏软。', 'Coin net inflow a notch above the usual daily level means more inventory that can be sold, and it is often softer afterward.'),
-          miss: bi('币的净流入比平时每天高一截，可卖的库存变多，后面常常偏软。', 'Coin net inflow a notch above the usual daily level means more inventory that can be sold, and it is often softer afterward.')
-        },
-        quizzes: [
-          quiz('稳定币净流入比平时每天高出一截，这更像什么？', 'Stablecoin net inflow is a notch above its usual daily level, what is this more like?', [
-            opt('A', '和币流入一样，常常偏空', 'The same as coin inflow, often bearish'),
-            opt('B', '买盘弹药变多，常常偏多', 'More ammunition for buying, often bullish'),
-            opt('C', '高出一截太常见，通常忽略', 'A notch above is too common, so it is usually ignored'),
-            opt('D', '稳定币变多通常没人用，价格不动', 'More stablecoins usually go unused, and price stays put')
-          ], 'B', {
-            A: ['币流入偏空，稳定币流入偏多，方向相反。', 'Coin inflow leans bearish, and stablecoin inflow leans bullish, and the directions are opposite.'],
-            B: ['稳定币净流入明显变大，买盘弹药变多，常常偏多。', 'When stablecoin net inflow gets clearly larger, buying ammunition grows, and it often leans bullish.'],
-            C: ['比平时每天高出一截就叫明显变大，不是忽略。', 'A notch above the usual daily level is what counts as clearly larger, so it is not ignored.'],
-            D: ['进了交易所的稳定币是买盘弹药，不是通常没人用。', 'Stablecoins that entered an exchange are buying ammunition, not usually unused.']
-          }),
-          quiz('币的净流出比平时每天高出一截，短线常常？', 'Coin net outflow is a notch above its usual daily level, what is common in the short term?', [
-            opt('A', '高出一截通常还要再观察一周', 'A notch above usually needs another week of watching'),
-            opt('B', '流出大说明大家在卖，常常偏空', 'A large outflow means people are selling, so it often leans bearish'),
-            opt('C', '和稳定币流出是同一个方向', 'It is the same direction as stablecoin outflow'),
-            opt('D', '卖压常常减轻，但要防只是转到另一家', 'Selling is often lighter, but watch for a move to another exchange')
-          ], 'D', {
-            A: ['比平时高一截就可以读，不用再等一周。', 'A notch above the usual level can be read, and you do not wait another week.'],
-            B: ['流出是库存变少，不是大家正在卖。', 'Outflow is less inventory, not people in the middle of selling.'],
-            C: ['这一问是币的流出，不和稳定币混成一个方向。', 'This question is coin outflow, and it is not mixed into one direction with stablecoins.'],
-            D: ['币离开后短线卖压常常减轻，除非只是换到另一家交易所。', 'After coins leave, near-term selling is often lighter, unless they only moved to another exchange.']
-          }),
-          quiz('大涨中价格创新高，币的净流入也比平时高，该怎么看？', 'During a strong rise price makes a new high, and coin net inflow is also above usual, how should you read it?', [
-            opt('A', '流入一出现，这段涨势通常结束', 'The rise usually ends the moment inflow appears'),
-            opt('B', '创新高说明流入是买盘', 'A new high means the inflow is buying'),
-            opt('C', '流入常常偏空，但强趋势可以盖过', 'Inflow often leans soft, but a strong trend can override it'),
-            opt('D', '比平时高就要把多单先平掉', 'Above usual means you close the longs first')
-          ], 'C', {
-            A: ['强趋势可以在流入很大时还创新高。', 'A strong trend can still make new highs while inflow is large.'],
-            B: ['币进交易所是库存，不是已经买进的成交。', 'Coins entering the exchange are inventory, not a buy that already filled.'],
-            C: ['币的流入常常让价格偏软，这一段的强趋势仍可以盖过它。', 'Coin inflow often leans the price soft, and the strong trend of this stretch can still override it.'],
-            D: ['盖得过的时候不用先平多，盖不过再考虑库存。', 'When the trend overrides it you do not close the longs first, and you weigh the inventory when it does not.']
-          })
+        calculationHints: [
+          bi("试着把平台的两个钱包画在同一个圈里。那 100 枚币跨过圈的边界了吗？", "Draw a boundary around both exchange wallets. Did the 100 tokens cross it?"),
+          bi("你把进出两个方向加在一起了。想一想，转出去的币对平台余额有什么影响？", "You added both directions. How does an outgoing transfer affect the balance?")
         ],
-        study: { kind: 'panel', headers: [bi('项目', 'Item'), bi('数量', 'Amount')], cells: [[bi('外部流入', 'External inflow'), '1000'], [bi('外部流出', 'External outflow'), '700'], [bi('内部划转', 'Internal transfer'), bi('500（排除）', '500 (excluded)')], [bi('净流入', 'Net inflow'), '+300'], [bi('未知', 'Unknown'), '200']], rows: [
-          bi('净流入不是已卖出。', 'Net inflow is not coins already sold.'),
-          bi('外部流入 1000，外部流出 700，净流入 +300。+300 不是已经卖掉 300。', 'External inflow 1000, external outflow 700, net inflow +300. +300 is not 300 already sold.')
-        ] }
+        conceptHints: [
+          bi("差额的大小算对了，再看看进来和出去哪个更多。", "The size of the difference is right. Which direction is larger?"),
+          bi("你把两笔转账相加后当成了卖出量。题里有没有给出实际成交记录？", "You added transfers and treated them as sales. Is there a trade record?")
+        ],
+        sourceWhy: bi("先查哪些地址属于同一家交易所，再确认转入和转出算的是同一段时间，才不会把内部转账或隔天的记录算进来。", "Check which addresses belong to the exchange and use the same time range for both directions. This avoids counting internal moves or transfers from a different day."),
+        claimWhy: bi("币进了交易所，可以先放着，也可以用作抵押。要证明已经卖了，还得有对应的成交记录。", "Coins can sit on the exchange or serve as collateral. A matching trade record would show a sale."),
+        sourceChecks: [
+          [bi("只看一天内最大的转入交易", "Only the largest deposit of the day"), bi("最大的一笔可能很显眼，但其余转入和转出去了哪里？", "What about the other deposits and withdrawals?")],
+          [bi("看平台当天的买卖成交额", "Trading volume on the exchange"), bi("同一批币可以在平台内多次成交。成交额能说明有多少币跨过平台边界吗？", "The same coins can trade many times. Does volume show what crossed the boundary?")]
+        ],
+        claimChecks: [
+          [bi("平台这段时间从外部收到 900 枚", "The platform received 900 tokens from outside"), bi("900 枚是题干直接给出的转入记录，可以查到。要找的是记录里看不出的事。", "The exercise explicitly records this incoming amount.")],
+          [bi("两个自有钱包之间转了 100 枚", "100 tokens moved between exchange wallets"), bi("钱包归属和转账金额都写在题里。这句话只描述币移到了哪里。", "Both the wallet owners and the transfer size are given. This only describes movement.")]
+        ],
       }),
-      lesson({
+      P.evidence({
         id: '03', title: bi('稳定币增发：Mint 不等于买盘', 'Stablecoin minting: a mint is not buying pressure'),
-        scene: bi('看到「Tether 增发 10 亿」，是不是已经有人在买比特币？', 'When you see “Tether minted 1 billion,” is someone already buying bitcoin?'),
-        one: bi('稳定币真的离开金库并进了交易所，风险资产常常更有买盘，只停在金库里或只是换了一条链就没有新钱。', 'When stablecoins really leave the treasury and enter exchanges, risk assets often have more buying, and money that only sits in the treasury or only changes chain is not new money.'),
-        explain: bi('增发是新的稳定币被造出来。\n销毁是被烧掉。\n一条链上的增发，可能只是另一条链烧掉后搬过来。\n全网有没有变多，要把相关的链放在一起看。\n读「增发 10 亿」时，先看这些币有没有离开金库。', 'A mint is new stablecoins being created.\nA burn is stablecoins being destroyed.\nA mint on one chain can just be a move after a burn on another chain.\nTo see whether the whole network increased, put the relevant chains together.\nWhen you read “minted 1 billion,” first see whether those coins left the treasury.'),
-        topic: {
-          title: bi('看到稳定币增发时', 'When you see a stablecoin mint'),
-          body: bi('标题写增发 10 亿，先看币有没有离开金库，再看有没有进交易所。\n离开金库并且进了交易所，后面风险资产常常更有买盘。\n只在一条链上变多、另一条链等量变少，合计常常是零，通常没有额外买盘。\n增发了却一直停在金库里，价格也可以毫无反应。\n所以增发标题不等于已经有人买了比特币。\n稳定币变多、但市场当时在躲风险时，新钱也可以先趴着，币价继续跌。', 'When the headline says 1 billion was minted, first see whether the coins left the treasury, then whether they entered exchanges.\nIf they left the treasury and entered exchanges, risk assets often have more buying afterward.\nMore on one chain and the same amount less on another often sums to zero, and there is usually no extra buying.\nA mint that keeps sitting in the treasury can leave price with no reaction.\nSo a mint headline does not mean someone already bought bitcoin.\nWhen stablecoins increase but the market is hiding from risk, the new money can sit first, and the coin can keep falling.')
-        },
-        example: bi('教学模拟：链 A 增发 1 亿，链 B 烧掉 1 亿，两边抵消。\n这更像搬家，不是新的买盘。\n若 10 亿离开了金库并进了交易所，才更像多了能拿去买的钱。', 'Teaching simulation: chain A mints 100 million and chain B burns 100 million, and the two sides offset.\nThat looks more like a move, not new buying.\nIf 1 billion left the treasury and entered exchanges, it looks more like new money that can be spent.'),
-        pitfalls: [
-          bi('看见增发标题就当成有人在买', 'Treating a mint headline as someone already buying'),
-          bi('不看金库里的币走没走', 'Not checking whether the coins left the treasury')
+        scene: bi("一条链增发，跨链合计一定增加吗？", "Does a mint on one chain increase the combined supply?"),
+        one: bi("Mint 是创建代币，Burn 是销毁代币。看到「增发」消息，先看哪条链增加了多少，再看其他地方有没有减少。", "Minting creates tokens. Burning destroys them. When one chain shows a mint, check whether supply fell elsewhere."),
+        example: bi("同一发行方的两条链上，甲铸造 500 万枚，乙销毁 500 万枚。假定没有其他变动。", "The same issuer mints 5M on A and burns 5M on B, with no other changes."),
+        ask: bi("两条链合计发行量净变化？", "Net change in combined issuance?"),
+        result: bi("0 枚", "Zero"),
+        mistake: bi("增加 500 万枚", "Plus 5M"),
+        claim: bi("有等额新资金买了 BTC", "An equal sum flowed into BTC"),
+        source: bi("发行方金库与各链增减记录", "Treasury and per-chain supply records"),
+        pitfall: bi("把金库铸造直接当成交", "Count a treasury mint as a trade"),
+        method: bi("想象一家店刚印好一批礼券。礼券可能还在仓库，也可能是为了替换另一批作废的旧券。只看到印刷机开动，没法知道有多少顾客拿券来买了东西。", "A shop prints vouchers. They may remain in storage or replace cancelled vouchers. Watching the printer tells you little about purchases."),
+        alternate: bi("减少 500 万枚", "Down 5 million"),
+        proof: bi("两边相抵。合计数量不变也不代表各链流动性分布没有变化。", "The changes offset. Liquidity distribution across chains may still change."),
+        walk: bi("比如同一种稳定币在 A 链新发 100 万枚，同时在 B 链销毁 80 万枚。假设只有这两笔，合起来只增加了 20 万枚。如果新增部分仍留在发行方的钱包里，还要查它什么时候真正进入流通。", "Suppose 1 million tokens are minted on A while 800,000 are burned on B. With no other changes, supply increases by 200,000. If those tokens remain in the issuer’s treasury, check when they actually circulate."),
+        takeaway: bi("查一条增发新闻，可以顺着三步走。先查各链增减，再查发行方把币转到哪里，最后找实际成交记录。中间少一步，都不能直接说有人拿它买了 BTC。", "Check net supply across networks, then transfers from the issuer and finally actual trades. Minting alone does not establish a BTC purchase."),
+        concept: [
+          bi("刚铸造的币还在发行方的钱包里，能确认什么？", "Newly minted tokens remain in the issuer’s treasury. What is known?"),
+          bi("币已创建，后续去向还要查", "They were created. Later use is unknown."),
+          bi("已全部交给用户", "Users received every token"),
+          bi("已全部换成 BTC", "They all bought BTC"),
+          bi("创建、转给用户、拿去成交是三件不同的事。", "Creation, distribution and trading are separate events.")
         ],
-        practice: bi('看到增发 10 亿时，先查这些币在不在金库，再查进没进交易所。', 'When you see a mint of 1 billion, first check whether the coins are still in the treasury, then whether they entered exchanges.'),
-        check: {
-          ask: bi('「Tether 增发 10 亿」，币已经离开金库，正在进交易所，后面更常见的是？', '“Tether minted 1 billion,” the coins have left the treasury, and they are entering exchanges, what is more common next?'),
-          options: [
-            opt('A', '还在标题阶段，价格通常不动', 'It is still only a headline, so price usually does not move'),
-            opt('B', '买盘弹药变多，风险资产常常更有买盘', 'Buying ammunition increased, so risk assets often have more buying'),
-            opt('C', '增发本身通常已经涨完了', 'The mint itself has usually finished the rise'),
-            opt('D', '进交易所是去换成法币，常常偏空', 'Entering exchanges is to swap into fiat, so it often leans bearish')
-          ],
-          answer: 'B',
-          note: bi('离开金库并且进交易所，后面风险资产常常更有买盘。', 'Once they leave the treasury and enter exchanges, risk assets often have more buying afterward.'),
-          miss: bi('离开金库并且进交易所，后面风险资产常常更有买盘。', 'Once they leave the treasury and enter exchanges, risk assets often have more buying afterward.')
-        },
-        quizzes: [
-          quiz('增发的 10 亿还停在金库里，该怎么看？', 'The minted 1 billion is still sitting in the treasury, how should you read it?', [
-            opt('A', '停在金库等于已经买完', 'Sitting in the treasury means the buying is finished'),
-            opt('B', '停在金库也常被当成已经进场', 'Coins still in the treasury are often treated as if they already came in'),
-            opt('C', '金库里的增发通常过一天就进交易所', 'A treasury mint usually enters exchanges after one day'),
-            opt('D', '还没进场，价格可以毫无反应', 'It has not come in yet, so price can show no reaction')
-          ], 'D', {
-            A: ['停着不是已经成交的买单。', 'Sitting there is not a buy that already filled.'],
-            B: ['常被当成已经进场，不代表币已经离开金库。', 'Being treated as already in does not mean the coins have left the treasury.'],
-            C: ['没有过一天就进交易所的固定走法。', 'There is no fixed path of entering exchanges after one day.'],
-            D: ['币没离开金库，价格可以毫无反应。', 'If the coins have not left the treasury, price can show no reaction.']
-          }),
-          quiz('一条链增发 1 亿，另一条链烧掉 1 亿，币价通常？', 'One chain mints 100 million and another burns 100 million, what does the coin price usually do?', [
-            opt('A', '两边抵消，通常没有新的买盘', 'The two sides offset, so there is usually no new buying'),
-            opt('B', '烧掉的那条链会单独把币价打下去', 'The burning chain pushes the coin price down on its own'),
-            opt('C', '两边金额一样，通常就是新的买盘', 'Matching amounts are usually new buying'),
-            opt('D', '增发的那条链会单独把币价拉起来', 'The minting chain lifts the coin price on its own')
-          ], 'A', {
-            A: ['两边抵消，通常没有额外的买盘。', 'The two sides offset, so there is usually no extra buying.'],
-            B: ['对等的销毁更像搬家，不是单独的卖出。', 'A matching burn looks more like a move, not a sale on its own.'],
-            C: ['金额一样仍可能只是换链，不是新钱。', 'Matching amounts can still be only a chain change, not new money.'],
-            D: ['单链增发看不到另一条链的销毁，不能单独当买盘。', 'A mint on one chain does not show the burn on the other, so it cannot stand alone as buying.']
-          }),
-          quiz('稳定币在变多，市场当时却在躲风险，常怎么走？', 'Stablecoins are increasing, but the market is hiding from risk, what often happens?', [
-            opt('A', '躲风险时稳定币流入常常先推涨', 'While hiding from risk, stablecoin inflow often pushes price up first'),
-            opt('B', '一躲风险，增发通常会马上被买成比特币', 'Once people hide from risk, the mint is usually bought into bitcoin at once'),
-            opt('C', '新钱可以先趴着，币价仍可能继续跌', 'The new money can sit first, and the coin can keep falling'),
-            opt('D', '新钱出来就说明风险已经过去', 'New money coming out means the risk has already passed')
-          ], 'C', {
-            A: ['躲风险时常常不是先推涨。', 'While hiding from risk, it often does not push price up first.'],
-            B: ['躲风险时新钱常常不出来买，不是马上换成比特币。', 'While hiding from risk, the new money often stays unspent, and it is not swapped into bitcoin at once.'],
-            C: ['新钱先趴着，币价仍可以继续跌。', 'The new money sits first, and the coin can still keep falling.'],
-            D: ['钱还趴着，不能说风险已经过去。', 'If the money is still sitting, you cannot say the risk has already passed.']
-          })
+        calculationHints: [
+          bi("你算了甲链新增的部分，乙链同时发生了什么？", "You counted creation on chain A. What happened on chain B?"),
+          bi("只减去了销毁量，还漏了另一条链的变化。", "You counted the burn but missed the change on the other chain.")
         ],
-        study: { kind: 'panel', headers: [bi('链', 'Chain'), bi('变化', 'Change')], cells: [['A', bi('mint 1 亿', 'mint 100 million')], ['B', bi('burn 1 亿', 'burn 100 million')], [bi('合计', 'Total'), '0']], rows: [
-          bi('金额相同不等于已经证明是桥。也不是 BTC 买盘。', 'The same amount is not proof of a bridge. It is also not BTC buying.')
-        ] }
+        conceptHints: [
+          bi("从发行方的钱包到用户手里，还需要哪一笔记录？", "What record would show a transfer from the issuer to users?"),
+          bi("要说已经买了 BTC，还得有对应的交易证据。", "What trading evidence would establish a BTC purchase?")
+        ],
+        sourceWhy: bi("把同一发行方在各条链上的铸造和销毁记录放在一起看，再查新币还在不在金库里。", "Compare the same issuer’s mints and burns across chains. Then check whether the new tokens are still in the treasury."),
+        claimWhy: bi("两条链上只有铸造和销毁记录，没看到谁拿这些币去买 BTC，也没有买入金额。", "The records show minting and burning. They show neither a BTC buyer nor a purchase amount."),
+        sourceChecks: [
+          [bi("只看甲链的增发通知", "Only the mint notification on chain A"), bi("单看甲链，会漏掉同一时间其他链上的变化。", "That omits changes on other networks during the same period.")],
+          [bi("看稳定币当天的市场价格", "The stablecoin’s market price"), bi("价格和枚数是不同单位。价格图不记录销毁数量。", "Price and token counts are different units. A chart omits burns.")]
+        ],
+        claimChecks: [
+          [bi("甲链创建了 500 万枚", "Chain A minted five million tokens"), bi("这是甲链的直接记录。再看哪些说法延伸到了资金用途。", "This is a recorded event on chain A.")],
+          [bi("乙链同时销毁了 500 万枚", "Chain B burned five million tokens"), bi("题干给出了乙链减少的数量，核对销毁记录即可。", "The burn amount is part of the stated supply change.")]
+        ],
       }),
-      lesson({
+      P.evidence({
         id: '04', title: bi('TVL 与巨鲸：估值涨不等于流入', 'TVL and large holders: a higher valuation is not an inflow'),
-        scene: bi('锁仓金额涨了一截，是不是就有新钱进来？', 'Locked value rose a notch, did new money come in?'),
-        one: bi('锁仓金额变大，要先分清是币价抬上去的，还是真的有新钱锁进来。', 'When locked value gets larger, first separate a lift from the coin price from new money actually locked in.'),
-        explain: bi('锁仓金额会跟着币价和锁着的数量一起变。\n数量不变、币价涨了，金额也会变大。\n数量也增加，才更像有新钱锁进来。\n活跃地址不是使用的人数。\n巨鲸转账要看从哪到哪，不能直接写成卖出。', 'Locked value moves with both the coin price and the quantity locked.\nIf the quantity is unchanged and the coin price rises, the value still gets larger.\nWhen the quantity rises too, it looks more like new money locked in.\nActive addresses are not the number of people using it.\nA large-holder transfer has to be read by where it came from and where it went, and it cannot be written down as a sale straight away.'),
-        topic: {
-          title: bi('锁仓金额变了，先看数量还是价格', 'When locked value changes, look at quantity or price first'),
-          body: bi('数量没变、只是币价把金额抬高，这段上涨常常更脆，因为没有新钱。\n数量和金额一起增加，才更像有新钱，趋势常常更稳。\n金额掉了、数量差不多，多半是币价掉下来，不一定是大家在撤资。\n只看金额的涨跌，会把币价和资金流混在一起。\n活跃地址变多，也不能当成使用的人变多。\n先把数量和价格拆开，再决定这段是新钱还是计价。', 'If the quantity is unchanged and only the coin price lifts the value, the rise is often more fragile, because there is no new money.\nWhen quantity and value rise together, it looks more like new money, and the trend is often steadier.\nIf the value falls and the quantity is about the same, it is mostly the coin price falling, not necessarily everyone pulling money out.\nWatching only the rise and fall of the value mixes the coin price with the flow of money.\nMore active addresses also cannot be read as more people using it.\nSplit quantity from price first, then decide whether this stretch is new money or just a valuation.')
-        },
-        example: bi('教学模拟：100 枚，价格 2000，锁仓金额 200000。\n价格到 2500，数量仍是 100，金额 250000。\n这是涨了 25%，数量没有变。', 'Teaching simulation: 100 units, price 2000, locked value 200000.\nAt a price of 2500 the quantity is still 100, and the value is 250000.\nThat is a rise of 25%, and the quantity did not change.'),
-        pitfalls: [
-          bi('把锁仓金额上涨都当成新钱', 'Treating every rise in locked value as new money'),
-          bi('把活跃地址变多当成使用的人变多', 'Treating more active addresses as more people using it')
+        scene: bi("TVL 变大，怎么拆出价格因素？", "How much of a TVL increase came from price?"),
+        one: bi("TVL 是按某套规则统计的锁仓总价值。把池子里的每种币按当时的价格换算成美元，再加在一起，就能理解这个数字怎么来。", "Total value locked (TVL) values assets under a set of counting rules. Multiply each balance by its price and sum the dollar amounts."),
+        example: bi("前后两次查看，池里都是 100 枚币。每枚从 2 美元涨到 3 美元。", "At both observations the pool holds 100 tokens. The price rises from $2 to $3."),
+        ask: bi("估值增加了多少？", "How much did the valuation increase?"),
+        result: bi("100 美元", "100 dollars"),
+        mistake: bi("新增 100 枚资产", "100 new units"),
+        claim: bi("用户净存入了 100 美元", "Users deposited 100 net dollars"),
+        source: bi("逐资产数量和同时间的价格", "Per-asset quantities and matched prices"),
+        pitfall: bi("看到 TVL 多了 100 美元，先别写「有人存了 100 美元」。如果币的数量没变，涨价就能让总值变高。想知道有没有大户存钱，再去看那段时间的存取记录。只看期初和期末余额，还可能漏掉中途存入又取出的那一笔。", "A $100 gain in TVL can come from higher prices alone. To check for large deposits, look up transfers during that period. Opening and closing balances can hide a deposit that was withdrawn again before the end."),
+        method: bi("想象一只盒子装了 10 枚币，每枚 2 美元，盒子值 20 美元。第二天币涨到 3 美元，盒子就值 30 美元。没人往里多放一枚，显示的价值也涨了 50%。", "A box contains 10 tokens worth $2 each. At $3 each the same box is worth $30 instead of $20. That is a 50% gain without a deposit."),
+        alternate: bi("300 美元", "300 dollars"),
+        proof: bi("100 × (3 − 2) = 100 美元。两次快照的数量相同，中间依然可能发生存取。", "100 × (3 − 2) = 100 dollars. Equal endpoint balances can conceal intermediate activity."),
+        walk: bi("如果第二天还多存了 2 枚呢？先按新价格给原来的 10 枚估值，得到 30 美元。多出的 2 枚按新价格值 6 美元。总价值增加的 16 美元里，10 美元来自涨价，6 美元来自数量增加。", "Suppose two more tokens were deposited as well. The original ten are now worth $30. The extra two add $6 at the new price. Of the $16 gain, $10 comes from price and $6 from quantity at that price."),
+        takeaway: bi("看到「巨鲸入场」的标题，还要找大额地址实际存入和取出的记录。大额地址可能替很多用户保管资产。比较不同网站前，先查它们有没有重复计算同一笔资产。", "A headline about a whale needs actual deposits and withdrawals. A large address may hold funds for many customers. Check how providers handle double counting."),
+        concept: [
+          bi("10 枚币从每枚 2 美元涨到 3 美元，期间没有存取。增加的 10 美元来自哪里？", "Ten tokens rise from $2 to $3 with no transfers. What explains the $10 increase?"),
+          bi("原有资产涨价", "A higher valuation"),
+          bi("有大户新存了钱", "A whale deposit"),
+          bi("平台收到手续费", "A platform fee"),
+          bi("币的数量一直是 10 枚。每枚涨了 1 美元，总值就多了 10 美元。", "Each of the ten tokens rose by $1.")
         ],
-        practice: bi('锁仓金额变动时，先看锁着的数量有没有一起变。', 'When locked value moves, first see whether the locked quantity moved with it.'),
-        check: {
-          ask: bi('锁仓金额涨了一截，锁着的数量没变，这段上涨该怎么看？', 'Locked value rose a notch, and the locked quantity did not change, how should you read this rise?'),
-          options: [
-            opt('A', '先看活跃地址，金额可以后看', 'Watch active addresses first, and the value can wait'),
-            opt('B', '金额涨了就是有人在锁，趋势通常更稳', 'A higher value means people are locking, so the trend is usually steadier'),
-            opt('C', '数量没变说明统计坏了，通常别用', 'Unchanged quantity means the count is broken, so usually do not use it'),
-            opt('D', '多半是币价抬的，没有新钱，常常更脆', 'Mostly the coin price lifting it, no new money, often more fragile')
-          ],
-          answer: 'D',
-          note: bi('数量不变、只是币价抬高金额，这段上涨常常更脆。', 'Unchanged quantity with only the coin price lifting the value means this rise is often more fragile.'),
-          miss: bi('数量不变、只是币价抬高金额，这段上涨常常更脆。', 'Unchanged quantity with only the coin price lifting the value means this rise is often more fragile.')
-        },
-        quizzes: [
-          quiz('数量和金额一起升，和只是价格抬上去相比，通常怎样？', 'Quantity and value rise together, compared with price alone lifting it, what is it usually like?', [
-            opt('A', '两种都是新钱，读法一样', 'Both are new money, so the read is the same'),
-            opt('B', '数量一起升常常更脆，因为锁得更多', 'Quantity rising with it is often more fragile, because more is locked'),
-            opt('C', '更像有新钱，趋势常常更稳', 'More like new money, and the trend is often steadier'),
-            opt('D', '金额不该跟数量一起看', 'Value should not be read together with quantity')
-          ], 'C', {
-            A: ['只是价格抬上去没有新钱，两种读法不一样。', 'Price alone lifting it is not new money, so the two reads are different.'],
-            B: ['数量一起增加更像新钱，不是更脆。', 'Quantity rising with it looks more like new money, not more fragile.'],
-            C: ['数量和金额一起升，更像有新钱，趋势常常更稳。', 'When quantity and value rise together, it looks more like new money, and the trend is often steadier.'],
-            D: ['要拆开看，不是不要一起看。', 'You split them apart, and you do not refuse to look at them together.']
-          }),
-          quiz('锁仓金额掉了，数量差不多，币价也在跌，更常见的读法是？', 'Locked value fell, the quantity is about the same, and the coin price is falling too, what is the more common read?', [
-            opt('A', '多半是币价掉下来，不一定是大家在撤资', 'Mostly the coin price falling, not necessarily everyone pulling money out'),
-            opt('B', '金额一掉通常就是资金在逃', 'A falling value usually means money is fleeing'),
-            opt('C', '数量没变，金额不该掉，数据通常错了', 'If quantity is unchanged the value should not fall, so the data is usually wrong'),
-            opt('D', '先看活跃地址少没少，金额是附带的', 'First see whether active addresses fell, and the value is secondary')
-          ], 'A', {
-            A: ['数量差不多、币价在跌，金额掉下来多半是计价，不一定是撤资。', 'With quantity about the same and the coin price falling, a lower value is mostly valuation, not necessarily withdrawals.'],
-            B: ['没有新钱离开的证据时，不能把金额下跌读成资金在逃。', 'Without evidence that money left, a lower value cannot be read as money fleeing.'],
-            C: ['币价跌了，金额可以在数量不变时一起掉。', 'When the coin price falls, the value can fall with it while quantity stays unchanged.'],
-            D: ['这一问先拆价格和数量，活跃地址不是第一步。', 'This question splits price from quantity first, and active addresses are not the first step.']
-          }),
-          quiz('巨鲸从自己的冷钱包转到自己的另一个地址，金额很大，该怎么读？', 'A large holder moves coins from one of their own cold wallets to another address of their own, and the amount is large, how do you read it?', [
-            opt('A', '金额大就通常是在出货', 'A large amount is usually distribution'),
-            opt('B', '从哪到哪都是自己的，不能写成卖出', 'Both ends are their own, so it cannot be written as a sale'),
-            opt('C', '冷钱包一动，通常马上进交易所', 'Once a cold wallet moves, it usually enters an exchange at once'),
-            opt('D', '地址变了，活跃地址变多就是人变多', 'The address changed, so more active addresses means more people')
-          ], 'B', {
-            A: ['金额大不是出货，出货要看到交易所或成交。', 'A large amount is not distribution, and distribution shows up at an exchange or in a trade.'],
-            B: ['巨鲸转账要看从哪到哪，自己转给自己不能写成卖出。', 'A large-holder transfer is read by where it came from and where it went, and a move to their own address cannot be written as a sale.'],
-            C: ['冷钱包转到自己的地址，不是马上进交易所。', 'A move from a cold wallet to their own address is not an immediate deposit to an exchange.'],
-            D: ['一个控制者换地址，不是使用的人变多。', 'One controller changing addresses is not more people using it.']
-          })
+        calculationHints: [
+          bi("看清单位。题目问的是美元价值，选项说的是币的枚数。", "Check the units. The question asks about dollars, but the option counts tokens."),
+          bi("你算出了后一次的总价值。再想想「增加了多少」要和哪个数比较。", "You found the ending value. Which earlier value should you compare it with?")
         ],
-        study: { kind: 'panel', headers: [bi('数量', 'Quantity'), bi('价格', 'Price'), 'TVL'], cells: [['100', '2000', '200000'], ['100', '2500', '250000'], ['110', '2500', '275000']], rows: [
-          bi('第二行涨 25%，数量没变。', 'The second row is up 25% with unchanged quantity.')
-        ] }
+        conceptHints: [
+          bi("先看看例子里有没有人往池子放入新的币。", "Did the example include a new deposit?"),
+          bi("题里给了数量和单价，哪里记录了手续费？", "The example gives balances and prices. Where are fees recorded?")
+        ],
+        sourceWhy: bi("把两次的币数和当时的单价分别列出来，就能看出总值变化有多少来自涨价。", "List the coin count and price at each observation to isolate the effect of price changes."),
+        claimWhy: bi("池里前后都是 100 枚币，每枚贵了 1 美元，已经能解释多出来的 100 美元。要查存款还得看转账。", "The same 100 coins gained $1 each. That alone explains the extra $100. Check transfers for any deposits."),
+        sourceChecks: [
+          [bi("只看美元总值曲线", "Only the dollar value chart"), bi("同一个总值可以由不同数量和单价组成。", "Different combinations of prices and balances can give the same total.")],
+          [bi("只看最大地址的转入记录", "Only the largest wallet’s deposit"), bi("单笔转入遗漏了其他人的存取，也解释不了单价变化。", "One deposit omits other activity and price changes.")]
+        ],
+        claimChecks: [
+          [bi("两次查看时池里都是 100 枚", "Both snapshots showed 100 tokens"), bi("题目写明了两个时点的余额，能直接对照。", "The two observed balances are explicitly stated.")],
+          [bi("每枚币的价格上涨了 1 美元", "The price per token rose by one dollar"), bi("比较两次单价就能算出差额，注意它的单位。", "The price change follows from the two unit prices.")]
+        ],
       })
     ]
   };

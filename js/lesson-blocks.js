@@ -531,10 +531,11 @@
       best = key;
       at = i;
     });
-    if (!best) return esc(title);
+    if (!best) return esc(title).replace(/领投|交易所|流动性|手续费|助记词|私钥|钱包|参与|转账|网络|安全/g, '<span class="word-unit">$&</span>');
     var before = title.slice(0, at);
     var after = title.slice(at + best.length);
     var em = '<em>' + esc(best) + '</em>';
+    if (title.length <= 12 || /^[A-Za-z]/.test(title)) return esc(before) + em + esc(after);
     var prev = at > 0 ? title.charAt(at - 1) : '';
     var joined = /[\u3400-\u9FFF\uF900-\uFAFF]/.test(prev) || /[A-Za-z0-9]/.test(prev);
     if (joined) return esc(before) + em + esc(after);
@@ -650,6 +651,13 @@
       '<div class="satellite s4">' + icon('cube') + '</div>';
   }
 
+  // Reuse the matching home planet as a purely decorative night-mode badge.
+  function journeyLabel(label, index) {
+    var image = Number.isInteger(index) && index >= 0 && index <= 6
+      ? '<span class="journey-orb" aria-hidden="true" style="background-image:url(assets/planets/night/orb' + index + '.webp)"></span>' : '';
+    return '<div class="sidebar-label">' + image + label + '</div>';
+  }
+
   function mode() {
     try { return localStorage.getItem('w3nv-lb-mode') === 'day' ? 'day' : 'night'; } catch (e) { return 'night'; }
   }
@@ -742,15 +750,19 @@
     answers.className = 'answers';
     answers.setAttribute('role', 'group');
     var feedback = quiz.querySelector('.feedback');
-    quiz.querySelectorAll('.option').forEach(function (btn) {
+    if (feedback) feedback.setAttribute('role', 'status');
+    // Shuffle the nodes once per render. Correctness and feedback stay on the node.
+    var choices = Array.from(quiz.querySelectorAll('.option'));
+    for (var i = choices.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var temp = choices[i]; choices[i] = choices[j]; choices[j] = temp;
+    }
+    choices.forEach(function (btn, index) {
       btn.classList.add('answer');
-      var letter = (btn.getAttribute('data-answer') || '').toUpperCase();
-      var raw = (btn.textContent || '').trim();
-      if (letter && raw.indexOf(letter + '.') !== 0 && raw.indexOf(letter + ' ') !== 0 && !btn.querySelector('span')) {
-        var mark = document.createElement('span');
-        mark.textContent = letter;
-        btn.insertBefore(mark, btn.firstChild);
-      }
+      btn.textContent = btn.textContent.trim().replace(/^[A-D][.．]\s*/, '');
+      var mark = document.createElement('span');
+      mark.textContent = 'ABCD'[index];
+      btn.insertBefore(mark, btn.firstChild);
       answers.appendChild(btn);
     });
     if (feedback) quiz.insertBefore(answers, feedback);
@@ -789,21 +801,18 @@
     var proseLead = built.prose || null;
     var afterNodes = built.after || null;
     var day = mode() === 'day';
-    var artType = artForTitle(ctx.title) || ['planet', 'chain', 'wallet'][ctx.index % 3];
+    var artType = artForTitle(ctx.title);
     var lessonNo = ('0' + (ctx.pos + 1)).slice(-2);
     var sectionKind = 'intro';
     cards.forEach(function (card) { if (card.kind === 'diagram') sectionKind = 'diagram'; });
-    var headlineHtml = '';
     var sectionHeading = label(sectionKind, lang);
     var sectionCaption = pack.caption;
     var crumbText = ctx.title || '';
     var shownMinutes = pack.minutes(minutesOf(src.textContent, lang));
-    var tipLabel = label('risk', lang);
+    var tipLabel = lang === 'en' ? 'A note from the site owner' : '站长提醒';
     if (packDemo) {
-      headlineHtml = packDemo.headline || '';
       sectionHeading = packDemo.diagram || sectionHeading;
       sectionCaption = packDemo.caption || sectionCaption;
-      crumbText = packDemo.crumb || crumbText;
       if (packDemo.time) shownMinutes = pack.minutes(packDemo.time);
       if (packDemo.art) artType = packDemo.art;
       tipLabel = packDemo.tipLabel || tipLabel;
@@ -838,39 +847,27 @@
     main.innerHTML =
       '<div class="lb-root lesson-blocks"' + (day ? ' data-mode="day"' : '') + '>' +
       SPRITE +
-      '<header class="topbar"><a class="brand" href="#/">' + icon('compass', 'brand-icon') +
-      '<div><strong>' + esc(ctx.brand || 'Web3 新手村') + '</strong><small>A LITTLE STEP INTO WEB3</small></div></a>' +
-      '<nav class="topnav" aria-label="' + esc(pack.nav) + '">' +
-      '<a href="#/">' + esc(pack.universe) + '</a>' +
-      '<a class="active" href="#/c/01/0">' + esc(pack.learn) + '</a>' +
-      '<a href="#/lab">' + esc(pack.lab) + '</a></nav>' +
-      '<div class="top-right"><div class="lb-lang" role="group" aria-label="语言">' +
-      '<button type="button" id="lb-lang-zh" aria-pressed="' + (lang === 'zh' ? 'true' : 'false') + '">中</button>' +
-      '<button type="button" id="lb-lang-en" aria-pressed="' + (lang === 'en' ? 'true' : 'false') + '">EN</button></div>' +
-      '<button type="button" class="theme-switch" id="lb-mode"></button>' +
-      '<span class="avatar" aria-hidden="true">M</span>' +
-      '<button type="button" class="mobilebar" id="lb-menu-button" aria-expanded="false" aria-controls="lb-sidebar">' + icon('menu') + esc(pack.menu) + '</button></div></header>' +
       '<div class="mobile-progress" aria-hidden="true"><span id="lb-mobile-progress" style="width:' + pct + '%"></span></div>' +
       '<div class="scrim" id="lb-scrim"></div>' +
       '<div class="shell"><aside class="sidebar" id="lb-sidebar" aria-label="' + esc(pack.lessons) + '">' +
       '<a class="back-home" href="#/">' + icon('grid') + esc(pack.back) + '</a>' +
-      '<div class="sidebar-label">' + esc(pack.journey) + '</div>' +
+      journeyLabel(esc(pack.journey), ctx.planetIndex) +
       '<div class="course-heading">' + esc(ctx.planetName || '') + '</div>' +
       '<div class="course-sub">' + esc(ctx.planetSub || '') + '</div>' +
       '<div class="progress-line"><span id="lb-progress" style="width:' + pct + '%"></span></div>' +
       '<div class="progress-caption"><span id="lb-progress-text">' + esc(pack.progress(passedN, ctx.total)) + '</span><span id="lb-progress-percent">' + pct + '%</span></div>' +
-      '<div class="chapter"><span>' + esc(ctx.chapterId || '01') + '</span>' + esc(ctx.chapterTitle || '') + '</div>' +
+      '<div class="chapter"><span>' + esc(ctx.chapterNumber || ctx.chapterId || '01') + '</span>' + esc(ctx.chapterTitle || '') + '</div>' +
       '<ol class="lesson-list">' + rows + '</ol>' +
       '<div class="sidebar-bottom"><div class="sidebar-note"><p>' + esc(ctx.tip || '') + '</p></div></div></aside>' +
       '<main class="content-wrap"><div class="content reading" id="reader-prose">' +
-      '<div class="breadcrumb"><a href="#/">' + esc(pack.universe) + '</a><i>/</i><span>' + esc(ctx.planetName || '') + '</span><i>/</i><span>' + esc(crumbText) + '</span></div>' +
-      '<div class="lesson-meta"><span class="eyebrow">' + esc(pack.eyebrow(lessonNo, ctx.chapterId)) + '</span><span class="duration">' + icon('clock') + '<span>' + esc(shownMinutes) + '</span></span></div>' +
-      '<section class="hero" aria-labelledby="lb-title"><div class="hero-copy"><h1 id="lb-title">' + (headlineHtml || headline(ctx.title || '', esc)) + '</h1>' +
+      lessonTools(pack, esc) + '<div class="breadcrumb"><a href="#/">' + esc(pack.universe) + '</a><i>/</i><span>' + esc(ctx.planetName || '') + '</span><i>/</i><span>' + esc(crumbText) + '</span></div>' +
+      '<div class="lesson-meta"><span class="eyebrow">' + esc(pack.eyebrow(lessonNo, ctx.chapterNumber || ctx.chapterId)) + '</span><span class="duration">' + icon('clock') + '<span>' + esc(shownMinutes) + '</span></span></div>' +
+      '<section class="hero" aria-labelledby="lb-title"><div class="hero-copy"><h1 id="lb-title">' + headline(ctx.title || '', esc) + '</h1>' +
       '<p>' + clauseHtml(lead ? lead.textContent : '', esc) + '</p>' +
       '<div class="hero-tools"><button type="button" class="pill" id="listen-toggle" aria-pressed="false">' + icon('sound') + '<span>' + esc(listen) + '</span></button>' +
       '<span class="listen-live" id="listen-live" hidden><button type="button" class="pill" id="listen-stop">' + esc(ctx.stopLabel || '停止') + '</button></span>' +
       '<button type="button" class="pill" id="lb-save" aria-pressed="' + (savedOn ? 'true' : 'false') + '">' + icon('bookmark') + '<span>' + esc(savedOn ? pack.saved : pack.save) + '</span></button></div></div>' +
-      '<div class="hero-art" aria-hidden="true">' + art(artType, lang) + '</div></section>' +
+      '<div class="hero-art" aria-hidden="true">' + (artType ? art(artType, lang) : window.LessonArt.draw(ctx.chapterId,ctx.index,false)) + '</div></section>' +
       (plainIntro ? '<section class="section lb-plain" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div><div class="lb-prose course-reader" id="lb-prose"></div></section>' : (cards.length ? '<section class="section" aria-labelledby="lb-section"><div class="section-heading"><span class="marker"></span><h2 id="lb-section">' + esc(sectionHeading) + '</h2></div>' + (proseLead ? '<div class="lb-prose course-reader" id="lb-prose"></div>' : '') + '<p class="section-caption">' + clauseHtml(sectionCaption, esc) + '</p><div class="role-tabs" id="lb-tabs" role="tablist" style="--tab-count:' + Math.max(1, Math.min(4, cards.length)) + '"></div><div id="lb-panels"></div>' + (afterNodes && afterNodes.length ? '<div class="lb-prose course-reader" id="lb-after"></div>' : '') + '</section>' : '')) +
       (tip ? '<aside class="takeaway" id="lb-takeaway">' + icon('bulb', 'takeaway-icon') + '<div><b>' + esc(tipLabel) + '</b><div id="lb-takeaway-body"></div></div></aside>' : '') +
       '<div id="lb-quiz-slot"></div>' +
@@ -991,6 +988,25 @@
       root.querySelector('#lb-quiz-slot').appendChild(quiz);
     }
 
+    bindTools(root, ctx);
+    var save = root.querySelector('#lb-save');
+    if (save) save.addEventListener('click', function () {
+      var list = readBooks();
+      var key = bookKey(ctx.index, ctx.chapterId);
+      var at = list.indexOf(key);
+      if (at >= 0) list.splice(at, 1);
+      else list.push(key);
+      try { localStorage.setItem('w3nv-lb-bookmarks', JSON.stringify(list)); } catch (e) {}
+      paintSave(root);
+    });
+    sync();
+  }
+
+  function lessonTools(pack, esc) {
+    return '<div class="lesson-tools"><button type="button" class="mobilebar" id="lb-menu-button" aria-expanded="false" aria-controls="lb-sidebar">' +
+      icon('menu') + esc(pack.menu) + '</button><button type="button" class="theme-switch" id="lb-mode"></button></div>';
+  }
+  function bindTools(root, ctx) {
     function menu(open) {
       var side = root.querySelector('#lb-sidebar');
       var scrim = root.querySelector('#lb-scrim');
@@ -1003,7 +1019,7 @@
     if (menuBtn) menuBtn.addEventListener('click', function () { menu(!root.querySelector('#lb-sidebar').classList.contains('open')); });
     var scrim = root.querySelector('#lb-scrim');
     if (scrim) scrim.addEventListener('click', function () { menu(false); });
-    root.querySelectorAll('.lesson-link').forEach(function (btn) {
+    root.querySelectorAll('button.lesson-link').forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (btn.disabled) return;
         menu(false);
@@ -1018,28 +1034,77 @@
       try { localStorage.setItem('w3nv-lb-mode', next); } catch (e) {}
       paintTheme(root);
     });
-    function clickLang(id) {
-      var real = document.getElementById(id);
-      if (real) real.click();
-    }
-    var zh = root.querySelector('#lb-lang-zh');
-    var en = root.querySelector('#lb-lang-en');
-    if (zh) zh.addEventListener('click', function () { clickLang('lang-zh'); });
-    if (en) en.addEventListener('click', function () { clickLang('lang-en'); });
-    var save = root.querySelector('#lb-save');
-    if (save) save.addEventListener('click', function () {
-      var list = readBooks();
-      var key = bookKey(ctx.index, ctx.chapterId);
-      var at = list.indexOf(key);
-      if (at >= 0) list.splice(at, 1);
-      else list.push(key);
-      try { localStorage.setItem('w3nv-lb-bookmarks', JSON.stringify(list)); } catch (e) {}
-      paintSave(root);
+    root.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        menu(false);
+        menuBtn.focus();
+      }
     });
-    sync();
+  }
+
+  // Text and table lessons use the same chapter list and typography as the basic courses.
+  function advancedReader(main, api, chapter, chapterId, lesson) {
+    var pack = uiPack(api.lang);
+    var en = api.lang === 'en';
+    var title = function(item) { return api.esc(item.title[api.lang] || item.title.zh); };
+    var items = chapter.lessons.filter(function(l){ return l.status === 'live'; });
+    var links = items.map(function(l) {
+      var active = lesson.id === l.id;
+      return '<li><a class="lesson-link' + (active ? ' active' : '') + '" href="#/star/' + chapterId + '/' + l.id +
+        '" data-star-item="' + l.id + '"' + (active ? ' aria-current="step"' : '') + '><span class="node"></span><span>' +
+        title(l) + '</span></a></li>';
+    }).join('');
+    var root = main.querySelector('.star-page');
+    var article = root.querySelector('.star-lesson');
+    var crumb = root.querySelector('.star-crumb');
+    document.body.classList.add('is-lb');
+    root.className = 'lb-root lesson-blocks star-reader';
+    root._lb = {pack:pack};
+    if (mode() === 'day') root.setAttribute('data-mode','day');
+    var art = window.LessonArt.draw(chapterId,Number(lesson.id)-1,true);
+    root.innerHTML = SPRITE + '<div class="scrim" id="lb-scrim"></div><div class="shell"><aside class="sidebar" id="lb-sidebar" aria-label="' +
+      api.esc(pack.lessons) + '"><a class="back-home" href="#/star">' + icon('grid') + api.t('atlas.advanced.name') +
+      '</a>' + journeyLabel(api.esc(pack.journey), 6) + '<div class="course-heading">' + api.t('atlas.advanced.name') +
+      '</div><div class="progress-line"><span></span></div><div class="progress-caption"></div><div class="chapter"><span>' +
+      window.CourseOrder.advanced(chapterId) + '</span>' + title(chapter) + '</div><ol class="lesson-list">' + links +
+      '</ol></aside><div class="content-wrap"><div class="content course-reader">' + lessonTools(pack, api.esc) + '</div></div></div>';
+    crumb.className='breadcrumb';
+    root.querySelector('.content').append(crumb,article);
+    var hero = document.createElement('div');
+    hero.className = 'reader-intro';
+    var heading = document.createElement('h1');
+    var headingText = article.querySelector('h1').textContent;
+    heading.innerHTML = api.esc(headingText).replace(/：(?=.{5})/,'：<wbr>').replace(/进交易所|未平仓量|净流入|不等于|放量|换算|背离|市场|价格|买盘|流动性|使用者|项目|机构|交易|成交|解锁|日历|验证|风险|上涨|存入/g,'<span class="word-unit">$&</span>');
+    article.querySelector('h1').replaceWith(hero);
+    hero.innerHTML = '<div></div><div aria-hidden="true">' + art + '</div>';
+    hero.firstChild.append(heading,article.querySelector('.star-one'));
+    var listen = article.querySelector('.listen-bar');
+    if (listen) hero.firstChild.append(listen);
+    var scene = article.querySelector('.star-scene');
+    scene.querySelector('img').remove();
+    var definition=article.querySelector('.star-prose');
+    definition.querySelector('h3').textContent = scene.querySelector('h3').textContent;
+    scene.replaceWith(definition);
+    paintTheme(root);
+    bindTools(root, {});
+    function progress() {
+      var n=0;
+      root.querySelectorAll('[data-star-item]').forEach(function(a) {
+        var passed=api.isDone('star-'+chapterId+'-'+a.dataset.starItem);
+        if (passed) n++;
+        a.classList.toggle('completed',passed);
+        a.querySelector('.node').textContent=passed?'✓':'';
+      });
+      var pct = Math.round(n/items.length*100);
+      root.querySelector('.progress-line span').style.width=pct+'%';
+      root.querySelector('.progress-caption').textContent=pack.progress(n,items.length)+' · '+pct+'%';
+    }
+    progress();
+    return progress;
   }
 
   global.LESSON_BLOCKS = {
+    advancedReader: advancedReader,
     kindOf: kindOf,
     label: label,
     plan: plan,

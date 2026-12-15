@@ -480,7 +480,7 @@
     }
     function bars() { return source().slice(0, shown); }
     function paint() {
-      var plainStudy = study.kind === 'ema' || study.kind === 'macd' || (study.kind === 'rsi' && study.main === 'rsi') || study.kind === 'spotbook' || study.kind === 'liq' || study.kind === 'perpcalc';
+      var plainStudy = study.kind === 'panel' || study.kind === 'ema' || study.kind === 'macd' || (study.kind === 'rsi' && study.main === 'rsi') || study.kind === 'spotbook' || study.kind === 'liq' || study.kind === 'perpcalc';
       var html = '<div class="a1">' + (t ? '<p class="a1-flag">' + t('star.sim') + ' · ' + t('star.figure') + ' · ' + t('star.a2.disclaimer') + '</p>' : '') + (plainStudy ? '' : legend(lang));
       html += renderKind(study, bars(), shown, lang, state);
       var max = source().length || 1;

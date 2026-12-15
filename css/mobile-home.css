@@ -6,27 +6,27 @@
   body.is-home .hero-video-m{display:block}
 
   /* Top bar over the video: brand + language pill + menu. */
-  body.is-home .topbar{position:absolute;top:0;left:0;right:0;z-index:50;padding:calc(env(safe-area-inset-top) + 14px) 16px 0;background:transparent;pointer-events:none}
-  body.is-home.nav-on-dark .topbar-in,body.is-home .topbar-in{max-width:none;min-height:0;gap:10px;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:auto}
-  body.is-home .logo{gap:9px;text-shadow:0 2px 12px #0b0925}
-  body.is-home .logo img{display:none}
-  body.is-home .logo::before{content:"✧";width:34px;height:34px;border:1px solid rgba(255,226,179,.7);border-radius:50%;display:grid;place-items:center;background:rgba(36,21,73,.5);color:#f3d7ae;font-size:21px;line-height:1}
-  body.is-home .logo span{display:inline;font-size:15px;font-weight:750;white-space:nowrap}
-  body.is-home .search.mini,body.is-home .nav-more-btn{display:none}
-  body.is-home .lang-switch{height:36px;min-width:36px;padding:0 10px;border:1px solid rgba(239,219,255,.28);border-radius:18px;background:rgba(36,24,65,.52);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-  body.is-home .lang-switch button{color:#fff;background:transparent;box-shadow:none;padding:0 2px;font-weight:650}
-  body.is-home .lang-switch button[aria-pressed="true"]{display:none}
-  body.is-home .nav-menu{width:36px;height:36px;border:1px solid rgba(239,219,255,.28);border-radius:18px;color:#fff;background:rgba(36,24,65,.52);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  body:is(.is-home,.is-reader,.is-star) .topbar{position:absolute;top:0;left:0;right:0;z-index:50;padding:calc(env(safe-area-inset-top) + 14px) 16px 0;background:transparent;pointer-events:none}
+  body:is(.is-home,.is-reader,.is-star).nav-on-dark .topbar-in,body:is(.is-home,.is-reader,.is-star) .topbar-in{max-width:none;min-height:0;gap:10px;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:auto}
+  body:is(.is-home,.is-reader,.is-star) .logo{gap:9px;text-shadow:0 2px 12px #0b0925}
+  body:is(.is-home,.is-reader,.is-star) .logo img{display:none}
+  body:is(.is-home,.is-reader,.is-star) .logo::before{content:"✧";width:34px;height:34px;border:1px solid rgba(255,226,179,.7);border-radius:50%;display:grid;place-items:center;background:rgba(36,21,73,.5);color:#f3d7ae;font-size:21px;line-height:1}
+  body:is(.is-home,.is-reader,.is-star) .logo span{display:inline;font-size:15px;font-weight:750;white-space:nowrap}
+  body:is(.is-home,.is-reader,.is-star) .search.mini,body:is(.is-home,.is-reader,.is-star) .nav-more-btn{display:none}
+  body:is(.is-home,.is-reader,.is-star) .lang-switch{height:36px;min-width:36px;padding:0 10px;border:1px solid rgba(239,219,255,.28);border-radius:18px;background:rgba(36,24,65,.52);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  body:is(.is-home,.is-reader,.is-star) .lang-switch button{color:#fff;background:transparent;box-shadow:none;padding:0 2px;font-weight:650}
+  body:is(.is-home,.is-reader,.is-star) .lang-switch button[aria-pressed="true"]{display:none}
+  body:is(.is-home,.is-reader,.is-star) .nav-menu{width:36px;height:36px;border:1px solid rgba(239,219,255,.28);border-radius:18px;color:#fff;background:rgba(36,24,65,.52);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 
   /* Drawer uses the existing nav actions. */
-  body.is-home.nav-drawer::before{content:"";position:fixed;inset:0;z-index:40;background:#0b061bd4}
-  body.is-home.nav-drawer .topbar{z-index:80}
-  body.is-home .topnav.is-open{position:fixed;z-index:2;top:0;right:0;bottom:0;left:auto;width:min(320px,85vw);height:100%;margin:0;padding:25px 20px;border:0;border-left:1px solid #b78de35c;border-radius:0;background:#241838;box-shadow:-15px 0 50px #0007;max-height:none}
-  body.is-home .topnav.is-open a,body.is-home .topnav.is-open .nav-ex{display:block;width:100%;padding:16px 10px;border-bottom:1px solid #ffffff1a;border-radius:0;background:transparent;color:#f9f4ff;text-align:left}
-  body.is-home .topnav.is-open>.nav-donate{display:inline-flex;width:auto;max-width:100%;align-self:flex-start;margin:12px 10px 4px;padding:8px 16px;border:1px solid rgba(220,195,155,.72);border-radius:999px;background:linear-gradient(115deg,rgba(90,63,176,.55),rgba(220,195,155,.16));color:#F3D69C;text-align:center;box-shadow:inset 0 0 0 1px rgba(174,140,207,.35)}
-  body.is-home .topnav.is-open>.nav-donate:hover,body.is-home .topnav.is-open>.nav-donate:focus-visible{border-color:#E6C79E;background:rgba(220,195,155,.24);color:#F7E7C4}
-  body.is-home .nav-overflow{border-top:0;margin:0;padding:0}
-  body.is-home .nav-overflow-label{padding:18px 10px 4px;color:#e5caa4}
+  body:is(.is-home,.is-reader,.is-star).nav-drawer::before{content:"";position:fixed;inset:0;z-index:40;background:#0b061bd4}
+  body:is(.is-home,.is-reader,.is-star).nav-drawer .topbar{z-index:80}
+  body:is(.is-home,.is-reader,.is-star) .topnav.is-open{position:fixed;z-index:2;top:0;right:0;bottom:0;left:auto;width:min(320px,85vw);height:100%;margin:0;padding:25px 20px;border:0;border-left:1px solid #b78de35c;border-radius:0;background:#241838;box-shadow:-15px 0 50px #0007;max-height:none}
+  body:is(.is-home,.is-reader,.is-star) .topnav.is-open a,body:is(.is-home,.is-reader,.is-star) .topnav.is-open .nav-ex{display:block;width:100%;padding:16px 10px;border-bottom:1px solid #ffffff1a;border-radius:0;background:transparent;color:#f9f4ff;text-align:left}
+  body:is(.is-home,.is-reader,.is-star) .topnav.is-open>.nav-donate{display:inline-flex;width:auto;max-width:100%;align-self:flex-start;margin:12px 10px 4px;padding:8px 16px;border:1px solid rgba(220,195,155,.72);border-radius:999px;background:linear-gradient(115deg,rgba(90,63,176,.55),rgba(220,195,155,.16));color:#F3D69C;text-align:center;box-shadow:inset 0 0 0 1px rgba(174,140,207,.35)}
+  body:is(.is-home,.is-reader,.is-star) .topnav.is-open>.nav-donate:hover,body:is(.is-home,.is-reader,.is-star) .topnav.is-open>.nav-donate:focus-visible{border-color:#E6C79E;background:rgba(220,195,155,.24);color:#F7E7C4}
+  body:is(.is-home,.is-reader,.is-star) .nav-overflow{border-top:0;margin:0;padding:0}
+  body:is(.is-home,.is-reader,.is-star) .nav-overflow-label{padding:18px 10px 4px;color:#e5caa4}
 
   /* Page 1 fills one small viewport. The top bar is overlaid, so do not pull the hero up by the header height. */
   body.is-home{overflow-x:clip}

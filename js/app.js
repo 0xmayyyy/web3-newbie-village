@@ -59,6 +59,7 @@
   function doneCount(ids) { var p = loadP(); return (ids || CH.map(function (c) { return c.id; })).filter(function (i) { return p[i]; }).length; }
 
   /* ---------- 搜索 ---------- */
+  var order = window.CourseOrder;
   var INDEX = [];
   function applyCourse() {
     var pack = (LANG === 'en' && window.SITE_DATA_EN && SITE_DATA_EN.chapters && SITE_DATA_EN.chapters.length) ? SITE_DATA_EN : D;
@@ -101,7 +102,7 @@
         var st = Math.max(0, r.hit.p - 24), raw = r.it.text.substr(st, 80);
         snip = (st ? '…' : '') + hl(raw, terms) + '…';
       } else snip = esc(r.it.text.substr(0, 60)) + '…';
-      return { href: r.it.c.id === '13' ? '#/c/13?q=' + encodeURIComponent(q.trim()) : r.it.s >= 0 ? lessonUrl(r.it.c.id, r.it.s) : '#/c/' + r.it.c.id, label: r.it.c.id + ' ' + r.it.c.title + (r.it.s >= 0 ? ' › ' + r.it.title : ''), snip: snip };
+      return { href: r.it.c.id === '13' ? '#/c/13?q=' + encodeURIComponent(q.trim()) : r.it.s >= 0 ? lessonUrl(r.it.c.id, r.it.s) : '#/c/' + r.it.c.id, label: searchHeading(r.it.c, r.it.s) + (r.it.s >= 0 ? ' › ' + r.it.title : ''), snip: snip };
     });
   }
   function hl(s, terms) {
@@ -150,7 +151,7 @@
   function chapterCard(c) {
     var d = isDone(c.id);
     return '<li><a class="ccard' + (d ? ' done' : '') + '" href="#/c/' + c.id + '">' +
-      '<span class="num">' + c.id + '</span><span class="cemoji" aria-hidden="true">' + c.emoji + '</span>' +
+      '<span class="num">' + order.number(c.id) + '</span><span class="cemoji" aria-hidden="true">' + c.emoji + '</span>' +
       '<span class="cbody"><strong>' + esc(c.title) + '</strong><span class="cintro">' + esc(c.intro) + '</span><span class="tags">' + tags(c) + '</span></span>' +
       (d ? '<span class="donemark" title="' + esc(t('done')) + '">✓<span class="sr">' + esc(t('done')) + '</span></span>' : '') + '</a></li>';
   }
@@ -158,7 +159,7 @@
     return '#/r/' + r.key;
   }
   function chapterBody(c) {
-    return '<header class="ch-head"><span class="ch-num">' + c.id + '</span><div><h2 class="h1like">' + esc(c.title) + ' <span aria-hidden="true">' + c.emoji + '</span></h2><p>' + esc(c.intro) + '</p><span class="tags">' + tags(c) + '</span></div></header>' +
+    return '<header class="ch-head"><span class="ch-num">' + order.number(c.id) + '</span><div><h2 class="h1like">' + esc(c.title) + ' <span aria-hidden="true">' + c.emoji + '</span></h2><p>' + esc(c.intro) + '</p><span class="tags">' + tags(c) + '</span></div></header>' +
       c.sections.map(function (s, i) {
         return '<details class="sec" id="s' + i + '" open><summary><h2>' + esc(s.title) + '</h2></summary><div class="sec-body">' + s.html + '</div></details>';
       }).join('') +
@@ -168,7 +169,7 @@
     var r = routes().filter(function (x) { return x.key === key; })[0]; if (!r) return renderHome(keep);
     var buy = r.key === 'buy', n = r.ids.length;
     var k = Math.min(Math.max((step || 1) - 1, 0), n - 1);
-    function label(j) { return buy && j === 0 ? t('route.signup') : r.ids[j] + ' ' + chap(r.ids[j]).title; }
+    function label(j) { return buy && j === 0 ? t('route.signup') : searchHeading(chap(r.ids[j]), -1); }
     function href(j) { return '#/r/' + r.key + '/' + (j + 1); }
     document.title = t('route.title', { name: r.name, n: k + 1 });
     var isCh = !(buy && k === 0), cid = r.ids[k], mk = isCh ? ' data-mark="' + cid + '"' : '';
@@ -205,11 +206,11 @@
     }
     var i = saved.index;
     if (window.TEACH && TEACH.isPassed(c.id, i)) {
-      var list = visibleSections(planetIndexFor(c.id, i), c.id);
+      var list = visibleSections(order.lookup(c.id,i) || {id:c.id});
       var next = list[list.findIndex(function (item) { return item.i === i; }) + 1];
       if (next && teachCanEnter(c.id, next.i)) i = next.i;
     }
-    return { href: '#/c/' + c.id + '/' + i, label: t('hero.resume') + ' · ' + c.id + '-' + ('0' + (i + 1)).slice(-2) };
+    return { href: '#/c/' + c.id + '/' + i, label: t('hero.resume') + ' · ' + order.lesson(c.id,i) };
   }
   function renderHome() {
     document.title = t('title.home');
@@ -232,24 +233,22 @@
     mountAtlas();
   }
   var PLANETS = [
-    { id: 'entry', file: 'entry', color: '#bba1e9', dot: '#c9a8f3', soft: 'rgba(187,161,233,.28)', chapters: [{ id: '01' }, { id: '02' }, { id: '13' }] },
-    { id: 'safety', file: 'safety', color: '#83b9e8', dot: '#8cc8f1', soft: 'rgba(131,185,232,.28)', chapters: [{ id: '09' }, { id: '17' }, { id: '15' }] },
-    { id: 'trade', file: 'trade', color: '#e7b46f', dot: '#e5b373', soft: 'rgba(231,180,111,.28)', chapters: [{ id: '03' }, { id: '04' }, { id: '05' }, { id: '06' }, { id: '07' }] },
-    { id: 'wallet', file: 'wallet', color: '#d69ac4', dot: '#e3a6cf', soft: 'rgba(214,154,196,.28)', chapters: [{ id: '08' }, { id: '10' }] },
-    { id: 'world', file: 'world', color: '#79c8c6', dot: '#83e0d4', soft: 'rgba(121,200,198,.28)', sections12: [0, 1, 2, 3, 4, 6, 7], chapters: [{ id: '12', label: 'atlas.world.ch12' }] },
-    { id: 'chance', file: 'chance', color: '#eea36d', dot: '#ffb17b', soft: 'rgba(238,163,109,.28)', sections12: [5, 8, 9, 10, 11], chapters: [{ id: '11' }, { id: '12', label: 'atlas.chance.ch12' }] },
-    { id: 'advanced', file: 'advanced', color: '#a28bf0', dot: '#b4a0f5', soft: 'rgba(162,139,240,.28)', chapters: [] }
-  ];
+    { id: 'entry', file: 'entry', color: '#bba1e9', dot: '#c9a8f3', soft: 'rgba(187,161,233,.28)' },
+    { id: 'safety', file: 'safety', color: '#83b9e8', dot: '#8cc8f1', soft: 'rgba(131,185,232,.28)' },
+    { id: 'trade', file: 'trade', color: '#e7b46f', dot: '#e5b373', soft: 'rgba(231,180,111,.28)' },
+    { id: 'wallet', file: 'wallet', color: '#d69ac4', dot: '#e3a6cf', soft: 'rgba(214,154,196,.28)' },
+    { id: 'world', file: 'world', color: '#79c8c6', dot: '#83e0d4', soft: 'rgba(121,200,198,.28)' },
+    { id: 'chance', file: 'chance', color: '#eea36d', dot: '#ffb17b', soft: 'rgba(238,163,109,.28)' },
+    { id: 'advanced', file: 'advanced', color: '#a28bf0', dot: '#b4a0f5', soft: 'rgba(162,139,240,.28)' },
+  ].map(function (style,i) {
+    return Object.assign(style, order.planets[i] || {chapters:[]});
+  });
   var readerJumpTop = false;
   try { localStorage.removeItem('web3-reader-theme'); } catch (eTheme) {}
-  function planetLabel(item) {
-    if (item.label) return t(item.label);
-    var c = chap(item.id);
-    return c ? c.id + ' · ' + c.title : item.id;
-  }
-  function planetInfo(i) {
-    var p = PLANETS[i];
-    return ('0' + (i + 1)).slice(-2) + ' · ' + t('atlas.' + p.id + '.name');
+  function searchHeading(c, section) {
+    var item = order.lookup(c.id,section);
+    if (!item) return c.title;
+    return (section >= 0 ? order.lesson(c.id,section) : item.number) + ' · ' + chapterHeading(item);
   }
   function noLoneChar(s) {
     s = String(s);
@@ -263,13 +262,13 @@
       '<div class="galaxy">' + PLANETS.map(function (p, i) {
         return '<button type="button" class="planet-card p' + i + '" data-i="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"' +
           (p.locked ? ' disabled' : '') + ' aria-label="' + esc(t('atlas.' + p.id + '.name')) + '">' +
-          '<div class="planet-wrap"><img loading="lazy" src="assets/planets/' + p.file + '.png?v=20261107290000" alt="" draggable="false"></div>' +
+          '<div class="planet-wrap"><img loading="lazy" src="assets/planets/night/orb' + i + '.webp" alt="" draggable="false"></div>' +
           '<span class="num">' + ('0' + (i + 1)).slice(-2) + '</span>' +
           '<strong>' + esc(t('atlas.' + p.id + '.name')) + '</strong>' +
           '<small>' + noLoneChar(t('atlas.' + p.id + '.sub')) + '</small>' +
           (p.locked ? '<em>' + esc(t('atlas.locked')) + '</em>' : '') + '</button>';
       }).join('') + '</div>' +
-      '<p class="footnote">' + esc(t('atlas.note')) + '</p>' +
+      '<nav class="footnote atlas-links"><a href="#/c/14">' + esc(t('reader.tool14')) + '</a><a href="#/c/16">' + esc(t('reader.tool16')) + '</a></nav>' +
       mobilePlanets() + '</section></div>';
   }
   var MOBILE_AURA = ['#a98ee8', '#67aee8', '#e9b26b', '#c38bbd', '#67d7c5', '#ec9976', '#b4a0f5'];
@@ -279,14 +278,14 @@
     return '<div class="m-atlas-head"><div class="kicker">' + esc(t('atlas.m.kicker')) + '</div>' +
       '<h2>' + esc(t('atlas.m.h')) + '</h2><p>' + esc(t('atlas.m.lead')) + '</p></div>' +
       '<div class="m-planets">' + PLANETS.map(function (p, i) {
-        var planetSrc = i < 6 ? 'assets/planets/mobile/0' + (i + 1) + '.png?v=20261107510000' : 'assets/planets/' + p.file + '.png?v=20261107290000';
+        var planetSrc = 'assets/planets/night/orb' + i + '.webp';
         return '<button type="button" class="m-planet planet-card" data-i="' + i + '" aria-label="' + esc(t('atlas.m.' + p.id + '.name')) + '" style="--aura:' + MOBILE_AURA[i] + ';--duration:' + MOBILE_DUR[i] + 's;--delay:' + MOBILE_DELAY[i] + 's">' +
           '<span class="orb"><img loading="lazy" src="' + planetSrc + '" alt="" draggable="false"></span>' +
           '<span class="number">0' + (i + 1) + ' / ' + ('0' + PLANETS.length).slice(-2) + '</span>' +
           '<strong>' + esc(t('atlas.m.' + p.id + '.name')) + '</strong>' +
           '<span class="desc">' + esc(t('atlas.m.' + p.id + '.desc')) + '</span></button>';
       }).join('') + '</div>' +
-      '<p class="m-foot">' + esc(t('atlas.m.sign')) + '<br><span>' + esc(t('atlas.m.note')) + '</span></p>';
+      '<nav class="m-foot atlas-links"><a href="#/c/14">' + esc(t('reader.tool14')) + '</a><a href="#/c/16">' + esc(t('reader.tool16')) + '</a></nav>';
   }
   function planetEntryHash(i) {
     var p = PLANETS[i];
@@ -294,13 +293,13 @@
     if (p.id === 'advanced') return '#/star';
     return '#/p/' + p.id;
   }
-  function chapterHeading(planetIndex, id) {
-    return readerChapterLabel(planetIndex, id).replace(/^\d+\s*·\s*/, '');
+  function chapterHeading(item) {
+    return item.label ? t(item.label) : chap(item.id).title;
   }
-  function lessonCrumb(planet, planetIndex, c) {
+  function lessonCrumb(planet, item, c) {
     var home = '<a href="#/">' + esc(t('crumb.home')) + '</a>';
     if (!planet) return '<p class="star-crumb">' + home + ' / ' + esc(c.title) + '</p>';
-    return '<p class="star-crumb">' + home + ' / <a href="#/p/' + planet.id + '">' + esc(t('atlas.' + planet.id + '.name')) + '</a> / <a href="#/p/' + planet.id + '/' + c.id + '">' + esc(chapterHeading(planetIndex, c.id)) + '</a></p>';
+    return '<p class="star-crumb">' + home + ' / <a href="#/p/' + planet.id + '">' + esc(t('atlas.' + planet.id + '.name')) + '</a> / <a href="#/p/' + planet.id + '/' + item.route + '">' + esc(item.number + ' · ' + chapterHeading(item)) + '</a></p>';
   }
   function renderPlanetHome(index) {
     var planet = PLANETS[index];
@@ -309,32 +308,32 @@
     var cards = planet.chapters.map(function (item) {
       var c = chap(item.id);
       if (!c) return '';
-      var count = visibleSections(index, item.id).length;
-      var blurb = item.id === '12' ? '' : (c.intro || '');
-      return '<li><a class="star-mod" href="#/p/' + planet.id + '/' + item.id + '">' +
-        '<span class="star-mod-id">' + item.id + '</span><strong>' + esc(chapterHeading(index, item.id)) + '</strong>' +
+      var count = visibleSections(item).length;
+      var blurb = item.id === '09' ? t(item.label + '.intro') : item.label ? '' : (c.intro || '');
+      return '<li><a class="star-mod" href="#/p/' + planet.id + '/' + item.route + '">' +
+        '<span class="star-mod-id">' + item.number + '</span><strong>' + esc(chapterHeading(item)) + '</strong>' +
         (blurb ? '<span>' + esc(blurb) + '</span>' : '') +
         '<em>' + esc(t('ch.toc', { n: count })) + '</em></a></li>';
     }).join('');
     main.innerHTML = '<div class="course-reader star-hub" style="--accent:' + planet.color + ';--planet-halo:' + planet.color + ';--planet-soft:' + planet.soft + '"><div class="shell">' +
       '<section class="hero"><div><div class="eyebrow">' + esc(t(index === 0 ? 'reader.begin' : 'reader.explore', { n: n })) + '</div><h1>' + esc(t('atlas.' + planet.id + '.name')) + '</h1><p>' + esc(t('reader.' + planet.id + '.desc')) + '</p></div>' +
-      '<div class="hero-planet" aria-hidden="true"><img alt="" draggable="false" src="assets/planets/' + planet.file + '.png?v=20261107290000"></div></section>' +
+      '<div class="hero-planet" aria-hidden="true"><img alt="" draggable="false" src="assets/planets/night/orb' + index + '.webp"></div></section>' +
       '<ul class="star-modules">' + cards + '</ul></div></div>';
   }
-  function renderPlanetChapter(index, id) {
+  function renderPlanetChapter(index, route) {
     var planet = PLANETS[index];
-    if (!planet.chapters.some(function (item) { return item.id === id; })) { location.hash = '#/p/' + planet.id; return; }
-    var c = chap(id);
-    if (!c) { location.hash = '#/p/' + planet.id; return; }
-    var visible = visibleSections(index, id);
-    document.title = t('title.ch', { id: c.id, title: c.title });
+    var slot = planet.chapters.find(function (item) { return item.route === route; });
+    if (!slot) { location.hash = '#/p/' + planet.id; return; }
+    var id = slot.id;
+    var visible = visibleSections(slot);
+    document.title = t('title.ch', { id: slot.number, title: chapterHeading(slot) });
     var items = visible.map(function (item, i) {
       var num = ('0' + (i + 1)).slice(-2);
       var open = teachCanEnter(id, item.i);
-      var label = '<span class="star-les-id">' + id + '-' + num + '</span><strong>' + esc(item.s.title) + '</strong><em>' + esc(open ? t('star.open') : t('reader.locked')) + '</em>';
+      var label = '<span class="star-les-id">' + slot.number + '-' + num + '</span><strong>' + esc(item.s.title) + '</strong><em>' + esc(open ? t('star.open') : t('reader.locked')) + '</em>';
       return '<li>' + (open ? '<a href="#/c/' + id + '/' + item.i + '">' + label + '</a>' : '<div class="is-soon">' + label + '</div>') + '</li>';
     }).join('');
-    main.innerHTML = '<div class="course-reader star-page"><p class="star-crumb"><a href="#/">' + esc(t('crumb.home')) + '</a> / <a href="#/p/' + planet.id + '">' + esc(t('atlas.' + planet.id + '.name')) + '</a> / ' + esc(chapterHeading(index, id)) + '</p><h1>' + esc(chapterHeading(index, id)) + '</h1><ol class="star-lessons">' + items + '</ol></div>';
+    main.innerHTML = '<div class="course-reader star-page"><p class="star-crumb"><a href="#/">' + esc(t('crumb.home')) + '</a> / <a href="#/p/' + planet.id + '">' + esc(t('atlas.' + planet.id + '.name')) + '</a> / ' + esc(slot.number + ' · ' + chapterHeading(slot)) + '</p><h1>' + esc(slot.number + ' · ' + chapterHeading(slot)) + '</h1><ol class="star-lessons">' + items + '</ol></div>';
   }
   function enterPlanet(i) {
     var hash = planetEntryHash(i);
@@ -351,42 +350,11 @@
   }
 
   /* ---------- 章节页 ---------- */
-  function planetIndexFor(id, secIndex) {
-    if (id === '12') {
-      if (secIndex != null && [5, 8, 9, 10, 11].indexOf(secIndex) >= 0) return 5;
-      return 4;
-    }
-    for (var i = 0; i < PLANETS.length; i++) {
-      if (PLANETS[i].locked) continue;
-      if (PLANETS[i].chapters.some(function (item) { return item.id === id; })) return i;
-    }
-    return -1;
-  }
-  function visibleSections(planetIndex, id) {
-    var c = chap(id);
+  function visibleSections(item) {
+    var c = chap(item.id);
     if (!c) return [];
-    var p = planetIndex >= 0 ? PLANETS[planetIndex] : null;
-    var idx = null;
-    if (id === '12' && p && p.sections12) idx = p.sections12;
-    if (!idx) return c.sections.map(function (s, i) { return { s: s, i: i }; });
-    return idx.filter(function (i) { return c.sections[i]; }).map(function (i) { return { s: c.sections[i], i: i }; });
-  }
-  function readerChapterIds(planetIndex, fallbackId) {
-    if (planetIndex < 0) return [fallbackId];
-    var seen = [];
-    PLANETS[planetIndex].chapters.forEach(function (item) {
-      if (seen.indexOf(item.id) < 0) seen.push(item.id);
-    });
-    return seen;
-  }
-  function readerChapterLabel(planetIndex, id) {
-    var p = planetIndex >= 0 ? PLANETS[planetIndex] : null;
-    if (id === '12' && p) {
-      if (p.id === 'world') return t('atlas.world.ch12');
-      if (p.id === 'chance') return t('atlas.chance.ch12');
-    }
-    var c = chap(id);
-    return c ? c.id + ' · ' + c.title : id;
+    var indexes = item.sections || c.sections.map(function (_, i) { return i; });
+    return indexes.map(function (i) { return { s: c.sections[i], i: i }; });
   }
   function firstExcerpt(text) {
     text = String(text || '').replace(/^\s+/, '');
@@ -1083,9 +1051,9 @@
     var ch = chap(cid);
     return !!(ch && ch.sections[index] && ch.sections[index].html.indexOf('data-correct=') !== -1);
   }
-  // Safety and troubleshooting are reference material. Quizzes still record progress.
+  // Browse safety, research and discovery freely. Quizzes still record progress.
   function openReference(cid) {
-    return cid === '09' || cid === '15' || cid === '17';
+    return cid === '11' || cid === '12' || cid === '09' || cid === '15' || cid === '17';
   }
   function teachCanEnter(cid, index) {
     var ch = chap(cid);
@@ -1360,9 +1328,10 @@
       if (location.hash !== back) location.hash = back;
       return;
     }
-    var planetIndex = planetIndexFor(id, sec);
+    var slot = order.lookup(id,sec) || {id:id,planet:-1,number:''};
+    var planetIndex = slot.planet;
     var planet = planetIndex >= 0 ? PLANETS[planetIndex] : null;
-    var visible = visibleSections(planetIndex, id);
+    var visible = visibleSections(slot);
     var pos = 0;
     if (sec != null) {
       var foundSec = false;
@@ -1374,21 +1343,22 @@
     }
     if (!visible.length) return renderHome();
     var cur = visible[pos];
-    var ids = readerChapterIds(planetIndex, id);
+    var slots = planet ? planet.chapters : [slot];
+    var slotIndex = slots.indexOf(slot);
     var glossary = id === '13' && sec == null;
     var blockLesson = /^(0[1-9]|1[0-3]|15|17)$/.test(id);
     var highlight = glossary || blockLesson ? '' : firstExcerpt(cur.s.text || '');
-    var pageTitle = (sec != null && cur.s.title) ? cur.s.title : c.title;
-    document.title = t('title.ch', { id: c.id, title: pageTitle });
+    var pageTitle = (sec != null && cur.s.title) ? cur.s.title : chapterHeading(slot);
+    document.title = slot.number ? t('title.ch', { id: sec == null ? slot.number : order.lesson(id,cur.i), title: pageTitle }) : t('star.docTitle', { title: pageTitle });
     if (glossary) {
-      main.innerHTML = '<div class="course-reader star-page is-glossary">' + lessonCrumb(planet, planetIndex, c) + '<div class="center"></div></div>';
+      main.innerHTML = '<div class="course-reader star-page is-glossary">' + lessonCrumb(planet, slot, c) + '<div class="center"></div></div>';
       mountWidgets(main);
       applyVerify(main);
       if (!keep) window.scrollTo(0, 0);
       return;
     }
     // A quick reference lookup should not displace the learner's course.
-    if (blockLesson && !openReference(id) && teachCanEnter(id, cur.i)) {
+    if (blockLesson && !/^(09|15|17)$/.test(id) && teachCanEnter(id, cur.i)) {
       try { localStorage.setItem(LAST_LESSON, JSON.stringify({ id: id, index: cur.i })); } catch (e) {}
     }
     var quizRequired = !openReference(id) && sectionHasQuiz(id, cur.i) && !!window.TEACH;
@@ -1405,7 +1375,9 @@
         total: visible.length,
         sections: visible.map(function (item) { return { i: item.i, title: item.s.title }; }),
         chapterId: c.id,
-        chapterTitle: c.title,
+        chapterNumber: slot.number,
+        chapterTitle: chapterHeading(slot),
+        planetIndex: planetIndex,
         planetName: planet ? t('atlas.' + planet.id + '.name') : c.title,
         planetSub: planet ? t('atlas.' + planet.id + '.sub') : '',
         tip: c.tip || '',
@@ -1416,21 +1388,21 @@
         stopLabel: t('reader.listen.stop'),
         prevLabel: t('reader.prev'),
         nextLabel: t('reader.next'),
-        ended: pos === visible.length - 1 && ids.indexOf(id) === ids.length - 1,
-        atStart: pos === 0 && ids.indexOf(id) <= 0,
+        ended: pos === visible.length - 1 && slotIndex === slots.length - 1,
+        atStart: pos === 0 && slotIndex <= 0,
         canEnter: function (si) { return teachCanEnter(id, si); },
         passed: function (si) { return !!(window.TEACH && TEACH.isPassed(id, si)); }
       });
     } else {
       main.innerHTML =
-        '<div class="course-reader star-page">' + lessonCrumb(planet, planetIndex, c) +
-        '<article class="reading"><div class="meta"><span>CHAPTER ' + c.id + ' / LESSON ' + ('0' + (pos + 1)).slice(-2) + '</span><span>' + (pos + 1) + ' / ' + visible.length + '</span></div>' +
+        '<div class="course-reader star-page">' + lessonCrumb(planet, slot, c) +
+        '<article class="reading"><div class="meta"><span>LESSON ' + ('0' + (pos + 1)).slice(-2) + '</span><span>' + (pos + 1) + ' / ' + visible.length + '</span></div>' +
         listenBarHtml() +
         '<h2>' + esc(cur.s.title) + '</h2>' + (highlight ? '<div class="summary">' + esc(highlight) + '</div>' : '') +
         '<div class="prose" id="reader-prose"' + (c.id === '01' || c.id === '02' || c.id === '13' ? ' data-keep-sentences="1"' : '') + '>' + cur.s.html + '</div>' +
-        '<div class="reading-footer"><button type="button" class="navbtn" id="reader-prev"' + (pos === 0 && ids.indexOf(id) <= 0 ? ' disabled' : '') + '>' + esc(t('reader.prev')) + '</button>' +
+        '<div class="reading-footer"><button type="button" class="navbtn" id="reader-prev"' + (pos === 0 && slotIndex <= 0 ? ' disabled' : '') + '>' + esc(t('reader.prev')) + '</button>' +
         '<button type="button" class="done-link" id="done-btn" aria-pressed="' + isDone(c.id) + '">' + esc(isDone(c.id) ? t('ch.done') : t('ch.done.set')) + '</button>' +
-        '<button type="button" class="navbtn primary" id="reader-next"' + (pos === visible.length - 1 && ids.indexOf(id) === ids.length - 1 ? ' disabled' : '') + '>' + esc(t('reader.next')) + '</button></div></article></div>';
+        '<button type="button" class="navbtn primary" id="reader-next"' + (pos === visible.length - 1 && slotIndex === slots.length - 1 ? ' disabled' : '') + '>' + esc(t('reader.next')) + '</button></div></article></div>';
     }
     var prose = $('#reader-prose');
     if (!blockLesson && highlight && prose) {
@@ -1477,10 +1449,10 @@
     function step(dir) {
       var nextPos = pos + dir;
       if (nextPos >= 0 && nextPos < visible.length) { goHash(id, visible[nextPos].i); return; }
-      var at = ids.indexOf(id) + dir;
-      if (at < 0 || at >= ids.length) return;
-      var nid = ids[at];
-      var nvis = visibleSections(planetIndex, nid);
+      var at = slotIndex + dir;
+      if (at < 0 || at >= slots.length) return;
+      var nid = slots[at].id;
+      var nvis = visibleSections(slots[at]);
       var target = dir > 0 ? nvis[0] : nvis[nvis.length - 1];
       goHash(nid, target.i);
     }
@@ -1514,6 +1486,10 @@
     }
     if (nextBtn) nextBtn.addEventListener('click', function () {
       if (nextBtn.disabled || nextBtn.classList.contains('is-locked')) return;
+      // Reading-only lessons have no quiz event to record completion.
+      if (blockLesson && window.TEACH && !prose.querySelector('.quiz, .checklist')) {
+        TEACH.markPassed(id, cur.i);
+      }
       if (nextBtn.getAttribute('data-end') === '1') {
         var home = planetIndex >= 0 ? planetEntryHash(planetIndex) : '#/';
         if (home) location.hash = home;
@@ -1522,6 +1498,7 @@
       step(1);
     });
     if (window.TEACH && prose) TEACH.mount(prose, id, cur.i, unlockTeachNext);
+    if (blockLesson && window.CoursePractice) CoursePractice.mount(id, cur.i, LANG, main);
     mountTradeLabs(prose);
     bindLessonSpeech();
     $$('.course-reader [data-tool]').forEach(function (b) {
@@ -1556,7 +1533,7 @@
   function refTag(u) {
     var r = (C.referrals || {})[u];
     if (!r) return '';
-    return '<span class="ref-tag">' + esc(t('ref')) + (r.feeDiscount ? esc(t('ref.fee')) : '') + '</span>';
+    return '<span class="ref-tag">' + esc(t('ref')) + esc(LANG === 'en' ? ' · The site owner may receive a referral reward under program terms. Signup is optional.' : ' · 站长可能按平台规则获得邀请奖励，学习无需注册。') + (r.feeDiscount ? esc(t('ref.fee')) : '') + '</span>';
   }
   function applyRef(root) {
     $$('.tool-card', root).forEach(function (card) {
@@ -1712,7 +1689,7 @@
         $$('.opt', fs).forEach(function (o) { o.disabled = true; o.classList.toggle('sel', o === b); });
         var qa = $('.qa', fs); qa.hidden = false;
         qa.className = 'qa ' + (ok ? 'right' : 'wrong');
-        qa.innerHTML = (ok ? '<b>' + esc(t('quiz.ok')) + '</b> ' : '<b>' + esc(t('quiz.bad')) + '</b> ') + esc(t('quiz.ans')) + ' ' + esc(x.ans) + ' <a href="#/c/' + x.ch + '">' + esc(t('quiz.back', { ch: x.ch })) + '</a>';
+        qa.innerHTML = (ok ? '<b>' + esc(t('quiz.ok')) + '</b> ' : '<b>' + esc(t('quiz.bad')) + '</b> ') + esc(t('quiz.ans')) + ' ' + esc(x.ans) + ' <a href="#/c/' + x.ch + '">' + esc(t('quiz.back', { ch: order.number(x.ch) })) + '</a>';
         if (Object.keys(picked).length === QUIZ.length) {
           var all = QUIZ.every(function (_, k) { return picked[k]; });
           $('.qresult', el).innerHTML = all ? '<p class="res good">' + esc(t('quiz.all')) + '</p>' : '<p class="res">' + esc(t('quiz.some')) + '</p>';
@@ -1836,14 +1813,20 @@
   function renderFooter() {
     var lines = disclaimerParts();
     var pills = (C.contacts || []).map(function (c) {
-      return '<a class="footer-pill" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + footerIcon(c.name) + '<span>' + esc(c.name + ' ' + c.label) + '</span></a>';
+      return '<a class="footer-pill" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + footerIcon(c.name) + '<span>' + esc(c.name === 'X' ? c.label : c.name + ' ' + c.label) + '</span><span class="footer-arrow" aria-hidden="true">↗</span></a>';
     }).join('');
-    $('#footer').innerHTML = '<div class="footer-orb" aria-hidden="true"></div><div class="footer-orb-sm" aria-hidden="true"></div><div class="footer-streak" aria-hidden="true"></div>' +
-      '<div class="footer-in"><img class="footer-avatar" src="assets/img/footer-character.webp?v=20261107370000" alt="" width="706" height="668">' +
-      '<div class="footer-copy"><p class="footer-d1">' + (LANG === 'en' ? esc(lines.a) : esc(lines.a).replace('，', '，<br>')) + '</p><p class="footer-d2">' + esc(lines.b) + '</p></div>' +
-      '<div class="footer-contact"><p>' + esc(t('foot.contact')) + '</p>' + pills + '</div></div>' +
-      '<div class="footer-base"><p class="footer-brand"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><circle cx="14" cy="16" r="7" fill="#AE8CCF"/><ellipse cx="14" cy="16" rx="13" ry="4.2" fill="none" stroke="#FFDFA8" stroke-width="1.4" transform="rotate(-24 14 16)"/></svg><span>' + esc(t('brand')) + '</span></p>' +
-      '<p class="footer-sign">May<span class="footer-heart" aria-hidden="true">♥</span><span class="footer-spark" aria-hidden="true">✦</span></p></div>';
+    $('#footer').innerHTML =
+      '<div class="footer-horizon" aria-hidden="true"></div>' +
+      '<div class="footer-in"><div class="footer-portrait"><img class="footer-avatar" src="assets/img/footer-character.webp?v=20261107370000" alt="" width="706" height="668"></div>' +
+      '<div class="footer-copy"><p class="footer-d1">' + esc(lines.a) + '</p><p class="footer-d2">' + esc(lines.b) + '</p></div>' +
+      '<div class="footer-contact"><p>' + esc(t('foot.contact').replace(/[：:]$/, '')) + '</p>' + pills + '</div></div>' +
+      '<div class="footer-base"><a class="footer-brand" href="#/"><img src="assets/img/nav-compass.svg" width="26" height="26" alt="">' + esc(t('brand')) + '</a>' +
+      '<button type="button" class="footer-up">' + (LANG === 'en' ? 'Back to top' : '回到顶部') + ' <span aria-hidden="true">↑</span></button>' +
+      '<p class="footer-sign">May<span aria-hidden="true">✦</span></p></div>';
+    $('#footer .footer-up').addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: prefersReduce() ? 'auto' : 'smooth' });
+      $('.topbar .logo').focus({preventScroll: true});
+    });
   }
 
   /* ---------- 顶栏「交易所」快捷入口 ---------- */
@@ -2297,7 +2280,7 @@
     }
     if (a === 'p' && /^(entry|safety|trade|wallet|world|chance)$/.test(b || '')) {
       if (parts.length === 2) return '#/p/' + b;
-      if (parts.length === 3 && /^\d\d$/.test(c)) return '#/p/' + b + '/' + c;
+      if (parts.length === 3 && /^(?:\d\d|09-2)$/.test(c)) return '#/p/' + b + '/' + c;
     }
     if (a === 'star') {
       if (parts.length === 1) return '#/star';
@@ -2354,7 +2337,7 @@
     $$('.topbar .search-results').forEach(function (b) { b.hidden = true; });
     var rm = h.match(/^#\/r\/(\w+)(?:\/(\d+))?/), cx = /^#\/cex/.test(h), py = /^#\/punycode/.test(h), lab = /^#\/lab(?:$|[/?#])/.test(h);
     var star = h.match(/^#\/star(?:\/(\d\d))?(?:\/(\d\d))?$/);
-    var planetRoute = h.match(/^#\/p\/(entry|safety|trade|wallet|world|chance)(?:\/(\d\d))?$/);
+    var planetRoute = h.match(/^#\/p\/(entry|safety|trade|wallet|world|chance)(?:\/(\d\d|09-2))?$/);
     document.body.classList.toggle('is-home', !m && !planetRoute && !rm && !cx && !py && !lab && !star);
     document.body.classList.toggle('is-star', !!star);
     document.body.classList.toggle('is-lab', lab);
@@ -2444,7 +2427,7 @@
     else if (/^#\/r\//.test(h)) key = 'courses';
     else if (id === '14') key = 'tools';
     else if (id === '13') key = 'slang';
-    else if (m || onPlanet) key = 'courses';
+    else if (m || onPlanet || /^#\/star(?:\/|$)/.test(h)) key = 'courses';
     else if (document.body.classList.contains('is-home')) {
       var toc = document.getElementById('h-toc');
       key = (toc && toc.getBoundingClientRect().top < Math.min(220, window.innerHeight * 0.35)) ? 'courses' : 'explore';

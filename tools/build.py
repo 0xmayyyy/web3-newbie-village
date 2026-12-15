@@ -131,6 +131,7 @@ def build(src, lang):
         return h
 
     def plain(h):
+        h = re.sub(r"<script\b[^>]*>.*?</script>", " ", h, flags=re.S | re.I)
         t = re.sub(r'<[^>]+>', ' ', h); t = html.unescape(t)
         return re.sub(r'\s+', ' ', t).strip()
 

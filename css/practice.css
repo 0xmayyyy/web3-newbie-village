@@ -1,0 +1,39 @@
+/* Scoped lesson exercises, shared by the light and dark readers. */
+.lb-root .pr {
+  --ink:var(--text);--accent:var(--gold);--wash:#ac92f312;--edge:#baa5f338;
+  margin:26px 0;padding:clamp(16px,3vw,30px);border:1px solid var(--edge);border-radius:18px;
+  background:linear-gradient(128deg,var(--wash),transparent 84%),var(--panel);
+  color:var(--ink);font-size:16px;line-height:1.75;overflow-wrap:anywhere
+}
+.lb-root[data-mode=day] .pr{--wash:#7149b20a;--edge:#58397536;--panel:#fffdff}
+.lb-root .pr h3 {font-size:clamp(20px,3vw,26px);line-height:1.35;margin:7px 0 14px;color:inherit}
+.lb-root .pr p{font-size:inherit;line-height:inherit;color:inherit;margin:9px 0}
+.lb-root .pr small,.lb-root .pr b{color:var(--accent);font-weight:650}
+.lb-root .pr small{letter-spacing:.09em;font-size:12px}
+.pr .pr-options,.pr .pr-flow{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0;align-items:center}
+.lb-root .pr button,.lb-root .pr select{font:inherit;cursor:pointer;color:inherit;padding:9px 14px;min-height:44px;border:1px solid var(--edge);border-radius:10px;background:var(--wash);text-align:left;max-width:100%;line-height:1.4}
+.lb-root .pr button[aria-pressed=true],.lb-root .pr button:hover{background:var(--purple);color:var(--bg)}
+.pr :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pr .pr-flow span{flex:1;min-width:68px;text-align:center;border-radius:10px;padding:14px 6px;background:var(--wash);border:1px solid var(--edge);font-size:14px}
+.pr .pr-flow b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.pr .pr-feedback{border-inline-start:3px solid var(--purple);padding:8px 14px;background:var(--wash);margin:12px 0 0}
+.pr .pr-feedback:empty{display:none}
+.pr input[type=range]{width:100%;accent-color:var(--purple);min-height:30px;cursor:pointer}
+.lb-root .pr a{color:var(--purple);text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.lb-root .pr details{margin-top:14px;padding:12px;background:var(--wash);border-radius:10px}
+.pr summary{cursor:pointer;font-weight:600}
+.pr svg{display:block;width:min(100%,480px);margin:auto;max-height:250px}
+.pr .pr-line{display:grid;grid-template-columns:minmax(80px,1fr) 1fr 1fr;gap:8px;padding:6px;border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}
+.pr .pr-dim{opacity:.68}
+.pr .pr-message{padding:16px 20px;border-radius:15px 15px 15px 2px;background:var(--wash);border:1px solid var(--edge)}
+.pr .pr-list{display:grid;gap:8px;margin:12px 0}
+.lb-root .pr textarea{display:block;width:100%;font:inherit;background:var(--wash);color:inherit;border:1px solid var(--edge);border-radius:10px;padding:10px;min-height:76px;resize:vertical}
+.pr textarea::placeholder{color:var(--muted)}
+.pr label{display:block;margin-top:10px}
+.pr .pr-meter{display:flex;height:12px;gap:4px;margin:14px 0}
+.pr .pr-meter i{background:var(--purple);border-radius:4px}
+.pr .pr-meter i+ i{background:var(--gold)}
+.ref-tag{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:540px){.lb-root .pr{font-size:15px}.pr .pr-flow{gap:5px}.pr .pr-flow b{font-size:15px}.pr .pr-flow span{font-size:13px}.pr .pr-options button{font-size:14px;padding:9px 11px}}
+.lb-root .hero #lb-title{word-break:normal;overflow-wrap:anywhere;text-wrap:balance}
+.widget.calc .fgrid label,.widget.calc .fgrid input{min-width:0;width:100%}

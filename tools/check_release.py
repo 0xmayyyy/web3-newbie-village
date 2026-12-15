@@ -2,7 +2,7 @@
 """上线前检查：构建、JS 语法、中英文章节对应、关键修订句、以及不依赖浏览器的基本功能。"""
 import json, pathlib, re, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-JS = ['js/app.js', 'js/i18n.js', 'js/punycode.js', 'js/config.js', 'js/data.js', 'js/data-en.js']
+JS = ['js/course-order.js', 'js/lesson-art.js', 'js/lab.js', 'js/event-time.js', 'js/advanced.js', 'js/star-ch04.js', 'js/star-ch05.js', 'js/star-ch06.js', 'js/star-ch07.js', 'js/star-study.js', 'js/star-pack.js', 'js/teach.js', 'js/practice.js', 'js/lesson-blocks.js', 'js/app.js', 'js/i18n.js', 'js/punycode.js', 'js/config.js', 'js/data.js', 'js/data-en.js']
 
 def fail(msg):
     print('FAIL', msg)
@@ -27,8 +27,8 @@ def load(path, assign):
     return json.loads(body)['chapters']
 
 zh, en = load('js/data.js', 'SITE_DATA'), load('js/data-en.js', 'SITE_DATA_EN')
-if len(zh) != 16 or len(en) != 16:
-    fail('expected 16 chapters, got %s %s' % (len(zh), len(en)))
+if len(zh) != 17 or len(en) != 17:
+    fail('expected 17 chapters, got %s %s' % (len(zh), len(en)))
 if [c['id'] for c in zh] != [c['id'] for c in en]:
     fail('chapter ids differ')
 for a, b in zip(zh, en):
@@ -38,7 +38,21 @@ for a, b in zip(zh, en):
         wa, wb = 'data-widget' in sa['html'], 'data-widget' in sb['html']
         if wa != wb or sa['html'].count('tool-card') != sb['html'].count('tool-card'):
             fail('widget mismatch %s %s / %s' % (a['id'], sa['title'], sb['title']))
-print('structure 16 chapters ok')
+for chapters in (zh, en):
+    lessons = [lesson for chapter in chapters for lesson in chapter['sections']]
+    quizzes = [lesson['html'] for lesson in lessons if 'class="quiz"' in lesson['html']]
+    if len(lessons) != 135 or len(quizzes) != 114:
+        fail('expected 135 lessons and 114 embedded quizzes')
+    if 'class="quiz"' in chapters[11]['sections'][8]['html'] or 'class="quiz"' not in chapters[10]['sections'][7]['html']:
+        fail('review choices for Meme and audit quizzes')
+    for quiz in quizzes:
+        correct = re.search(r'data-correct="([^"]+)"', quiz)
+        answers = re.findall(r'data-answer="([^"]+)"', quiz)
+        if not correct or answers.count(correct[1]) != 1 or len(set(answers)) != len(answers):
+            fail('invalid quiz answer keys')
+        if not all(re.search('data-' + attr + '="[^"]+"', quiz) for attr in ('ok', 'bad')):
+            fail('missing feedback')
+print('structure 17 chapters ok')
 
 zh_src = (ROOT / 'content/content.md').read_text(encoding='utf-8')
 en_src = (ROOT / 'content/content.en.md').read_text(encoding='utf-8')
@@ -49,34 +63,34 @@ app = (ROOT / 'js/app.js').read_text(encoding='utf-8')
 html = (ROOT / 'index.html').read_text(encoding='utf-8')
 
 need_zh = [
-    '多数平台上，放在这里的币不能直接下现货或合约单',
+    '具体功能因平台而异',
     '2022 年破产前，FTX 曾按交易量排全球第三（据 The Verge 当年 11 月报道）',
     '资金费可能一直吃掉利润（有时也是你收钱）',
-    '连接钱包本身一般不会丢币',
+    '连接钱包本身一般不会把币转走',
     '15,079 枚 fwDETH（当时约值 3500 万～3600 万美元）',
     '同月 10 日前后',
     '不能保证资产绝对安全',
-    '出事时这种币可能被全部转走',
-    '陌生人或来路不明的活动，先让你签名、付费或交助记词的，基本都是骗局',
-    '存入资产可能获得收益',
+    '出事时这种币可能被转走很多',
+    '陌生人先让你签名、付费或交出助记词，先按骗局来处理',
+    '存款人也可能面对坏账、流动性和合约风险',
     '可能获得交易费或奖励',
     '这类工具能帮你查授权、撤授权，但不能保证资产不被盗',
     '#/c/08/4',
 ]
 need_en = [
-    'On most platforms, coins kept here cannot be used directly for a spot or contract order',
-    'Before its 2022 bankruptcy, FTX ranked third in the world by trading volume (according to a November report that year by The Verge)',
-    'sometimes you are the one getting paid',
-    'Connecting a wallet, by itself, usually does not lose the coins',
-    '15,079 fwDETH (worth about 35 to 36 million dollars at the time)',
-    'Around the 10th of that same month',
+    'The exact features differ by platform',
+    'FTX had ranked about third in the world by volume (according to a November report that year by The Verge)',
+    'sometimes you are the one who receives it',
+    'Connecting a wallet does not usually move the coins',
+    '15,079 fwDETH to a Permit phishing signature (then worth about 35 to 36 million dollars)',
+    'Around October 10 of the same month',
     'cannot guarantee that assets are absolutely safe',
-    'that coin may be transferred away in full',
-    'If a stranger, or an activity you cannot trace, first asks you to sign',
-    'Depositing an asset may earn a return',
+    'a large amount of that coin can be moved',
+    'If a stranger starts by asking you to sign',
+    'Suppliers also face bad debt',
     'may earn trading fees or rewards',
     'These tools can help you check and revoke approvals, but they cannot guarantee the assets will not be stolen',
-    'consider moving assets out while you still can',
+    'consider moving the remaining assets to an account',
     '#/c/08/4',
 ]
 for s in need_zh:
@@ -94,9 +108,9 @@ if "e.g. münchen.de or https://münchen.de" not in i18n:
     fail('English Punycode example was not updated')
 if "'hero.h1': 'Explore the Web3 Universe'" not in i18n or "'hero.h1': '探索 Web3 宇宙'" not in i18n:
     fail('hero titles')
-if "'hero.lead': 'Start from zero. Understand the on-chain world.'" not in i18n:
+if "'hero.lead': 'Meet Web3 in 3 minutes with May. No crypto needed.'" not in i18n:
     fail('English opening headline')
-if "'hero.cta': '开始探索'" not in i18n or "'hero.cta2': 'Learning Map'" not in i18n:
+if "'hero.cta': '开始第一课'" not in i18n or "'hero.cta2': 'Learning Map'" not in i18n:
     fail('hero buttons')
 if 'w3nv-progress-v2' not in app:
     fail('progress key changed')
