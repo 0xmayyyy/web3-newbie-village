@@ -1,0 +1,203 @@
+/* Reading palette shared by chapters, lessons, learning paths and the site header. */
+.course-theme {display:none}
+body[data-course-theme] {
+  --paper:#141c37; --oat:#0a1025; --bar:#1d2b50; --raised:#314474;
+  --copy:#f2f4ff; --secondary:#bbc7e5; --edge:#354b79; --emphasis:#f6d393;
+  --pressed:#f1ce93; --on-pressed:#1a203c;
+  color-scheme:dark;
+}
+body[data-course-theme=day] {
+  --paper:#fcfbf8; --oat:#f3f1ed; --bar:#f8f6f2; --raised:#ece6db;
+  --copy:#343330; --secondary:#77736c; --edge:#dedbd3; --emphasis:#946c45;
+  --pressed:#775538; --on-pressed:#fffdf9;
+  color-scheme:light;
+}
+body[data-course-theme] {
+  --course-border:var(--edge);--night-bg:var(--oat); --night-paper:var(--paper); --night-muted:var(--secondary);
+  --night-line:var(--edge); --night-accent:var(--emphasis); --night-text:var(--copy);
+  --night-mark:var(--emphasis); --night-nebula:var(--raised);
+  background:var(--oat)!important;color:var(--copy);
+}
+body[data-course-theme] #outer-starfield {display:none}
+body[data-course-theme] #main :is(.lb-root,.course-reader,.star-page) {
+  color-scheme:inherit;--bg:var(--oat);--panel:var(--bar);--text:var(--copy);--ink:var(--copy);
+  --read:var(--copy);--muted:var(--secondary);--dim:var(--secondary);--gold:var(--emphasis);
+  --purple:var(--emphasis);--line:var(--edge);--theme-border:var(--edge);--accent:var(--emphasis)!important;
+  color:var(--copy);
+}
+body[data-course-theme] #main .lb-root :is(.content-wrap,.content) {background:var(--paper);border-color:var(--edge)}
+body[data-course-theme] #main .lb-root .sidebar {background:var(--oat);scrollbar-color:var(--edge) transparent}
+body[data-course-theme] .lb-root .lesson-tools {margin-top:0}
+body[data-course-theme] #main :is(.star-hub,.star-page) :is(.star-crumb,.star-crumb a,.star-mod em,.star-lessons em,.star-mod small,.star-one) {color:var(--secondary)}
+body[data-course-theme] #main :is(.star-hub,.star-page) :is(h1,h2,.star-mod strong,.star-lessons strong) {color:var(--copy)}
+body[data-course-theme] #main :is(.star-hub,.star-page) :is(.eyebrow,.star-mod-id,.star-les-id) {color:var(--emphasis)}
+body[data-course-theme] #main :is(.star-hub .hero,.star-mod,.star-lessons a,.star-lessons .is-soon) {background:var(--paper);border-color:var(--edge);box-shadow:none}
+body[data-course-theme] #main :is(.star-mod,.star-lessons a):hover {background:var(--bar);border-color:var(--emphasis)}
+
+/* The segmented control stays visible outside the mobile drawer. */
+body[data-course-theme] .course-theme {
+  display:inline-flex;align-items:center;flex:none;padding:3px;gap:2px;
+  border:1px solid var(--edge);border-radius:30px;background:var(--oat);
+}
+.course-theme button {
+  display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;
+  color:var(--secondary);background:transparent;border:0;border-radius:24px;
+  padding:0 10px;min-height:32px;font:600 13px/1 system-ui;white-space:nowrap;
+}
+.course-theme svg {width:17px;height:17px}
+.course-theme button:hover {background:var(--raised)}
+.course-theme button[aria-pressed=true] {background:var(--pressed);color:var(--on-pressed)}
+.course-theme button:focus-visible {outline:2px solid var(--emphasis);outline-offset:2px}
+body[data-course-theme]>.topbar .topbar-in,
+body[data-course-theme]>.topbar :is(.topnav.is-open,.nav-overflow.is-open,.search-results) {
+  background:var(--bar)!important;color:var(--copy)!important;border-color:var(--edge)!important;
+  box-shadow:0 3px 14px #160f0710!important;
+}
+body[data-course-theme]>.topbar :is(.logo,.logo span,.topnav,.topnav a,.topnav button,.nav-menu,.lang-switch button,.search-results a) {
+  color:var(--copy)!important;text-shadow:none;
+}
+body[data-course-theme]>.topbar :is(.lang-switch,.nav-menu,.search input,.nav-donate) {
+  color:var(--copy)!important;background:var(--paper)!important;border-color:var(--edge)!important;
+}
+body[data-course-theme]>.topbar :is(.search-results span,.empty,.nav-overflow-label),
+body[data-course-theme]>.topbar .search input::placeholder {color:var(--secondary)!important}
+html body[data-course-theme]>.topbar .topnav :is(a[aria-current],.is-current,a:hover,button:hover),
+body[data-course-theme]>.topbar .search-results a:hover {
+  background:var(--raised)!important;color:var(--emphasis)!important;
+}
+body[data-course-theme]>.topbar .lang-switch button[aria-pressed=true] {background:var(--pressed)!important;color:var(--on-pressed)!important}
+@media(max-width:1260px){
+  .course-theme button span {display:none}
+  .course-theme button {width:32px;padding:0}
+}
+@media(max-width:700px){
+  body[data-course-theme]>.topbar {padding:calc(env(safe-area-inset-top) + 8px) 8px 0}
+  body[data-course-theme]>.topbar .topbar-in {gap:6px;padding:5px 7px;border-radius:28px}
+  body[data-course-theme] .course-theme {margin-left:auto;padding:2px}
+  body[data-course-theme]>.topbar .lang-switch {margin-left:0}
+  body[data-course-theme]>.topbar .topnav {background:var(--bar)!important}
+}
+@media(max-width:370px){
+  body[data-course-theme]>.topbar .logo span {display:none}
+}
+
+/* Reference chapters, glossary and guided routes use the older reader markup. */
+body[data-course-theme] #main .star-hub .hero p,
+body[data-course-theme] #main .star-hub .hero .sub {color:var(--secondary)}
+body[data-course-theme] #main :is(.lb-root,.star-page) :is(.listen-pill,.pill,.lb-prev,.listen-speed select) {
+  background:var(--bar);color:var(--emphasis);border-color:var(--edge);
+}
+body[data-course-theme] #main .lb-root .pr {--panel:var(--bar);--wash:transparent;--edge:var(--course-border)}
+body[data-course-theme] #main .lb-root .lesson-link.locked {color:var(--secondary)}
+body[data-course-theme] #main .lb-root .lesson-link.active {color:var(--emphasis)}
+body[data-course-theme] #main .lb-root .lesson-link.active:after {background:var(--raised)}
+body[data-course-theme] #main .lb-root .lesson-link:not(.active):hover {background:var(--bar)}
+body[data-course-theme] #main .lb-root .lesson-link.locked {opacity:1}
+body[data-course-theme] #main .lb-root .lesson-link .lock {color:var(--secondary)}
+body[data-course-theme] #main :is(.route-page,.course-reader.star-page) {
+  --ink:var(--copy);--muted:var(--secondary);--line:var(--edge);--surface:var(--paper);
+  --accent:var(--emphasis);--pink:var(--emphasis);color:var(--copy);
+}
+body[data-course-theme] #main :is(.route-page,.course-reader.star-page) :is(.reading,.ch-head,.steps a,.sec,.sec-plain,.widget,.sec-body,.toc-btn,.navbtn,.done-link,.slang input,.seg,.option,.opt,.table-wrap,th,td) {
+  color:var(--copy);background:var(--paper);border-color:var(--edge);box-shadow:none;
+}
+body[data-course-theme] #main :is(.route-page,.course-reader.star-page) :is(.tool-card,.ex-card,.summary,.ch-num,.badge-serious,.badge-meme,.callout,.promo,.ref-tag,.ex-warn,.pick-tag,.verify,code,.tag) {
+  background:var(--bar);color:var(--copy);border-color:var(--edge);box-shadow:none;
+}
+body[data-course-theme] #main :is(.route-page,.course-reader.star-page) :is(.prose,.prose p,.prose strong,.prose li,.prose h3,.sec-body p,.term dt,.seg button,.tool-head strong,.domain,.ch-head p,.term dd,.slang label,.w-note,.crumbs,.meta,.meta span,.toc,.toc-btn span) {color:var(--copy)}
+body[data-course-theme] #main :is(.route-page,.course-reader.star-page) :is(.crumbs a,.verify.ok,.domain,.tool-card a:not(.btn),.summary strong,.toc-btn:hover) {color:var(--emphasis)}
+body[data-course-theme] #main :is(.route-page,.course-reader.star-page) :is(.steps .cur a,.navbtn.primary,.btn,.seg button[aria-selected=true],.toc-btn.active) {
+  background:var(--pressed);color:var(--on-pressed);border-color:transparent;
+}
+body[data-course-theme] #main .route-page :is(.opt,.option) {border:1px solid var(--edge);padding:6px 10px;border-radius:8px}
+body[data-course-theme] #main .route-page :is(.opt,.option):hover {background:var(--raised)}
+body[data-course-theme] .footer-horizon,body[data-course-theme] .footer:before {display:none}
+body[data-course-theme] .footer :is(.footer-pill,.footer-sign,.footer-up,.footer-brand,.footer-arrow) {color:var(--copy)}
+body[data-course-theme] .footer .footer-pill {background:var(--bar);border-color:var(--edge)}
+body[data-course-theme] #main .course-reader .domain b {color:var(--copy)}
+body[data-course-theme] #main .slang input::placeholder {color:var(--secondary)}
+body[data-course-theme] #main .route-page .steps li {background:var(--paper)}
+body[data-course-theme] #main .route-page :is(.steps .cur,.opt.sel) {background:var(--pressed);color:var(--on-pressed)}
+body[data-course-theme=day] #main .star-reader .star-quiz button:not(.is-right,.is-wrong,[aria-pressed=true]) {background:var(--paper);border-color:var(--edge)}
+body[data-course-theme=day] #main .star-reader .star-quiz button:not(.is-right,.is-wrong):hover {background:var(--raised)}
+
+/* Embedded examples and exercises retain their right/wrong and market signals. */
+body[data-course-theme] #main .lb-root :is(.tool-card,.ex-card,.ex-warn,.promo,.et-result,table,th,td) {
+  background:var(--bar);border-color:var(--edge);color:var(--copy);
+}
+body[data-course-theme] #main .lb-root :is(.tool-card,.ex-card) a.btn,
+body[data-course-theme] #main .star-reader .navbtn.primary {
+  color:var(--on-pressed);background:var(--pressed);
+}
+body[data-course-theme] #main .lb-root a.btn span {color:inherit}
+body[data-course-theme] #main .lb-root :is(.chapter span,.breadcrumb i,.star-kicker,.a2-window,.ema-note,.et-result span,.a1-fields label,.a1 summary) {color:var(--emphasis)}
+body[data-course-theme] #main .course-reader :is(legend,summary) {color:var(--copy)}
+body[data-course-theme=day] #main .star-reader :is(.star-key span,.rsi-tick) {color:var(--secondary)}
+body[data-course-theme] #main .route-page :is(.src,a.ext:not(.btn),.domain) {color:var(--emphasis);background:transparent}
+body[data-course-theme] #main .lb-root :is(.verify,.ref-tag,.pick-tag) {background:var(--raised);border-color:var(--edge);color:var(--emphasis)}
+body[data-course-theme] #main .star-page :is(.star-kicker,.a2-window,.ema-note,.a1-fields label) {color:var(--emphasis)}
+body[data-course-theme=day] #main .star-page :is(.star-key span,.rsi-tick) {color:var(--secondary)!important}
+body[data-course-theme] #main .star-page .star-stage,
+body[data-course-theme] #main .star-page .a1 {
+  background:var(--bar);border-color:var(--edge);color:var(--copy);box-shadow:none;
+}
+body[data-course-theme] #main .star-page .star-lesson h3 {color:var(--emphasis)}
+body[data-course-theme] #main .star-lesson :is(.star-stage button,.star-quiz button,.star-submit):not(.is-right,.is-wrong,.on,[aria-pressed=true],[aria-selected=true]) {
+  background:var(--paper);color:var(--copy);border-color:var(--edge);
+}
+body[data-course-theme] #main .star-lesson :is(.star-stage button,.star-quiz button):is(.on,[aria-pressed=true],[aria-selected=true]):not(.is-right,.is-wrong) {
+  background:var(--pressed);color:var(--on-pressed);border-color:var(--pressed);
+}
+body[data-course-theme] #main .star-stage :is(.a2-scroll,.a1-svg,.rsi-chart,.a4-sample svg) {background:#171719}
+body[data-course-theme] #main .star-stage .rsi-axis {background:var(--oat)}
+
+/* Keep the reader controls and the illustration in the same palette. */
+body[data-course-theme=night] {
+  --highlight:#8daeff;
+  --course-glow:radial-gradient(ellipse at center,color-mix(in srgb,var(--highlight) 20%,transparent),transparent 70%);
+}
+body[data-course-theme=night] #main .lb-root :is(.section-heading .marker,.progress-line span) {
+  background:linear-gradient(120deg,var(--highlight),var(--emphasis));
+}
+body[data-course-theme=night] #main .lb-root .hero-art .chain-art .block {
+  background:linear-gradient(145deg,var(--raised),var(--bar));border-color:var(--highlight);
+  box-shadow:4px 6px 0 var(--oat),5px 7px 0 var(--edge);
+}
+body[data-course-theme] #main .lb-root :is(.role-tabs,.takeaway,.role-detail,.answer:not(.selected),.lesson-link.active:after) {
+  background:var(--bar);border-color:var(--edge);color:var(--copy);
+}
+body[data-course-theme] #main .lb-root .role-tab {color:var(--secondary)}
+body[data-course-theme] #main .lb-root .role-tab[aria-selected=true],
+body[data-course-theme] #main .lb-root .answer:not(.selected):hover {
+  color:var(--emphasis);border-color:var(--emphasis);background:var(--paper);
+}
+body[data-course-theme] #main .lb-root :is(.role-tab svg,.hero h1 em,.eyebrow,.takeaway b,.lesson-link.active) {color:var(--emphasis)}
+body[data-course-theme] #main .lb-root :is(.takeaway p,.role-detail p,.hero p) {color:var(--copy)}
+body[data-course-theme] #main .lb-root .takeaway {border-left-color:var(--emphasis)}
+body[data-course-theme] #main .lb-root .role-detail {background:transparent}
+body[data-course-theme] #main .lb-root .lesson-link.active:after {background:var(--raised)}
+
+body[data-course-theme=night] #main .lb-root .content-wrap {
+  background:radial-gradient(ellipse 49% 285px at 79% 182px,#455eff2b,transparent 85%),var(--paper)
+}
+body[data-course-theme=night] #main .lb-root .sidebar {
+  background:radial-gradient(ellipse 110% 330px at 0 0,#455eff35,transparent),var(--oat)
+}
+body[data-course-theme=night] #main .lb-root .role-tab:not([aria-selected=true]) svg,
+body[data-course-theme=night] #main .lb-root .sidebar-label {color:var(--highlight)}
+body[data-course-theme=night] #main .lb-root .lesson-link.active:after {
+ background:linear-gradient(100deg,var(--raised),transparent);border-left:2px solid var(--highlight)
+}
+body[data-course-theme=night] #main .lb-root .hero-art {background:var(--course-sky),var(--course-glow)}
+body[data-course-theme=night] #main .lb-root .role-tab[aria-selected=true] {background:var(--raised);border-color:var(--highlight)}
+body[data-course-theme=night]>.topbar .topbar-in {background:linear-gradient(105deg,var(--bar),var(--paper))!important}
+body[data-course-theme=night] #main .lb-root .content {background:transparent}
+
+/* Keep the tools directory in sync with the reader on mobile and desktop. */
+body[data-course-theme] #main .tools-reader :is(.reading,.tools-toc,.tools-toc-open,.toc-btn) {
+  background:var(--paper)!important;color:var(--copy)!important;border-color:var(--edge)!important;
+}
+body[data-course-theme] #main .tools-reader :is(.tools-toc-label,.toc-btn .idx) {color:var(--emphasis)}
+body[data-course-theme] #main .tools-reader .toc-btn.active {
+  background:var(--raised)!important;box-shadow:inset 4px 0 0 var(--emphasis)!important;
+}

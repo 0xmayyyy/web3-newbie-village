@@ -244,7 +244,37 @@
     return Object.assign(style, order.planets[i] || {chapters:[]});
   });
   var readerJumpTop = false;
-  try { localStorage.removeItem('web3-reader-theme'); } catch (eTheme) {}
+  var courseMode = 'night';
+  try {
+    if (localStorage.getItem('w3nv-lb-mode') === 'day') courseMode = 'day';
+  } catch (e) {}
+
+  function applyCourseMode() {
+    var day = courseMode === 'day';
+    document.body.dataset.courseTheme = courseMode;
+    document.body.classList.toggle('is-lb-day', day);
+    var root = main.querySelector('.lb-root');
+    if (root) root.dataset.mode = courseMode;
+    var controls = $('#course-theme');
+    controls.setAttribute('aria-label', LANG === 'en' ? 'Reading mode' : '阅读模式');
+    $$('button', controls).forEach(function (button) {
+      var sun = button.dataset.theme === 'day';
+      var label = LANG === 'en' ? (sun ? 'Day' : 'Night') : (sun ? '日间' : '夜间');
+      button.querySelector('span').textContent = label;
+      button.title = label + (LANG === 'en' ? ' mode' : '模式');
+      button.setAttribute('aria-label', button.title);
+      button.setAttribute('aria-pressed', String(sun === day));
+    });
+  }
+  $('#course-theme').addEventListener('click', function (e) {
+    var button = e.target.closest('button');
+    if (!button) return;
+    courseMode = button.dataset.theme;
+    try { localStorage.setItem('w3nv-lb-mode', courseMode); } catch (err) {}
+    applyCourseMode();
+    syncNavTone();
+    setHdr();
+  });
   function searchHeading(c, section) {
     var item = order.lookup(c.id,section);
     if (!item) return c.title;
@@ -1319,7 +1349,6 @@
   }
   function renderChapter(id, sec, keep) {
     stopLessonSpeech();
-    try { localStorage.removeItem('web3-reader-theme'); } catch (eTheme) {}
     var c = chap(id); if (!c) return renderHome();
     if (sec != null && !teachCanEnter(id, sec) && !enteredByPath() && !(location.protocol === 'file:' && /[?]read=1$/.test(location.hash))) {
       var dest = 0;
@@ -1606,87 +1635,6 @@
         '<p class="ex-warn"><span aria-hidden="true">⚠️</span> ' + esc(t('oc.warn')) + '</p></div>';
     }).join('') + '</div>';
   };
-  /* CEX 储备排行：DefiLlama 公开接口 https://api.llama.fi/cexs（无需 key，CORS 开放）。每次打开页面重新拉取，本地缓存最多 10 分钟，失败时回退缓存 */
-  function renderCex() {
-    var CLEAN_LABEL = t('cex.clean'), TOP_N = 20;
-    var KEY = 'cexrank-v3', TTL = 10 * 60 * 1000, mine = ['Binance', 'Bybit', 'Gate', 'HTX'];
-    var COLS = [
-      ['name', t('col.name'), 's'], ['currentTvl', t('col.tvl'), 'u'], ['cleanAssetsTvl', CLEAN_LABEL, 'u'],
-      ['inflows_24h', t('col.in24'), 'f'], ['inflows_1w', t('col.in7'), 'f'], ['inflows_1m', t('col.in30'), 'f'],
-      ['spotVolume', t('col.spot'), 'u'], ['derivVolume', t('col.deriv'), 'u'], ['oi', t('col.oi'), 'u'],
-      ['leverage', t('col.lev'), 'x'], ['auditor', t('col.auditor'), 's'], ['lastAuditDate', t('col.audit'), 'd']
-    ];
-    var st = { k: 'currentTvl', dir: -1, q: '' }, rows = [];
-    document.title = t('cex.title');
-    main.innerHTML = '<div class="cex-page"><nav class="crumbs" aria-label="' + esc(t('crumb.where')) + '"><a href="#/">' + esc(t('crumb.home')) + '</a> › <span>' + esc(t('cex.crumb')) + '</span></nav>' +
-      '<h1>' + esc(t('cex.h')) + '</h1><p class="lead">' + esc(t('cex.lead')) + '</p>' +
-      '<p class="cex-audit-note">' + esc(t('cex.auditNote')) + '</p>' +
-      '<div class="cex-tools"><label class="sr" for="cex-q">' + esc(t('cex.search')) + '</label><input id="cex-q" type="search" placeholder="' + esc(t('cex.search.ph')) + '" autocomplete="off"><span id="cex-count" class="w-note"></span></div>' +
-      '<div class="widget cexboard"><div id="cex-body"><p class="w-note">' + esc(t('cex.loading')) + '</p></div></div>' +
-      '<p class="w-note" id="cex-src">' + t('cex.src') + '<span id="cex-time"></span></p>' +
-      '<div class="callout cex-notes"><h2>' + esc(t('cex.notes')) + '</h2><ul>' +
-      '<li>' + t('cex.n1', { clean: esc(CLEAN_LABEL) }) + '</li>' +
-      '<li>' + t('cex.n2') + '</li>' +
-      '<li>' + t('cex.n3') + '</li>' +
-      '<li>' + t('cex.n4', { clean: esc(CLEAN_LABEL) }) + '</li>' +
-      '<li>' + t('cex.n5') + '</li>' +
-      '<li>' + t('cex.n6') + '</li>' +
-      '<li>' + t('cex.n7') + '</li>' +
-      '</ul></div></div>';
-    function money(n) {
-      if (n == null || isNaN(n)) return '';
-      var a = Math.abs(n), v = a >= 1e9 ? (a / 1e9).toFixed(3).replace(/\.?0+$/, '') + 'b' : a >= 1e6 ? (a / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'm' : Math.round(a).toLocaleString('en-US');
-      return (n < 0 ? '-' : '') + '$' + v;
-    }
-    function cell(x, c) {
-      var v = x[c[0]];
-      if (c[0] === 'name') return '<td class="nm">' + esc(v) + '</td>';
-      if (v == null || v === '') return '<td class="na">–</td>';
-      if (c[2] === 'u') return '<td>' + money(v) + '</td>';
-      if (c[2] === 'f') return '<td class="' + (v >= 0 ? 'pos' : 'neg') + '">' + (v > 0 ? '+' : '') + money(v) + '</td>';
-      if (c[2] === 'x') return '<td>' + (+v).toFixed(2).replace(/\.?0+$/, '') + 'x</td>';
-      if (c[2] === 'd') return '<td>' + esc(new Date(v * 1000).toISOString().slice(0, 10)) + '</td>';
-      if (c[0] === 'auditor' && x.auditLink) return '<td><a href="' + esc(x.auditLink) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(v) + '</a></td>';
-      return '<td>' + esc(v) + '</td>';
-    }
-    function draw() {
-      var q = st.q.toLowerCase().trim();
-      var list = rows.filter(function (x) { return !q || String(x.name).toLowerCase().indexOf(q) >= 0; }).sort(function (a, b) {
-        var va = a[st.k], vb = b[st.k];
-        if (va == null || va === '') return 1; if (vb == null || vb === '') return -1;
-        return (typeof va === 'string' ? va.localeCompare(vb) : va - vb) * st.dir;
-      });
-      $('#cex-count').textContent = t('cex.count', { n: list.length });
-      $('#cex-body').innerHTML = '<div class="table-wrap" tabindex="0"><table><thead><tr><th>#</th>' + COLS.map(function (c) {
-        var on = st.k === c[0];
-        return '<th' + (on ? ' aria-sort="' + (st.dir > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" class="th-sort" data-k="' + c[0] + '">' + c[1] + (on ? (st.dir > 0 ? ' ▲' : ' ▼') : '') + '</button></th>';
-      }).join('') + '</tr></thead><tbody>' + list.map(function (x, i) {
-        return '<tr' + (mine.indexOf(x.name) >= 0 ? ' class="hl"' : '') + '><td>' + (i + 1) + '</td>' + COLS.map(function (c) { return cell(x, c); }).join('') + '</tr>';
-      }).join('') + '</tbody></table></div>';
-      $$('.th-sort', main).forEach(function (b) { b.addEventListener('click', function () {
-        var k = b.getAttribute('data-k'); if (st.k === k) st.dir = -st.dir; else { st.k = k; st.dir = k === 'name' || k === 'auditor' ? 1 : -1; } draw();
-        var nb = $('.th-sort[data-k="' + k + '"]', main); if (nb) nb.focus();
-      }); });
-    }
-    function show(d, when, stale) {
-      rows = d; $('#cex-time').textContent = t('cex.time', { t: new Date(when).toLocaleString(LANG === 'en' ? 'en-US' : 'zh-CN', { hour12: false, timeZone: 'Asia/Shanghai' }) }) + (stale ? t('cex.stale') : ''); draw();
-    }
-    $('#cex-q').addEventListener('input', function (e) { st.q = e.target.value; if (rows.length) draw(); });
-    var c = null; try { c = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-    if (c && Date.now() - c.t < TTL) { show(c.rows, c.t); return; }
-    if (c && c.rows) show(c.rows, c.t);
-    fetch('https://api.llama.fi/cexs').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
-      var keep = COLS.map(function (x) { return x[0]; }).concat(['auditLink']);
-      var list = (d.cexs || []).filter(function (x) { return x.name; }).map(function (x) { var o = {}; keep.forEach(function (k) { if (x[k] != null) o[k] = x[k]; }); return o; }).sort(function (a, b) { return (b.currentTvl || 0) - (a.currentTvl || 0); }).slice(0, TOP_N);
-      if (!list.length) throw 'empty';
-      var t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify({ t: t, rows: list })); } catch (e) {}
-      if ($('#cex-body')) show(list, t);
-    }).catch(function () {
-      if (!$('#cex-body')) return;
-      if (c && c.rows) show(c.rows, c.t, true);
-      else $('#cex-body').innerHTML = '<p class="w-note">' + t('cex.fail') + '</p>';
-    });
-  }
   W.quiz = function (el) {
     var QUIZ = quizBank();
     var picked = {};
@@ -2304,7 +2252,6 @@
       if (parts.length === 3 && /^\d\d$/.test(b) && /^\d\d$/.test(c)) return '#/star/' + b + '/' + c;
     }
     if (a === 'lab' && parts.length === 1) return '#/lab';
-    if (a === 'cex' && parts.length === 1) return '#/cex';
     if (a === 'punycode' && parts.length === 1) return '#/punycode';
     if (a === 'r' && /^(new|buy|protect)$/.test(b || '')) {
       if (parts.length === 2) return '#/r/' + b;
@@ -2351,17 +2298,16 @@
     document.body.classList.remove('is-lb', 'is-lb-day');
     var h = currentHash(), m = h.match(/^#\/c\/(\d\d)(?:\/(\d+))?/);
     $$('.topbar .search-results').forEach(function (b) { b.hidden = true; });
-    var rm = h.match(/^#\/r\/(\w+)(?:\/(\d+))?/), cx = /^#\/cex/.test(h), py = /^#\/punycode/.test(h), lab = /^#\/lab(?:$|[/?#])/.test(h);
+    var rm = h.match(/^#\/r\/(\w+)(?:\/(\d+))?/), py = /^#\/punycode/.test(h), lab = /^#\/lab(?:$|[/?#])/.test(h);
     var star = h.match(/^#\/star(?:\/(\d\d))?(?:\/(\d\d))?$/);
     var planetRoute = h.match(/^#\/p\/(entry|safety|trade|wallet|world|chance)(?:\/(\d\d|09-2))?$/);
-    document.body.classList.toggle('is-home', !m && !planetRoute && !rm && !cx && !py && !lab && !star);
+    document.body.classList.toggle('is-home', !m && !planetRoute && !rm && !py && !lab && !star);
     document.body.classList.toggle('is-star', !!star);
     document.body.classList.toggle('is-lab', lab);
     if (!lab && window.Lab && Lab.mounted) Lab.unmount();
     document.body.classList.toggle('is-reader', !!m || !!planetRoute);
     if (window.TEACH) TEACH.syncStarfield(!!m || !!star || !!planetRoute);
-    if (cx) { renderCex(); if (!keep) window.scrollTo(0, 0); }
-    else if (py) { renderPuny(); if (!keep) window.scrollTo(0, 0); }
+    if (py) { renderPuny(); if (!keep) window.scrollTo(0, 0); }
     else if (lab) {
       if (keep && window.Lab && Lab.mounted && Lab.setLang) Lab.setLang(LANG);
       else { renderLab(); if (!keep) window.scrollTo(0, 0); }
@@ -2381,6 +2327,8 @@
     else if (rm) renderRoute(rm[1], rm[2] ? +rm[2] : 0, keep);
     else if (m) renderChapter(m[1], m[2] != null ? +m[2] : null, keep);
     else { renderHome(); if (!keep && !pendingAnchor) window.scrollTo(0, 0); }
+    if (m || planetRoute || rm || star) applyCourseMode();
+    else delete document.body.dataset.courseTheme;
     setHdr();
     if (!keep && h && h !== '#/' && !(m && m[2])) main.focus({ preventScroll: true });
     setNavOpen(false);
@@ -2437,12 +2385,10 @@
     var id = m ? m[1] : '';
     var onPlanet = /^#\/p\/(entry|safety|trade|wallet|world|chance)(?:\/|$)/.test(h);
     var key = 'explore';
-    if (/^#\/cex/.test(h)) key = 'cex';
-    else if (/^#\/punycode/.test(h)) key = 'puny';
+    if (/^#\/punycode/.test(h)) key = 'puny';
     else if (/^#\/lab(?:$|[/?#])/.test(h)) key = 'lab';
     else if (/^#\/r\//.test(h)) key = 'courses';
     else if (id === '14') key = 'tools';
-    else if (id === '13') key = 'slang';
     else if (m || onPlanet || /^#\/star(?:\/|$)/.test(h)) key = 'courses';
     else if (document.body.classList.contains('is-home')) {
       var toc = document.getElementById('h-toc');
@@ -2453,18 +2399,19 @@
       else a.removeAttribute('aria-current');
     });
     var more = $('#nav-more');
-    if (more) more.classList.toggle('is-current', key === 'cex' || key === 'slang' || key === 'puny');
+    if (more) more.classList.toggle('is-current', key === 'tools' || key === 'puny');
   }
   function syncNavTone() {
-    document.body.classList.add('nav-on-dark');
+    var mode = document.body.dataset.courseTheme;
+    document.body.classList.toggle('nav-on-dark', mode !== 'day');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', '#0D1022');
+    if (meta) meta.setAttribute('content', mode === 'day' ? '#f3f1ed' : mode === 'night' ? '#1d2b50' : '#0D1022');
     markNav();
   }
   function snapshotInputs() {
     function val(id) { var el = document.getElementById(id); return el ? el.value : null; }
     var modeBtn = document.querySelector('.slang [data-m][aria-selected="true"]');
-    return { qTop: val('q-top'), qHome: val('q-home'), slang: val('slang-q'), slangMode: modeBtn ? modeBtn.getAttribute('data-m') : null, cex: val('cex-q'), puny: val('puny-in'), y: window.scrollY };
+    return { qTop: val('q-top'), qHome: val('q-home'), slang: val('slang-q'), slangMode: modeBtn ? modeBtn.getAttribute('data-m') : null, puny: val('puny-in'), y: window.scrollY };
   }
   function restoreInputs(s) {
     function setv(id, v) {
@@ -2476,7 +2423,6 @@
     }
     setv('q-top', s.qTop);
     setv('q-home', s.qHome);
-    setv('cex-q', s.cex);
     setv('puny-in', s.puny);
     if (s.slang != null && $('#slang-q')) {
       $('#slang-q').value = s.slang;

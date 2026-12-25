@@ -1351,12 +1351,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://0xmay.space/cex/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://0xmay.space/punycode/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>

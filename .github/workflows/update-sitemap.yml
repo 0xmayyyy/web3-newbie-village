@@ -15,6 +15,7 @@ on:
       - 'js/star-*.js'
       - 'js/i18n.js'
       - 'js/app.js'
+      - 'js/course-order.js'
       - 'js/lab.js'
       - 'js/punycode.js'
       - 'index.html'
@@ -52,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- sitemap.xml robots.txt index.html c p star lab cex punycode r
+          git add -A -- sitemap.xml robots.txt index.html c p star lab punycode r
           if git diff --cached --quiet; then
             echo "Sitemap already matches the course data."
             exit 0

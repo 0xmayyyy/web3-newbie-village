@@ -495,10 +495,6 @@
       menu: en ? 'Lessons' : '目录',
       save: en ? 'Save a note' : '收藏笔记',
       saved: en ? 'Saved' : '已收藏',
-      day: en ? 'Day mode' : '日间模式',
-      night: en ? 'Night mode' : '夜间模式',
-      toDay: en ? 'Switch to day mode' : '切换至日间模式',
-      toNight: en ? 'Switch to night mode' : '切换至夜间模式',
       caption: en ? 'Open a card to read the original text of this lesson.' : '点开卡片，查看这一节的原文。',
       quizBadge: en ? 'Checked as soon as you answer' : '一点就对答案',
       progress: function (n, m) { return en ? 'Finished ' + n + ' / ' + m + ' lessons' : '已完成 ' + n + ' / ' + m + ' 节'; },
@@ -658,28 +654,6 @@
     return '<div class="sidebar-label">' + image + label + '</div>';
   }
 
-  function mode() {
-    try { return localStorage.getItem('w3nv-lb-mode') === 'day' ? 'day' : 'night'; } catch (e) { return 'night'; }
-  }
-
-  function sun() {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>';
-  }
-  function moon() {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.2A9 9 0 019.8 3.4a9 9 0 1010.8 10.8z"/></svg>';
-  }
-
-  function paintTheme(root) {
-    var day = root.getAttribute('data-mode') === 'day';
-    document.body.classList.toggle('is-lb-day', day);
-    var button = root.querySelector('#lb-mode');
-    var pack = root._lb && root._lb.pack;
-    if (!button || !pack) return;
-    button.innerHTML = (day ? sun() : moon()) + '<span class="theme-label">' + (day ? pack.day : pack.night) + '</span>';
-    button.setAttribute('aria-pressed', day ? 'true' : 'false');
-    button.setAttribute('aria-label', day ? pack.toNight : pack.toDay);
-  }
-
   function bookKey(index, chapterId) { return (chapterId || '01') + '-' + index; }
   function readBooks() {
     try {
@@ -800,7 +774,6 @@
     var plainIntro = !!built.plain;
     var proseLead = built.prose || null;
     var afterNodes = built.after || null;
-    var day = mode() === 'day';
     var artType = artForTitle(ctx.title);
     var lessonNo = ('0' + (ctx.pos + 1)).slice(-2);
     var sectionKind = 'intro';
@@ -845,7 +818,7 @@
     ctx.sections.forEach(function (item) { if (ctx.passed(item.i)) passedN++; });
     var pct = ctx.total ? Math.round(passedN / ctx.total * 100) : 0;
     main.innerHTML =
-      '<div class="lb-root lesson-blocks"' + (day ? ' data-mode="day"' : '') + '>' +
+      '<div class="lb-root lesson-blocks">' +
       SPRITE +
       '<div class="mobile-progress" aria-hidden="true"><span id="lb-mobile-progress" style="width:' + pct + '%"></span></div>' +
       '<div class="scrim" id="lb-scrim"></div>' +
@@ -886,7 +859,6 @@
       chapterId: ctx.chapterId || '01'
     };
     current = root._lb;
-    paintTheme(root);
 
     var afterHost = root.querySelector('#lb-after');
     if (afterHost && afterNodes && afterNodes.length) {
@@ -1004,7 +976,7 @@
 
   function lessonTools(pack, esc) {
     return '<div class="lesson-tools"><button type="button" class="mobilebar" id="lb-menu-button" aria-expanded="false" aria-controls="lb-sidebar">' +
-      icon('menu') + esc(pack.menu) + '</button><button type="button" class="theme-switch" id="lb-mode"></button></div>';
+      icon('menu') + esc(pack.menu) + '</button></div>';
   }
   function bindTools(root, ctx) {
     function menu(open) {
@@ -1025,14 +997,6 @@
         menu(false);
         location.hash = '#/c/' + (ctx.chapterId || '01') + '/' + btn.getAttribute('data-sec');
       });
-    });
-    var themeBtn = root.querySelector('#lb-mode');
-    if (themeBtn) themeBtn.addEventListener('click', function () {
-      var next = root.getAttribute('data-mode') === 'day' ? 'night' : 'day';
-      if (next === 'day') root.setAttribute('data-mode', 'day');
-      else root.removeAttribute('data-mode');
-      try { localStorage.setItem('w3nv-lb-mode', next); } catch (e) {}
-      paintTheme(root);
     });
     root.addEventListener('keydown', function(e) {
       if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
@@ -1060,7 +1024,6 @@
     document.body.classList.add('is-lb');
     root.className = 'lb-root lesson-blocks star-reader';
     root._lb = {pack:pack};
-    if (mode() === 'day') root.setAttribute('data-mode','day');
     var art = window.LessonArt.draw(chapterId,Number(lesson.id)-1,true);
     root.innerHTML = SPRITE + '<div class="scrim" id="lb-scrim"></div><div class="shell"><aside class="sidebar" id="lb-sidebar" aria-label="' +
       api.esc(pack.lessons) + '"><a class="back-home" href="#/star">' + icon('grid') + api.t('atlas.advanced.name') +
@@ -1085,7 +1048,6 @@
     var definition=article.querySelector('.star-prose');
     definition.querySelector('h3').textContent = scene.querySelector('h3').textContent;
     scene.replaceWith(definition);
-    paintTheme(root);
     bindTools(root, {});
     function progress() {
       var n=0;

@@ -104,7 +104,7 @@ body:has(#main .star-hub, #main>.star-page:not(.course-reader)) {background:var(
 /* Course nights use the map palette. Keep the stars at the edges, away from reading text. */
 body:is(.is-lb,.is-star,.is-reader):not(.is-lb-day) {
   --course-sky: url(../assets/planets/night/constellation.svg) center/contain no-repeat;
-  --course-glow: radial-gradient(ellipse at 53% 50%,#28629e42,transparent 68%);
+  --course-glow: radial-gradient(ellipse at 53% 50%,#61616542,transparent 68%);
   --course-star: polygon(50% 0,60% 35%,100% 50%,60% 63%,50% 100%,40% 63%,0 50%,40% 35%);
   background:var(--night-bg);
   color:var(--night-text);
@@ -112,15 +112,15 @@ body:is(.is-lb,.is-star,.is-reader):not(.is-lb-day) {
 .lb-root:not([data-mode=day]),
 body:is(.is-lb,.is-star,.is-reader):not(.is-lb-day) .course-reader {
   --bg:var(--night-bg); --panel:var(--night-paper); --text:var(--night-text);
-  --muted:var(--night-muted); --dim:#99adc4; --ink:var(--text); --read:#e0e8f3;
+  --muted:var(--night-muted); --dim:#acadb1; --ink:var(--text); --read:#e9e9ea;
   --line:var(--night-line); --gold:var(--night-accent); --purple:var(--night-mark);
   --theme-border:var(--line);
   accent-color:var(--gold);
 }
-.lb-root:not([data-mode=day]) ::selection {background:#365981;color:white}
+.lb-root:not([data-mode=day]) ::selection {background:#59595e;color:white}
 .lb-root:not([data-mode=day]) .sidebar {
-  background:linear-gradient(180deg,#11233a8c,transparent 300px),var(--bg);
-  scrollbar-color:#364964 transparent;
+  background:linear-gradient(180deg,#2525268c,transparent 300px),var(--bg);
+  scrollbar-color:#4b4b4f transparent;
 }
 .lb-root:not([data-mode=day]) .sidebar-label {
   font:500 10px/1.5 system-ui,sans-serif;letter-spacing:.16em;color:var(--gold);
@@ -130,17 +130,17 @@ body:is(.is-lb,.is-star,.is-reader):not(.is-lb-day) .course-reader {
 .lb-root:not([data-mode=day]) .journey-orb {
   flex:none;width:56px;height:51px;margin-left:-5px;
   background-position:center;background-size:135% auto;background-repeat:no-repeat;
-  filter:drop-shadow(0 0 8px #77bdff30);
+  filter:drop-shadow(0 0 8px #b9b9bd30);
 }
 .lb-root:not([data-mode=day]) .chapter {color:var(--read)}
 .lb-root:not([data-mode=day]) .chapter span {border-color:#e7c48850;background:#edcc9610;flex:none}
 .lb-root:not([data-mode=day]) :is(.progress-line,.mobile-progress) {background:var(--line)}
-.lb-root:not([data-mode=day]) :is(.progress-line,.mobile-progress) span {background:linear-gradient(90deg,#6399c8,#aedbf1,var(--gold))}
+.lb-root:not([data-mode=day]) :is(.progress-line,.mobile-progress) span {background:linear-gradient(90deg,#939398,#ceced1,var(--gold))}
 .lb-root:not([data-mode=day]) .lesson-link.locked {color:var(--dim)}
-.lb-root:not([data-mode=day]) .lesson-link .lock {color:#8da2b9}
-.lb-root:not([data-mode=day]) .lesson-link:not(.completed) .node {border-color:#4a617a}
+.lb-root:not([data-mode=day]) .lesson-link .lock {color:#a1a1a5}
+.lb-root:not([data-mode=day]) .lesson-link:not(.completed) .node {border-color:#606064}
 .lb-root:not([data-mode=day]) .lesson-link.active {color:var(--gold)}
-.lb-root:not([data-mode=day]) .lesson-link.active:after {background:linear-gradient(105deg,#e7bc7218,#456da021)}
+.lb-root:not([data-mode=day]) .lesson-link.active:after {background:linear-gradient(105deg,#e7bc7218,#70707521)}
 .lb-root:not([data-mode=day]) .lesson-link.active .node {border-color:var(--gold);box-shadow:0 0 0 4px #efcd8a12,0 0 14px #efcd8a2a}
 .lb-root:not([data-mode=day]) .lesson-link.active:not(.completed) .node:after {width:10px;height:11px;clip-path:var(--course-star);background:var(--gold)}
 .lb-root:not([data-mode=day]) .lesson-link.active.completed .node:after {display:none}
@@ -149,7 +149,7 @@ body:is(.is-lb,.is-star,.is-reader):not(.is-lb-day) .course-reader {
 .lb-root:not([data-mode=day]) .content .breadcrumb a:hover {color:var(--gold)}
 .lb-root:not([data-mode=day]) .content :is(.hero h1,.reader-intro h1,.section-heading h2,.reading>section h3) {color:var(--text)}
 .lb-root:not([data-mode=day]) .content .hero h1 em {color:var(--gold)}
-.lb-root:not([data-mode=day]) .content :is(.hero p,.star-one,.section-caption,.detail-example) {color:#bdccde}
+.lb-root:not([data-mode=day]) .content :is(.hero p,.star-one,.section-caption,.detail-example) {color:#cccccf}
 
 /* Chapter headings and their illustrations */
 body:is(.is-lb,.is-star):not(.is-lb-day) :is(.lesson-meta .eyebrow,.reading .star-kicker) {
@@ -162,83 +162,83 @@ body:is(.is-lb,.is-star):not(.is-lb-day) :is(.lesson-meta .eyebrow,.reading .sta
   background:var(--course-sky),var(--course-glow);
 }
 .lb-root:not([data-mode=day]) .hero-art .planet {
-  background:radial-gradient(circle at 27% 20%,#e5f3ff,#92c5ed 13%,#3f729e 32%,#1e4164 52%,#0b172a 78%);
-  box-shadow:inset -12px -14px 20px #061124a8,inset 2px 2px 9px #fff3cc99,0 0 36px #579dd541;
+  background:radial-gradient(circle at 27% 20%,#f2f2f2,#bebec1 13%,#6c6c71 32%,#3f4043 52%,#1a1a1b 78%);
+  box-shadow:inset -12px -14px 20px #141516a8,inset 2px 2px 9px #fff3cc99,0 0 36px #93949941;
 }
-.lb-root:not([data-mode=day]) .hero-art .satellite {color:var(--gold);background:var(--panel);border-color:#416181}
-.lb-root:not([data-mode=day]) .hero-art .orbit {border-color:#99c6e73d}
+.lb-root:not([data-mode=day]) .hero-art .satellite {color:var(--gold);background:var(--panel);border-color:#5f5f63}
+.lb-root:not([data-mode=day]) .hero-art .orbit {border-color:#bebfc23d}
 .lb-root:not([data-mode=day]) :is(.hero,.reader-intro) {position:relative}
 .lb-root:not([data-mode=day]) :is(.hero,.reader-intro):after {
   content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
-  background:linear-gradient(90deg,transparent 35%,#8dbee465 66%,#edcd93 78%,#8dbee465 87%,transparent);
+  background:linear-gradient(90deg,transparent 35%,#b7b7ba65 66%,#edcd93 78%,#b7b7ba65 87%,transparent);
 }
 .lb-root:not([data-mode=day]) .section-heading .marker,
 .star-reader:not([data-mode=day]) .reading>section h3:before {
-  width:5px;height:17px;flex:none;border-radius:3px;background:linear-gradient(#a5daff,#507fad);
-  box-shadow:0 0 10px #5caff838;
+  width:5px;height:17px;flex:none;border-radius:3px;background:linear-gradient(#d1d1d3,#7b7c82);
+  box-shadow:0 0 10px #a8a8ac38;
 }
 .star-reader:not([data-mode=day]) .reading :is(.star-pit,.quiz-deck) h3:before {background:var(--gold)}
 .lb-root:not([data-mode=day]) :is(.theme-switch,.pill,.lb-prev,.listen-pill) {
-  background:var(--panel);border-color:#32475e;color:var(--read);
+  background:var(--panel);border-color:#46464a;color:var(--read);
 }
 .lb-root:not([data-mode=day]) :is(.theme-switch,.pill,.lb-prev,.listen-pill):is(:hover,[aria-pressed=true]) {color:var(--gold);border-color:#b49c71}
-.lb-root:not([data-mode=day]) .role-tabs {background:#0c1727}
+.lb-root:not([data-mode=day]) .role-tabs {background:#19191a}
 .lb-root:not([data-mode=day]) .role-tab svg {color:var(--muted)}
-.lb-root:not([data-mode=day]) .role-tab[aria-selected=true] {background:#1a3048;border-color:#466482;color:var(--text)}
+.lb-root:not([data-mode=day]) .role-tab[aria-selected=true] {background:#303032;border-color:#626266;color:var(--text)}
 .lb-root:not([data-mode=day]) .role-tab[aria-selected=true] svg {color:var(--gold)}
 .lb-root:not([data-mode=day]) .takeaway {background:linear-gradient(105deg,#e8c3870f,transparent);border-color:#d8b77f}
 .lb-root:not([data-mode=day]) .content :is(.takeaway b,.takeaway-icon,.footer-status strong) {color:var(--gold)}
-.lb-root:not([data-mode=day]) .pr {--wash:#639cd312;--edge:#34516c}
+.lb-root:not([data-mode=day]) .pr {--wash:#98999e12;--edge:#4e4e52}
 .lb-root:not([data-mode=day]) table {background:var(--panel)}
-.lb-root:not([data-mode=day]) th {background:#1b3047}
+.lb-root:not([data-mode=day]) th {background:#303032}
 .lb-root:not([data-mode=day]) .next-button:disabled {color:var(--dim);background:var(--panel);border-color:var(--line)}
 
 /* Interactive lessons use the same shell colours. Keep plot series and feedback colours intact. */
 .is-star:not(.is-lb) .course-reader .star-lesson {
   background:url(../assets/planets/night/constellation.svg) right 2% top 8px / min(44%,400px) auto no-repeat,
-    radial-gradient(ellipse 480px 290px at 85% 0,#20446582,transparent),linear-gradient(var(--panel),var(--bg) 820px);
-  border-color:#293e56;box-shadow:0 18px 56px #01091642;
+    radial-gradient(ellipse 480px 290px at 85% 0,#41414482,transparent),linear-gradient(var(--panel),var(--bg) 820px);
+  border-color:#3e3e41;box-shadow:0 18px 56px #0b0b0c42;
 }
 .is-star:not(.is-lb) :is(.star-crumb,.star-one,.star-feedback:not(.is-right,.is-wrong)) {color:var(--night-muted)}
 .is-star:not(.is-lb) .star-lesson h3 {color:var(--gold)}
 .is-star:not(.is-lb) .star-mascot {background:var(--bg);border:1px solid var(--line)}
-.is-star:not(.is-lb) .star-stage {background:linear-gradient(155deg,#142a43,#0a1626);border:1px solid #2a435d}
+.is-star:not(.is-lb) .star-stage {background:linear-gradient(155deg,#2a2a2d,#171719);border:1px solid #424245}
 .is-star:not(.is-lb) :is(.a1,.ob-tabs,.ob-types,.ob-picks button:not(.on),.star-submit,.liq input,.listen-pill) {
-  background:var(--panel);border-color:#36506b;color:var(--text);
+  background:var(--panel);border-color:#4e4f53;color:var(--text);
 }
 .is-star:not(.is-lb) :is(.a2-scroll,.a4-sample svg,.rsi-chart,.rsi-axis,.ob) {background:var(--bg)}
 .is-star:not(.is-lb) .a1-flag {background:#d9ae631c;color:var(--gold)}
 .is-star:not(.is-lb) .reading.star-lesson h1 {
   font:700 clamp(24px,2.5vw,35px)/1.4 system-ui,sans-serif;color:var(--ink);margin:20px 0;text-wrap:pretty;
 }
-.is-star:not(.is-lb) #star-chart svg > rect[fill="#120e21"]:first-of-type {fill:var(--bg)}
+.is-star:not(.is-lb) #star-chart svg > rect[fill="#171718"]:first-of-type {fill:var(--bg)}
 .lb-root:not([data-mode=day]) .course-reader .ch03-lab {
-  background:radial-gradient(ellipse at 92% 0%,#28446266,transparent 56%),var(--panel);
-  border-color:#304b68;
+  background:radial-gradient(ellipse at 92% 0%,#43434766,transparent 56%),var(--panel);
+  border-color:#4a4a4e;
 }
 .lb-root:not([data-mode=day]) .course-reader .ch03-lab :is(.lab-cols div,.lab-stats div,.lab-book li,.lab-facts li,input,.lab-result) {
   background:var(--bg);border-color:var(--line);color:var(--text);
 }
 .lb-root:not([data-mode=day]) .course-reader .ch03-lab button:not([aria-pressed=true],.is-right,.is-wrong,.active,.on) {
-  border-color:#426180;background:#19324c;
+  border-color:#5f5f63;background:#313134;
 }
 .star-reader:not([data-mode=day]) .star-stage .a1 {background:var(--panel);border:1px solid var(--line)}
 body:is(.is-star,.is-lb):not(.is-lb-day) :is(.reading .quiz-deck,#lb-quiz-slot .quiz) {
-  background:linear-gradient(135deg,#142841,transparent 62%),var(--night-paper);
-  border:1px solid #304861;border-radius:18px;padding:clamp(16px,2.2vw,28px);
+  background:linear-gradient(135deg,#292a2c,transparent 62%),var(--night-paper);
+  border:1px solid #47474a;border-radius:18px;padding:clamp(16px,2.2vw,28px);
 }
 body:is(.is-star,.is-lb):not(.is-lb-day) :is(.quiz-position,.quiz-badge) {color:var(--night-accent)}
 body:is(.is-star,.is-lb):not(.is-lb-day) .reading :is(.star-quiz button,.quiz .answer):not(.is-right,.is-wrong,.selected,[aria-pressed=true]) {
-  background:#09152599;color:var(--night-text);border-color:#334c68;
+  background:#16161899;color:var(--night-text);border-color:#4c4c4f;
 }
 body:is(.is-star,.is-lb):not(.is-lb-day) .reading :is(.star-quiz button,.quiz .answer):not(.is-right,.is-wrong,.selected):hover {
-  background:#1a324c;border-color:var(--night-mark);
+  background:#323234;border-color:var(--night-mark);
 }
 body:is(.is-star,.is-lb):not(.is-lb-day) .reading :is(.next-button:enabled,.navbtn.primary,[data-quiz-next],.star-go) {
   background:var(--night-accent);color:var(--night-bg);border-color:transparent;
 }
 body:is(.is-star,.is-lb):not(.is-lb-day) .reading :is(.navbtn:not(.primary),[data-quiz-back]) {
-  background:var(--night-paper);color:var(--night-text);border-color:#344962;
+  background:var(--night-paper);color:var(--night-text);border-color:#49494d;
 }
 @media(max-width:700px) {
   .is-star:not(.is-lb) .course-reader .star-lesson {background-size:60% auto,100% 210px,100% 100%;background-repeat:no-repeat}
@@ -248,30 +248,30 @@ body:is(.is-star,.is-lb):not(.is-lb-day) .reading :is(.navbtn:not(.primary),[dat
 
 /* Embedded tools and exercises have their own nested panels. */
 body:is(.is-reader,.is-star):not(.is-lb-day) .course-reader :is(.tool-card,.ex-card,.table-wrap,table,td,.slang-top input,.slang .seg,.event-time) {
-  background:var(--panel);border-color:#344963;color:var(--text);
+  background:var(--panel);border-color:#4a4a4d;color:var(--text);
 }
-body:is(.is-reader,.is-star):not(.is-lb-day) .course-reader th {background:#1c334e;border-color:#3f5773;color:var(--text)}
+body:is(.is-reader,.is-star):not(.is-lb-day) .course-reader th {background:#343436;border-color:#57575b;color:var(--text)}
 .is-reader:not(.is-lb-day) .course-reader :is(.slang .term dd,.slang .seg button:not([aria-selected=true]),.w-note,.domain,.promo-domain) {color:var(--muted)}
 .is-reader:not(.is-lb-day) .slang-top input::placeholder {color:var(--dim)}
-.is-reader:not(.is-lb-day) .course-reader :is(.slang .badge-serious,.promo,.verify:not(.ok),.ex-card p.ex-warn) {background:#203651;color:var(--text);border-color:#3d526f}
+.is-reader:not(.is-lb-day) .course-reader :is(.slang .badge-serious,.promo,.verify:not(.ok),.ex-card p.ex-warn) {background:#37373a;color:var(--text);border-color:#545458}
 .is-reader:not(.is-lb-day) .course-reader .slang .term {border-color:var(--line)}
 .lb-root:not([data-mode=day]) :is(.wallet-art,.code-panel) {
-  background:linear-gradient(140deg,#436989,#12263d 80%);border-color:#95bcdd8c;
-  box-shadow:inset 0 1px 3px #d4ecff36,12px 16px 36px #03102588;
+  background:linear-gradient(140deg,#636469,#272728 80%);border-color:#b7b7bb8c;
+  box-shadow:inset 0 1px 3px #e9e9ea36,12px 16px 36px #14141488;
 }
-.lb-root:not([data-mode=day]) .wallet-flap {background:#213c59;border-color:#587797}
+.lb-root:not([data-mode=day]) .wallet-flap {background:#3b3c3f;border-color:#75757a}
 .lb-root:not([data-mode=day]) .ch03-lab .ch04-card {background:var(--bg)}
 .lb-root:not([data-mode=day]) .ch03-lab button[aria-pressed=true] {background:#493e2e;border-color:var(--gold);color:#ffe4b7}
 .is-star:not(.is-lb-day) .course-reader :is(.ob,.pc,.event-time input,.event-time select,.pc-field input,.pc-field select,.a1-fields input,.liq input) {
-  background:var(--bg);border-color:#354e68;color:var(--text);
+  background:var(--bg);border-color:#4d4d50;color:var(--text);
 }
 .is-star:not(.is-lb-day) .course-reader :is(.ob-types,.ob-tabs,.pc-tabs,.pc-result,.event-time .et-result,.event-time button) {
-  background:#192d45;border-color:#3f5976;color:var(--text);
+  background:#2e2e30;border-color:#58585d;color:var(--text);
 }
 .is-star:not(.is-lb-day) .course-reader :is(.a1,.a1-modes,.a3-scenarios,.a3-switch) button:not([aria-pressed=true],.on,.is-right,.is-wrong,.pc-calc,[data-check],.a4-reveal) {
-  background:#192d45;border-color:#3f5976;color:var(--text);
+  background:#2e2e30;border-color:#58585d;color:var(--text);
 }
-.is-star:not(.is-lb-day) .course-reader :is(.ob-types .on,.pc-tabs button[aria-pressed=true]) {background:#2a4563;color:var(--gold)}
+.is-star:not(.is-lb-day) .course-reader :is(.ob-types .on,.pc-tabs button[aria-pressed=true]) {background:#454548;color:var(--gold)}
 .is-star:not(.is-lb-day) .course-reader :is(.pc-calc,.a1 .ob-picks button.on,.event-time button:hover) {
   background:var(--gold);border-color:var(--gold);color:var(--bg);
 }
@@ -283,9 +283,9 @@ body:is(.is-reader,.is-star):not(.is-lb-day) .course-reader th {background:#1c33
 .is-star:not(.is-lb-day) .event-time .et-result span {color:var(--read)}
 
 .lb-root:not([data-mode=day]) .chain-art .block {
-  background:linear-gradient(145deg,#31567b,#142942 70%,#0f2036);
-  border-color:#729dc2;box-shadow:5px 7px 0 #0b1728,6px 8px 0 #426388,inset 1px 1px 0 #bfdeff29;
-  color:#d3e7fa;
+  background:linear-gradient(145deg,#545458,#2a2a2c 70%,#222223);
+  border-color:#97989d;box-shadow:5px 7px 0 #19191a,6px 8px 0 #626368,inset 1px 1px 0 #dedee029;
+  color:#e6e6e7;
 }
 .lb-root:not([data-mode=day]) .chain-art .block svg {color:var(--gold)}
 .lb-root:not([data-mode=day]) .chain-dash {background:var(--gold);box-shadow:0 0 8px #ffd89866}

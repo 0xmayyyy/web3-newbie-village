@@ -22,7 +22,7 @@ const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://' + fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim();
 const CHECK = process.argv.indexOf('--check') !== -1;
 const MARKER = 'w3nv-course-entry';
-const GENERATED_ROOTS = ['c', 'p', 'star', 'lab', 'cex', 'punycode', 'r'];
+const GENERATED_ROOTS = ['c', 'p', 'star', 'lab', 'punycode', 'r'];
 const SITEMAP_NS = 'http://www.sitemaps.org/schemas/sitemap/0.9';
 
 if (ORIGIN !== 'https://0xmay.space') {
@@ -327,17 +327,6 @@ function collect(site) {
     descZh: clip(lab.zh, 160),
     descEn: clip(lab.en, 160),
     lastmod: fileDate('js/lab.js'),
-    changefreq: 'weekly',
-    priority: '0.5'
-  });
-  add({
-    group: 'tool',
-    path: '/cex/',
-    hash: '#/cex',
-    titleZh: zh['cex.title'],
-    descZh: clip(zh['cex.lead'], 160),
-    descEn: clip(en['cex.lead'], 160),
-    lastmod: fileDate('js/app.js'),
     changefreq: 'weekly',
     priority: '0.5'
   });
