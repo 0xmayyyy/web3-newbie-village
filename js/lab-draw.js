@@ -467,17 +467,17 @@
   function lineHex(item) {
     if (item.color === 'green') return '#3dbe7a';
     if (item.color === 'red') return '#e15b64';
-    return '#e6c79e';
+    return 'var(--gold)';
   }
   function drawItem(item, width, on) {
-    var stroke = (item.type === 'hline' || item.type === 'trend') ? lineHex(item) : (on ? '#fff' : '#e6c79e');
+    var stroke = (item.type === 'hline' || item.type === 'trend') ? lineHex(item) : (on ? 'var(--ink)' : 'var(--gold)');
     var widthPx = on ? 2.6 : 1.6;
     var grab = on || tool === 'select';
     if (item.type === 'hline') {
       var y = series.priceToCoordinate(item.price);
       if (y == null) return '';
       return '<line x1="0" y1="' + y + '" x2="' + width + '" y2="' + y + '" stroke="' + stroke + '" stroke-width="' + widthPx + '"></line>' +
-        '<text x="8" y="' + (y - 6) + '" fill="#f5efff" font-size="11">' + item.price.toFixed(item.price >= 100 ? 1 : 2) + '</text>' +
+        '<text x="8" y="' + (y - 6) + '" fill="var(--ink)" font-size="11">' + item.price.toFixed(item.price >= 100 ? 1 : 2) + '</text>' +
         (grab ? grabLine(item.id, 0, y, width, y) : '');
     }
     var a = toXY(item.a.time, item.a.price);
@@ -503,9 +503,9 @@
       var right = toXY(Math.max(item.a.time, item.b.time), price);
       if (!left || !right) return '';
       var label = level.toFixed(3).replace(/0+$/, '').replace(/\.$/, '') + ' ' + price.toFixed(price >= 100 ? 1 : 2);
-      return '<line x1="' + left.x + '" y1="' + left.y + '" x2="' + right.x + '" y2="' + right.y + '" stroke="#c4b5fd" stroke-width="1.4"></line>' +
+      return '<line x1="' + left.x + '" y1="' + left.y + '" x2="' + right.x + '" y2="' + right.y + '" stroke="var(--chart-violet)" stroke-width="1.4"></line>' +
         (grab ? grabLine(item.id, left.x, left.y, right.x, right.y) : '') +
-        '<text x="' + (right.x + 4) + '" y="' + (right.y - 4) + '" fill="#f5efff" font-size="11">' + label + '</text>';
+        '<text x="' + (right.x + 4) + '" y="' + (right.y - 4) + '" fill="var(--ink)" font-size="11">' + label + '</text>';
     }).join('');
     return lines + '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + stroke + '" stroke-dasharray="4 3"></line>' +
       (grab ? grabLine(item.id, a.x, a.y, b.x, b.y) : '') +

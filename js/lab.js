@@ -654,7 +654,7 @@ async function fetchUsdCny(force = false) {
   usdCnyPromise = (async () => {
     try {
       const data = await fetchJSONFallback([
-        "/api/fx",
+        ...(window.LAB_USE_PROXY ? ["/api/fx"] : []),
         "https://api.frankfurter.dev/v1/latest?from=USD&to=CNY",
         "https://api.frankfurter.app/latest?from=USD&to=CNY",
         "https://open.er-api.com/v6/latest/USD",
@@ -781,7 +781,7 @@ async function fetchKlines(interval, limit, extra = {}) {
   if (extra.endTime) params.set("endTime", String(extra.endTime));
   const query = params.toString();
   const urls = [];
-  if (location.protocol !== 'file:') urls.push('/api/klines?' + query);
+  if (window.LAB_USE_PROXY) urls.push('/api/klines?' + query);
   urls.push('https://data-api.binance.vision/api/v3/klines?' + query);
   urls.push('https://api.binance.com/api/v3/klines?' + query);
   return fetchJSONFallback(urls, data => {
@@ -794,7 +794,7 @@ async function fetchKlines(interval, limit, extra = {}) {
 async function fetchTicker() {
   const pair = currentCoin().pair;
   const urls = [];
-  if (location.protocol !== 'file:') urls.push('/api/ticker?symbol=' + pair);
+  if (window.LAB_USE_PROXY) urls.push('/api/ticker?symbol=' + pair);
   urls.push('https://data-api.binance.vision/api/v3/ticker/24hr?symbol=' + pair);
   urls.push('https://api.binance.com/api/v3/ticker/24hr?symbol=' + pair);
   return fetchJSONFallback(urls, t => {
@@ -1196,26 +1196,68 @@ function setMarketState(mode) {
   setLive(mode === "live", label);
 }
 
-function chartOptions() {
+// Canvas colors must be resolved strings. Update the live charts without
+// replacing their series, changing the visible range or reloading quotes.
+let ink;
+function syncTheme() {
+  const root = document.getElementById('lab-root');
+  if (!root) return;
+  const css = getComputedStyle(root);
+  const read = key => css.getPropertyValue('--'+key).trim();
+  ink = {
+    axis:read('ink-2'), edge:read('line'), grid:read('chart-grid'),
+    gold:read('gold'), blue:read('blue'), violet:read('chart-violet'),
+    up:read('chart-up'), down:read('chart-down'), bull:read('bull'), bear:read('bear')
+  };
+  for (const chart of [priceChart,cycleChart]) {
+    if (chart) chart.applyOptions(chartPaint());
+  }
+  candleSeries?.applyOptions(candlePaint());
+  for (const series of [villageEma20,villageMacdDif,cycleThisSeries]) series?.applyOptions({color:ink.gold});
+  for (const series of [villageEma50,villageMacdDea]) series?.applyOptions({color:ink.violet});
+  cyclePrevSeries?.applyOptions({color:ink.blue});
+  for (const series of [candleSeries,cyclePrevSeries,villageMacdDif]) {
+    const plugin = v18MarkerPlugins.get(series);
+    if (plugin) plugin.setMarkers(paintMarkers(series,plugin.markers()));
+  }
+  if (priceChart) requestAnimationFrame(drawVillageSmcOverlay);
+}
+function candlePaint() {
   return {
-    autoSize: true,
+    upColor:ink.up, borderUpColor:ink.up, wickUpColor:ink.up,
+    downColor:ink.down, borderDownColor:ink.down, wickDownColor:ink.down
+  };
+}
+function chartPaint() {
+  return {
     layout: {
       background: { color: "transparent" },
-      textColor: "#aebfd3",
+      textColor: ink.axis,
       fontFamily: "Outfit, PingFang SC, sans-serif",
       panes: {
-        separatorColor: "rgba(113, 155, 197, 0.36)",
-        separatorHoverColor: "rgba(233, 201, 142, 0.95)",
+        separatorColor: ink.edge,
+        separatorHoverColor: ink.gold,
       },
     },
     grid: {
-      vertLines: { color: "rgba(135,174,212,0.08)" },
-      horzLines: { color: "rgba(135,174,212,0.08)" },
+      vertLines: { color: ink.grid },
+      horzLines: { color: ink.grid },
     },
-    crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
-    rightPriceScale: { borderColor: "rgba(135,174,212,0.19)", scaleMargins: { top: 0.06, bottom: 0.22 } },
+    rightPriceScale: {borderColor:ink.edge},
+    timeScale: {borderColor:ink.edge},
+    crosshair: {
+      vertLine: {color:ink.axis,labelBackgroundColor:ink.gold},
+      horzLine: {color:ink.axis,labelBackgroundColor:ink.gold}
+    }
+  };
+}
+function chartOptions() {
+  return {
+    autoSize: true,
+    ...chartPaint(),
+    rightPriceScale: { borderColor: ink.edge, scaleMargins: { top: 0.06, bottom: 0.22 } },
     timeScale: {
-      borderColor: "rgba(135,174,212,0.19)",
+      borderColor: ink.edge,
       timeVisible: true,
       secondsVisible: false,
     },
@@ -1239,11 +1281,19 @@ function chartOptions() {
 }
 
 const v18MarkerPlugins = new WeakMap();
+function paintMarkers(series,markers) {
+  return markers.map(marker => {
+    const color = series === cyclePrevSeries ? ink.blue :
+      marker.shape === 'circle' ? (marker.position === 'aboveBar' ? ink.blue : ink.gold) :
+      marker.shape === 'arrowUp' ? ink.bull : ink.bear;
+    return {...marker,color:marker.tone === 'warn' ? ink.gold : color};
+  });
+}
 function v18SetMarkers(series, markers) {
   if (!series || !window.LightweightCharts?.createSeriesMarkers) return;
   let plugin=v18MarkerPlugins.get(series);
   if(!plugin){plugin=LightweightCharts.createSeriesMarkers(series,[]);v18MarkerPlugins.set(series,plugin)}
-  plugin.setMarkers(markers);
+  plugin.setMarkers(paintMarkers(series,markers));
 }
 function legendEsc(value) {
   return String(value).replace(/[&<>]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]));
@@ -1283,7 +1333,7 @@ function paintLegends(time) {
   const chg = row.close - base;
   const pct = base ? (chg / base) * 100 : 0;
   const up = row.close >= (found.prev ? found.prev.close : row.open);
-  const col = up ? "#62dbb2" : "#ff9398";
+  const col = up ? "var(--bull)" : "var(--bear)";
   const sign = chg > 0 ? "+" : (chg < 0 ? "−" : "");
   const en = labLang() === "en";
   const tf = tfLabel(state.tf);
@@ -1307,9 +1357,9 @@ function paintLegends(time) {
     return;
   }
   const hist = pack.dif - pack.dea;
-  const hcol = hist >= 0 ? "#62dbb2" : "#ff9398";
-  macd.innerHTML = '<span class="tv-meta">MACD 12 26 9</span> <span style="color:#e9c078">DIF ' + macdNumber(pack.dif) +
-    '</span> <span style="color:#a18af2">DEA ' + macdNumber(pack.dea) + '</span> <span style="color:' + hcol + '">' +
+  const hcol = hist >= 0 ? "var(--bull)" : "var(--bear)";
+  macd.innerHTML = '<span class="tv-meta">MACD 12 26 9</span> <span style="color:var(--gold)">DIF ' + macdNumber(pack.dif) +
+    '</span> <span style="color:var(--chart-violet)">DEA ' + macdNumber(pack.dea) + '</span> <span style="color:' + hcol + '">' +
     (en ? "Hist " : "柱 ") + macdNumber(hist) + "</span>";
 }
 function ensurePriceChart() {
@@ -1320,14 +1370,7 @@ function ensurePriceChart() {
     if (!host || document.getElementById("ohlc-legend")) return;
     host.insertAdjacentHTML("beforeend", '<div id="ohlc-legend" class="tv-legend"></div><div id="macd-legend" class="tv-legend"></div>');
   })();
-  candleSeries = priceChart.addSeries(LightweightCharts.CandlestickSeries, {
-    upColor: "#38b99a",
-    downColor: "#ea626d",
-    borderUpColor: "#38b99a",
-    borderDownColor: "#ea626d",
-    wickUpColor: "#38b99a",
-    wickDownColor: "#ea626d",
-  });
+  candleSeries = priceChart.addSeries(LightweightCharts.CandlestickSeries, candlePaint());
   volumeSeries = priceChart.addSeries(LightweightCharts.HistogramSeries, {
     priceFormat: { type: "volume" },
     priceScaleId: "vol",
@@ -1339,8 +1382,8 @@ function ensurePriceChart() {
   });
   // V18: MACD uses pane 1 of the SAME chart (not a second chart).
   villageMacdHist = priceChart.addSeries(LightweightCharts.HistogramSeries, {priceLineVisible:false,lastValueVisible:false,priceScaleId:'right'}, 1);
-  villageMacdDif = priceChart.addSeries(LightweightCharts.LineSeries, {color:'#e9c078',lineWidth:2,priceLineVisible:false,lastValueVisible:false}, 1);
-  villageMacdDea = priceChart.addSeries(LightweightCharts.LineSeries, {color:'#a18af2',lineWidth:2,priceLineVisible:false,lastValueVisible:false}, 1);
+  villageMacdDif = priceChart.addSeries(LightweightCharts.LineSeries, {color:ink.gold,lineWidth:2,priceLineVisible:false,lastValueVisible:false}, 1);
+  villageMacdDea = priceChart.addSeries(LightweightCharts.LineSeries, {color:ink.violet,lineWidth:2,priceLineVisible:false,lastValueVisible:false}, 1);
   try{priceChart.panes()[0].setHeight(550);priceChart.panes()[1].setHeight(185)}catch(e){}
   priceChart.subscribeCrosshairMove(p=>{
     labHoverTime = p && p.time ? p.time : null;
@@ -1358,19 +1401,19 @@ function ensureCycleChart() {
   if (cycleChart) return;
   cycleChart = LightweightCharts.createChart($("cycle-chart"), {
     ...chartOptions(),
-    rightPriceScale: { borderColor: "rgba(135,174,212,0.19)", scaleMargins: { top: 0.12, bottom: 0.08 } },
-    timeScale: { borderColor: "rgba(135,174,212,0.19)", timeVisible: false },
+    rightPriceScale: { borderColor: ink.edge, scaleMargins: { top: 0.12, bottom: 0.08 } },
+    timeScale: { borderColor: ink.edge, timeVisible: false },
     localization: {
       priceFormatter: (p) => p.toFixed(0),
     },
   });
   cycleThisSeries = cycleChart.addSeries(LightweightCharts.LineSeries, {
-    color: "#c4a35a",
+    color: ink.gold,
     lineWidth: 2,
     title: labT("本周期", "This cycle"),
   });
   cyclePrevSeries = cycleChart.addSeries(LightweightCharts.LineSeries, {
-    color: "#77bbf3",
+    color: ink.blue,
     lineWidth: 2,
     title: labT("上周期", "Prior cycle"),
   });
@@ -1700,7 +1743,7 @@ function paintCycleNote() {
   el.textContent = windowNote + labT(' 各自起点为 100。近 90 个完整交易日及上周期同期涨跌分别为 ',' Each starts at 100. Change over the latest 90 full daily bars and the matched window: ') +
     [s.currRet,s.prevRet].map(x=>(100*x).toFixed(2)+'%').join(' / ');
   if (cyclePrevSeries && s.ftxTime) {
-    v18SetMarkers(cyclePrevSeries, [{ time: s.ftxTime, position: "belowBar", color: "#77bbf3", shape: "arrowUp", text: labT("上周期 FTX", "Prior cycle · FTX") }]);
+    v18SetMarkers(cyclePrevSeries, [{ time: s.ftxTime, position: "belowBar", shape: "arrowUp", text: labT("上周期 FTX", "Prior cycle · FTX") }]);
   }
 }
 async function loadCycle(seq = loadSeq) {
@@ -1731,7 +1774,6 @@ async function loadCycle(seq = loadSeq) {
       {
         time: curr[ftxIdx].time,
         position: "belowBar",
-        color: "#77bbf3",
         shape: "arrowUp",
         text: labT("上周期 FTX", "Prior cycle · FTX"),
       },
@@ -2467,14 +2509,14 @@ function isBullKind(kind) {
 }
 
 function markerStyle(kind) {
-  if (kind === "news") return { color: "#77bbf3", shape: "circle", position: "aboveBar" };
-  if (kind === "macro") return { color: "#7a5c14", shape: "circle", position: "belowBar" };
+  if (kind === "news") return { shape: "circle", position: "aboveBar" };
+  if (kind === "macro") return { shape: "circle", position: "belowBar" };
   const meta = annoMeta(kind) || {};
   if (meta.tone === "warn" || kind === "resist") {
-    return { color: "#efd19c", shape: isBullKind(kind) ? "arrowUp" : "arrowDown", position: isBullKind(kind) ? "belowBar" : "aboveBar" };
+    return { tone:"warn", shape: isBullKind(kind) ? "arrowUp" : "arrowDown", position: isBullKind(kind) ? "belowBar" : "aboveBar" };
   }
-  if (isBullKind(kind)) return { color: "#38b99a", shape: "arrowUp", position: "belowBar" };
-  return { color: "#ea626d", shape: "arrowDown", position: "aboveBar" };
+  if (isBullKind(kind)) return { shape: "arrowUp", position: "belowBar" };
+  return { shape: "arrowDown", position: "aboveBar" };
 }
 
 function refreshAnnoDisplay() {
@@ -2484,7 +2526,7 @@ function refreshAnnoDisplay() {
     return {
       time: a.time,
       position: style.position,
-      color: style.color,
+      tone: style.tone,
       shape: style.shape,
       text: "",
     };
@@ -3127,7 +3169,7 @@ function histogramColor(value) {
   return value >= 0 ? 'rgba(75,203,170,.65)' : 'rgba(230,113,133,.65)';
 }
 function lineFrom(rows,arr){return rows.flatMap((r,i)=>Number.isFinite(arr[i])?[{time:r.time,value:arr[i]}]:[])}
-function renderVillageStudies(rows){if(!rows?.length||!priceChart)return;const closes=rows.map(r=>r.close);const e20=ema(closes,20),e50=ema(closes,50);if(!villageEma20){villageEma20=priceChart.addSeries(LightweightCharts.LineSeries, {color:'#f4cb82',lineWidth:2,priceLineVisible:false,lastValueVisible:false,title:''});villageEma50=priceChart.addSeries(LightweightCharts.LineSeries, {color:'#9d8af3',lineWidth:2,priceLineVisible:false,lastValueVisible:false,title:''});villageSmcHi=priceChart.addSeries(LightweightCharts.LineSeries, {color:'rgba(247,164,135,.65)',lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false,title:''});villageSmcLo=priceChart.addSeries(LightweightCharts.LineSeries, {color:'rgba(100,220,190,.65)',lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false,title:''})}villageEma20.setData(villageStudies.ema20?lineFrom(rows,e20):[]);villageEma50.setData(villageStudies.ema50?lineFrom(rows,e50):[]);
+function renderVillageStudies(rows){if(!rows?.length||!priceChart)return;const closes=rows.map(r=>r.close);const e20=ema(closes,20),e50=ema(closes,50);if(!villageEma20){villageEma20=priceChart.addSeries(LightweightCharts.LineSeries, {color:ink.gold,lineWidth:2,priceLineVisible:false,lastValueVisible:false,title:''});villageEma50=priceChart.addSeries(LightweightCharts.LineSeries, {color:ink.violet,lineWidth:2,priceLineVisible:false,lastValueVisible:false,title:''});villageSmcHi=priceChart.addSeries(LightweightCharts.LineSeries, {color:'rgba(247,164,135,.65)',lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false,title:''});villageSmcLo=priceChart.addSeries(LightweightCharts.LineSeries, {color:'rgba(100,220,190,.65)',lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false,title:''})}villageEma20.setData(villageStudies.ema20?lineFrom(rows,e20):[]);villageEma50.setData(villageStudies.ema50?lineFrom(rows,e50):[]);
 const closedN=closedCount(rows);
 window.villageSmcOverlayData=smcStructure(rows);
 requestAnimationFrame(drawVillageSmcOverlay);
@@ -3146,8 +3188,8 @@ const crosses=[];
 for(let i=1;i<closedN;i++){
  if(![dif[i],alignedDea[i],dif[i-1],alignedDea[i-1]].every(Number.isFinite))continue;
  const before=dif[i-1]-alignedDea[i-1],now=dif[i]-alignedDea[i];
- if(before<=0&&now>0)crosses.push({time:rows[i].time,position:'belowBar',color:'#52d9a5',shape:'arrowUp',text:labT('金叉','Bull cross')});
- else if(before>=0&&now<0)crosses.push({time:rows[i].time,position:'aboveBar',color:'#fa8192',shape:'arrowDown',text:labT('死叉','Bear cross')});
+ if(before<=0&&now>0)crosses.push({time:rows[i].time,position:'belowBar',shape:'arrowUp',text:labT('金叉','Bull cross')});
+ else if(before>=0&&now<0)crosses.push({time:rows[i].time,position:'aboveBar',shape:'arrowDown',text:labT('死叉','Bear cross')});
 }
 // Limit visible labels to recent events; retain actual MACD crossing locations.
 v18SetMarkers(villageMacdDif, villageStudies.macd?crosses.slice(-24):[]);}
@@ -3236,9 +3278,9 @@ function drawVillageSmcOverlay(){
  if(right-left<12||bottom-top<2)continue;
  const color=z.bull?'#3aab88':'#c16b78';
  make('rect',{x:left,y:top,width:right-left,height:bottom-top,rx:2,fill:color,'fill-opacity':'.22',stroke:color,'stroke-opacity':'.6','stroke-width':'1'});
- const t=make('text',{x:left+8,y:top+Math.min(14,Math.max(11,(bottom-top)/2+3)),fill:z.bull?'#8bd5ba':'#e6a1a9','font-size':'10','font-weight':'600'});t.textContent='FVG';
+ const t=make('text',{x:left+8,y:top+Math.min(14,Math.max(11,(bottom-top)/2+3)),fill:z.bull?ink.bull:ink.bear,'font-size':'10','font-weight':'600'});t.textContent='FVG';
  }
- for(let e of events){const x1=x(e.from),x2=x(e.to),yy=y(e.price);if([x1,x2,yy].some(v=>v==null)||yy<0||yy>h)continue;const c=e.kind==='CHoCH'?'#b28b58':'#748ca8';
+ for(let e of events){const x1=x(e.from),x2=x(e.to),yy=y(e.price);if([x1,x2,yy].some(v=>v==null)||yy<0||yy>h)continue;const c=e.kind==='CHoCH'?ink.gold:ink.axis;
  make('line',{x1:Math.max(0,x1),y1:yy,x2:Math.min(w,x2),y2:yy,stroke:c,'stroke-width':'1.5','stroke-dasharray':e.kind==='CHoCH'?'5 3':'none'});
  const t=make('text',{x:Math.max(8,Math.min(w-54,(x1+x2)/2-17)),y:Math.max(12,yy-7),fill:c,'font-size':'11','font-weight':'700'});t.textContent=e.kind;
  }
@@ -3293,10 +3335,13 @@ function initLabFullscreen(){
 }
 
   window.Lab = {
+    syncTheme,
     mounted: false,
     setLang: function (lang) {
       labLangCode = lang === "en" ? "en" : "zh";
       applyLabI18n(document.getElementById("lab-root"));
+      const toggle = document.getElementById('lab-studies');
+      if (toggle) toggle.textContent = labT('指标与信号','Indicators and signals');
       if ($("clock")) $("clock").textContent = clockText();
       updateCoinChrome();
       const fsBtn = document.getElementById("chart-fullscreen-btn");
@@ -3336,6 +3381,20 @@ function initLabFullscreen(){
       this.mounted = true;
       root.innerHTML = '<div class="lab-root" id="lab-root">' + LAB_HTML + '</div>';
       applyLabI18n(document.getElementById('lab-root'));
+      const studies = document.querySelector('#lab-root #anno-toggles');
+      if (studies) {
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.id = 'lab-studies';
+        toggle.setAttribute('aria-controls','anno-toggles');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.textContent = labT('指标与信号','Indicators and signals');
+        studies.before(toggle);
+        labListen(toggle,'click',()=>{
+          const shown = studies.closest('#market-chart-card').classList.toggle('show-studies');
+          toggle.setAttribute('aria-expanded',String(shown));
+        });
+      }
       ensureLabFonts();
       ensureChartsLib().then(function () {
         if (!labAlive) return;

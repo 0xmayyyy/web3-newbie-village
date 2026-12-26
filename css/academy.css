@@ -1,0 +1,156 @@
+/* Navigation and the reader's local study log */
+body {
+  --log-bg:var(--paper,#141c37); --log-ink:var(--copy,#f2f4ff);
+  --log-accent:var(--emphasis,#f6d393); --log-line:var(--edge,#46567a);
+}
+#open-study,#find-open,#find-close,.atlas-links button,.save-star,#study-center button {
+  border:none;background:none;font:inherit;color:inherit;cursor:pointer
+}
+#open-study {display:block;text-align:left;padding:10px 14px;width:100%;font-size:14px}
+#open-study:hover {color:var(--log-accent)}
+#find-open,#find-close,#lab-studies {display:none}
+#study-center {
+  width:min(92vw,490px);max-height:85dvh;box-sizing:border-box;border-radius:22px;
+  padding:clamp(16px,5vw,28px);background:var(--log-bg);color:var(--log-ink);
+  border:1px solid var(--log-line);line-height:1.65;font-size:15px;overscroll-behavior:contain
+}
+#study-center::backdrop {background:#05091ac2}
+#study-center h2 {margin:0}
+#study-center .log-close {float:right;font-size:25px;width:40px;line-height:40px}
+#study-center details {border-top:1px solid var(--log-line);padding:10px 0}
+#study-center summary {cursor:pointer;padding-block:5px;font-weight:bold}
+#study-center a,.save-star,.atlas-links button,.preview-note a {color:var(--log-accent)}
+#study-center .log-row {display:flex;gap:9px;align-items:center;padding:7px 0;text-decoration:none}
+#study-center progress {min-width:34px;flex:1;height:8px;accent-color:var(--log-accent)}
+#study-center .size-row {display:flex;align-items:center;gap:6px;margin-bottom:18px}
+.size-row button,#study-center #certificate,.save-star,.atlas-links button {
+  border:1px solid var(--log-line)!important;border-radius:20px;padding:6px 12px
+}
+#study-center [aria-pressed=true] {background:var(--pressed,#f6d393);color:var(--on-pressed,#10172c)}
+.save-star {margin-left:10px;letter-spacing:normal}
+.preview-note,.loading-course {padding:14px;text-align:center;color:var(--log-ink);background:var(--log-bg)}
+body[data-type-size=large] {--lesson-size:19px}
+body[data-type-size=largest] {--lesson-size:21px}
+body:is([data-type-size=large],[data-type-size=largest]) #main :is(.lb-root,.reading) :is(p,li,.option,blockquote):not(.star-kicker) {
+  font-size:var(--lesson-size)!important;line-height:1.85!important;overflow-wrap:anywhere
+}
+.atlas-links {align-items:center;flex-wrap:wrap}
+.planet-card :is(.orb,.planet-wrap) {position:relative}
+.orbit-stat {
+  position:absolute;bottom:2%;left:50%;transform:translateX(-50%);z-index:2;
+  font:600 12px/1.6 system-ui;white-space:nowrap;letter-spacing:0;color:#edf2ff;
+  padding:0 8px;border-radius:20px;background:#101935e8;border:1px solid #7389bb
+}
+.current-planet .orbit-stat {color:#ffdda2;border-color:currentColor;box-shadow:0 0 16px #ffd18f66}
+@media(max-width:700px) {
+  body .topbar #find-open {display:grid;place-items:center;width:36px;height:40px;flex:none;padding:0;color:var(--log-ink);margin-left:auto}
+  body .topbar #site-find {display:none!important}
+  body .topbar #site-find.finding {
+    position:absolute!important;display:flex!important;align-items:center;inset:0 8px!important;
+    flex:none;width:auto!important;max-width:none!important;background:var(--log-bg);z-index:100
+  }
+  #site-find #q-top {flex:1;font-size:16px!important;min-width:0}
+  #site-find #find-close {display:block;font-size:25px;color:var(--log-ink);width:44px;height:44px;flex:none}
+  .topbar #site-find .search-results {position:absolute!important;top:100%!important;inset-inline:0!important;width:auto!important;max-height:55dvh;overflow:auto;overscroll-behavior:contain}
+  body #lab-root #market-chart-card:not(.show-studies) :is(.anno-guide,#anno-toggles) {display:none!important}
+  #lab-root #lab-studies {display:block;cursor:pointer;background:var(--paper);color:var(--gold);padding:8px 12px;border:1px solid var(--line);border-radius:18px;font-size:14px}
+  #lab-studies::after {content:" ＋"}
+  #lab-studies[aria-expanded=true]::after {content:" −"}
+}
+@media(max-width:365px) {body .topbar .logo span {display:none!important}}
+@media print {
+  body:has(#print-proof)>:not(#print-proof) {display:none!important}
+  #print-proof {padding:14%;border:5px double #926639;color:#161f3a;text-align:center;background:white}
+}
+@media(max-width:979px) {#open-study {font-size:16px;padding:12px 10px;text-align:left}}
+
+/* Tool surfaces inherit the reader palette, with separate colors for data and warnings. */
+body[data-course-theme] :is(.puny-page,#lab-root) {
+  --muted-tool:var(--secondary);
+  --blue:#a7cfff; --blue-soft:#22365b;
+  --warn:#ffbf83; --warn-bg:#41302e;
+  --tool-shadow:0 10px 32px #03091b24;
+  color:var(--copy);color-scheme:inherit
+}
+body[data-course-theme=day] :is(.puny-page,#lab-root) {
+  --muted-tool:#6a6157;
+  --blue:#245782; --blue-soft:#e4eff9;
+  --warn:#8a3b0c; --warn-bg:#ffead5;
+  --tool-shadow:0 8px 26px #5d43230b
+}
+#main .puny-page :is(h1,h2,h3,.puny-label,.puny-ex-h,.puny-odd-host,.puny-chart p,.puny-row code,.puny-url-line code) {color:var(--copy)}
+#main .puny-page :is(.lead,.crumbs,.puny-dir,.puny-k,.puny-ex small,.puny-chart-note) {color:var(--muted-tool)!important}
+#main .puny-page :is(.crumbs a,.copied) {color:var(--emphasis)}
+#main .puny-page :is(.widget.puny,.puny-table-wrap) {
+  background:var(--paper);color:var(--copy);border-color:var(--edge);box-shadow:var(--tool-shadow)
+}
+#main .puny-page :is(.puny-ex,.puny-row,.puny-tip,.puny-table,.puny-table td,.puny-input) {
+  background:var(--bar);color:var(--copy);border-color:var(--edge);box-shadow:none
+}
+#main .puny-page :is(.puny-input,.puny-table td) {background:var(--paper)}
+#main .puny-input::placeholder {color:var(--muted-tool)}
+#main .puny-page :is(.puny-ex:hover,.puny-ex[aria-pressed=true],.puny-input:focus) {border-color:var(--emphasis)}
+#main .puny-page :is(.puny-ex[aria-pressed=true],.puny-table th,.puny-glyph) {
+  background:var(--raised);color:var(--copy)
+}
+#main .puny-page :is(.puny-table th,.puny-url-line) {border-color:var(--edge)}
+#main .puny-page .puny-ex[aria-pressed=true] b {color:var(--emphasis)}
+#main .puny-page .btn-ghost {background:var(--paper);color:var(--emphasis);border-color:var(--emphasis)}
+#main .puny-page .btn-ghost:hover {background:var(--pressed);color:var(--on-pressed)}
+#main .puny-page :focus-visible,#lab-root button:focus-visible {outline:2px solid var(--emphasis);outline-offset:2px;box-shadow:none}
+#main .puny-page mark {text-decoration:underline 2px;text-underline-offset:3px;box-shadow:none;border-radius:3px;font-weight:700}
+#main .puny-page :is(mark.puny-odd,#puny-warn,.puny-user) {color:var(--warn);background:var(--warn-bg)}
+#main .puny-page :is(mark.puny-neutral,#puny-warn.puny-info) {color:var(--blue);background:var(--blue-soft)}
+#main .puny-page #puny-dir.err {color:var(--warn)!important}
+#main .puny-page :is(#puny-warn,.puny-user) {padding:10px 12px;line-height:1.65;border-radius:10px}
+#main #puny-odd-note {color:var(--copy);line-height:1.65}
+
+body.is-lab[data-course-theme]::before {display:none}
+body[data-course-theme] #lab-root {
+  --paper-2:var(--bar);--ink-2:var(--muted-tool);--ink-3:var(--muted-tool);
+  --gold-soft:var(--raised);--shadow:var(--tool-shadow);
+  --chart-up:#38b99a;--chart-down:#ea626d;--chart-violet:#b9a7ff;
+  --chart-grid:rgba(155,180,231,.1)
+}
+body[data-course-theme=day] #lab-root {
+  --bull:#087258;--bear:#b32e40;--bull-bg:#dff2e9;--bear-bg:#fbe2df;
+  --chart-up:#138365;--chart-down:#ce4351;--chart-violet:#6e4baa;
+  --chart-grid:rgba(101,74,46,.11)
+}
+#lab-root .card,#lab-root .lab-notice,#lab-root .anno-tip {
+  background:var(--paper)!important;color:var(--copy)!important;border-color:var(--edge)!important;box-shadow:var(--shadow)!important
+}
+#lab-root #cycle-chart,
+#lab-root :is(.chart-wrap,.history-hint,.tf-switch,.lab-draw-bar>:where(button),.px-strip,.chart-fullscreen-btn,
+  .sum-box,.ind-row,.ind-item,.ledger-item,.feed-item,.study-btn,.anno-toggle,.coin,.anno-guide :where(button)) {
+  background:var(--bar)!important;border-color:var(--edge)!important;color:var(--copy)!important;box-shadow:none!important
+}
+#lab-root #cycle-chart,
+#lab-root :is(.chart-wrap,.history-hint,.anno-toggle,.study-btn) {background:var(--paper)!important}
+#lab-root :is(.tf-btn.active,.coin.active,.lab-draw-bar>button[aria-pressed=true],.lab-notice button) {
+  background:var(--pressed)!important;color:var(--on-pressed)!important;border-color:var(--pressed)!important
+}
+#lab-root #lab-studies[aria-expanded=true],
+#lab-root :is(.study-btn.active,.anno-toggle.on) {
+  background:var(--raised)!important;border-color:var(--emphasis)!important;color:var(--emphasis)!important
+}
+#lab-root :is(.study-btn,.anno-toggle,.coin,.tf-btn,.chart-fullscreen-btn,.lab-draw-bar>button):enabled:hover {border-color:var(--emphasis)!important}
+#lab-root :is(.px-stats,.unified-studies,.anno-tip-outlook,.chart-note) {border-color:var(--edge)}
+#lab-root :is(.clock,.px-cny,.chart-note,.anno-tip-detail,.anno-tip-price) {color:var(--ink-2)}
+#lab-root :is(.tv-legend,.anno-pill) {background:color-mix(in srgb,var(--paper) 90%,transparent)!important;text-shadow:none}
+#lab-root .anno-pill {color:var(--gold)!important}
+#lab-root .anno-pill.news {color:var(--blue)!important}
+#lab-root .anno-pill:is(.golden,.reclaim,.reclaim50,.support,.oversold,.bullish_div,.vol_break) {color:var(--bull)!important}
+#lab-root .anno-pill:is(.death,.reject,.reject50,.overbought,.bearish_div,.vol_dump) {color:var(--bear)!important}
+#lab-root .anno-tip :is(.anno-tip-title,.anno-tip-outlook-text) {color:var(--ink)}
+#lab-root :is(.anno-tip-outlook-label,.stars,.history-hint.is-error,.star-dot) {color:var(--gold)}
+#lab-root .badge.bull {color:var(--bull);background:var(--bull-bg)}
+#lab-root .badge.bear {color:var(--bear);background:var(--bear-bg)}
+#lab-root .badge.warn {color:var(--warn);background:var(--warn-bg)}
+#lab-root #price-chart table tr:last-child canvas {filter:none}
+#lab-root .lab-draw-colors button[aria-pressed=true] {box-shadow:0 0 0 2px var(--ink)}
+#lab-root .anno-tip::after {background:var(--paper);border-color:var(--edge)}
+#lab-root .anno-tip .stars .off {color:var(--ink-3);opacity:.55}
+#lab-root.is-offline #live-status {color:var(--warn)}
+#lab-root .tv-legend {max-width:calc(100% - 100px)}
+body[data-course-theme=day] #lab-root :is(.anno-toggle.on,.study-btn.active) {color:var(--pressed)!important}

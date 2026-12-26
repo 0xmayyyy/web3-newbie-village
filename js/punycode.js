@@ -354,7 +354,7 @@
       if (scriptKind(cp) === 'han') han++;
       else {
         other++;
-        hex = ('0000' + cp.toString(16).toUpperCase()).slice(-4);
+        hex = cp.toString(16).toUpperCase().padStart(4,'0');
         parts.push(en
           ? '"' + fromCodePoint(cp) + '" is ' + kindName(cp, 'en') + ' U+' + hex
           : '「' + fromCodePoint(cp) + '」是' + kindName(cp) + ' U+' + hex);

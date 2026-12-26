@@ -1581,7 +1581,7 @@
       if (updateProgress) updateProgress();
       if (mascot) mascot.classList.add('is-right');
       var kick = main.querySelector('.star-kicker');
-      if (kick && kick.textContent.indexOf(api.t('star.done')) < 0) kick.textContent += ' · ' + api.t('star.done');
+      if (kick && kick.textContent.indexOf(api.t('star.done')) < 0) kick.prepend(api.t('star.done') + ' · ');
     }
     main.querySelectorAll('[data-qi][data-choice]').forEach(function (btn) {
       btn.addEventListener('click', function () {

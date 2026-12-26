@@ -60,14 +60,15 @@
 
   /* ---------- 搜索 ---------- */
   var order = window.CourseOrder;
-  var INDEX = [];
+  var INDEX = [], extraTopics;
   function applyCourse() {
     var pack = (LANG === 'en' && window.SITE_DATA_EN && SITE_DATA_EN.chapters && SITE_DATA_EN.chapters.length) ? SITE_DATA_EN : D;
     CH = pack.chapters;
     INDEX = [];
+    extraTopics = Academy.topics(LANG);
     CH.forEach(function (c) {
       INDEX.push({ c: c, s: -1, title: c.title, text: c.intro + ' ' + c.tags.join(' ') });
-      c.sections.forEach(function (s, i) { INDEX.push({ c: c, s: i, title: s.title, text: s.text }); });
+      c.sections.forEach(function (s, i) { INDEX.push({ c: c, s: i, title: s.title, text: Academy.plain(s.text) }); });
     });
   }
   function expand(q) {
@@ -83,20 +84,10 @@
     return location.protocol === 'file:' ? '#/' + path + '?read=1' : '/' + path + '/';
   }
   function search(q) {
-    var terms = expand(q), res = [];
+    var terms = expand(q);
     if (!terms[0]) return [];
-    INDEX.forEach(function (it) {
-      var t = it.title.toLowerCase(), x = it.text.toLowerCase(), score = 0, hit = null;
-      terms.forEach(function (term, k) {
-        var w = k === 0 ? 3 : 1;
-        if (t.indexOf(term) >= 0) score += 10 * w;
-        var p = x.indexOf(term);
-        if (p >= 0) { score += 2 * w; if (hit === null || k === 0) hit = { p: p, term: term }; }
-      });
-      if (score) res.push({ it: it, score: score, hit: hit });
-    });
-    res.sort(function (a, b) { return b.score - a.score; });
-    return res.slice(0, 12).map(function (r) {
+    return Academy.rank(q, terms, INDEX, extraTopics, LANG).map(function (r) {
+      if (r.extra) return {href: r.extra.href, label: r.extra.label, snip: esc(r.extra.text.slice(0,96))};
       var snip = '';
       if (r.hit) {
         var st = Math.max(0, r.hit.p - 24), raw = r.it.text.substr(st, 80);
@@ -121,7 +112,7 @@
       var r = search(q);
       box.hidden = false;
       if (!r.length) {
-        box.innerHTML = '<p class="empty" role="status">' + t('search.empty') + '</p>';
+        box.innerHTML = '<p class="empty" role="status">' + t('search.empty') + ' <a href="/c/15/">' + Academy.say('应急指南','Emergency guide') + '</a></p>';
         return;
       }
       box.innerHTML = '<p class="sr" role="status">' + t('search.count', { n: r.length }) + '</p><ul>' + r.map(function (x) {
@@ -200,6 +191,10 @@
   function homeLesson() {
     var saved;
     try { saved = JSON.parse(localStorage.getItem(LAST_LESSON)); } catch (e) {}
+    if (saved && saved.star) {
+      var item = StarIndex.find(function (l) { return l.id === saved.star && l.lesson === saved.lesson; });
+      if (item) return {href:'/star/'+item.id+'/'+item.lesson+'/', label:t('hero.resume')+' · '+item.number};
+    }
     var c = saved && typeof saved.id === 'string' && chap(saved.id);
     if (!c || !Number.isInteger(saved.index) || !c.sections[saved.index]) {
       return { href: '#/c/01/0', label: t('hero.cta') };
@@ -252,6 +247,7 @@
   function applyCourseMode() {
     var day = courseMode === 'day';
     document.body.dataset.courseTheme = courseMode;
+    if (window.Lab && Lab.mounted) Lab.syncTheme();
     document.body.classList.toggle('is-lb-day', day);
     var root = main.querySelector('.lb-root');
     if (root) root.dataset.mode = courseMode;
@@ -360,8 +356,8 @@
     var items = visible.map(function (item, i) {
       var num = ('0' + (i + 1)).slice(-2);
       var open = teachCanEnter(id, item.i);
-      var label = '<span class="star-les-id">' + slot.number + '-' + num + '</span><strong>' + esc(item.s.title) + '</strong><em>' + esc(open ? t('star.open') : t('reader.locked')) + '</em>';
-      return '<li>' + (open ? '<a href="#/c/' + id + '/' + item.i + '">' + label + '</a>' : '<div class="is-soon">' + label + '</div>') + '</li>';
+      var label = '<span class="star-les-id">' + slot.number + '-' + num + '</span><strong>' + esc(item.s.title) + '</strong><em>' + esc(TEACH.isPassed(id,item.i) ? t('star.done') : open ? t('star.open') : Academy.say('预览','Preview')) + '</em>';
+      return '<li>' + '<a href="' + lessonUrl(id,item.i) + '">' + label + '</a>' + '</li>';
     }).join('');
     main.innerHTML = '<div class="course-reader star-page"><p class="star-crumb"><a href="#/">' + esc(t('crumb.home')) + '</a> / <a href="#/p/' + planet.id + '">' + esc(t('atlas.' + planet.id + '.name')) + '</a> / ' + esc(slot.number + ' · ' + chapterHeading(slot)) + '</p><h1>' + esc(slot.number + ' · ' + chapterHeading(slot)) + '</h1><ol class="star-lessons">' + items + '</ol></div>';
   }
@@ -1350,13 +1346,6 @@
   function renderChapter(id, sec, keep) {
     stopLessonSpeech();
     var c = chap(id); if (!c) return renderHome();
-    if (sec != null && !teachCanEnter(id, sec) && !enteredByPath() && !(location.protocol === 'file:' && /[?]read=1$/.test(location.hash))) {
-      var dest = 0;
-      for (var ti = 0; ti < sec; ti++) if (teachCanEnter(id, ti)) dest = ti;
-      var back = '#/c/' + id + ((dest || id === '13') ? '/' + dest : '');
-      if (location.hash !== back) location.hash = back;
-      return;
-    }
     var slot = order.lookup(id,sec) || {id:id,planet:-1,number:''};
     var planetIndex = slot.planet;
     var planet = planetIndex >= 0 ? PLANETS[planetIndex] : null;
@@ -1419,7 +1408,7 @@
         nextLabel: t('reader.next'),
         ended: pos === visible.length - 1 && slotIndex === slots.length - 1,
         atStart: pos === 0 && slotIndex <= 0,
-        canEnter: function (si) { return teachCanEnter(id, si); },
+        canEnter: function (si) { return si === cur.i || teachCanEnter(id, si); },
         passed: function (si) { return !!(window.TEACH && TEACH.isPassed(id, si)); }
       });
     } else {
@@ -1433,7 +1422,7 @@
         '<button type="button" class="navbtn primary" id="reader-next"' + (pos === visible.length - 1 && slotIndex === slots.length - 1 ? ' disabled' : '') + '>' + esc(t('reader.next')) + '</button></div></article>';
       var toolsNav = '';
       if (id === '14') {
-        toolsNav = '<div class="tools-shell"><button type="button" class="tools-toc-open" id="tools-toc-open" aria-expanded="false" aria-controls="tools-toc">' + esc(cur.s.title) + '</button><div class="tools-scrim" id="tools-scrim" hidden></div><aside class="tools-toc" id="tools-toc"><p class="tools-toc-label">' + esc(c.title) + '</p><ol>' + visible.map(function (item, n) {
+        toolsNav = '<div class="tools-shell"><button type="button" class="tools-toc-open" id="tools-toc-open" aria-expanded="false" aria-controls="tools-toc">' + esc(Academy.say('全部工具分类','All tool categories')) + ' ▾　' + (pos+1) + ' / ' + visible.length + '</button><div class="tools-scrim" id="tools-scrim" hidden></div><aside class="tools-toc" id="tools-toc"><p class="tools-toc-label">' + esc(c.title) + '</p><ol>' + visible.map(function (item, n) {
           return '<li><button type="button" class="toc-btn' + (item.i === cur.i ? ' active' : '') + '" data-sec="' + item.i + '"><span class="idx">' + ('0' + (n + 1)).slice(-2) + '</span><span>' + esc(item.s.title) + '</span></button></li>';
         }).join('') + '</ol></aside><div class="tools-main">' + article + '</div></div>';
       }
@@ -1448,7 +1437,9 @@
       }
     }
     if (!blockLesson) balanceProse(prose);
-    function goHash(nextId, nextSec) { location.hash = '#/c/' + nextId + (nextSec != null ? '/' + nextSec : ''); }
+    function goHash(nextId, nextSec) {
+      if (nextSec != null && !teachCanEnter(nextId,nextSec)) { location.href = lessonUrl(nextId,nextSec); return; }
+      location.hash = '#/c/' + nextId + (nextSec != null ? '/' + nextSec : ''); }
     $$('.course-reader [data-planet]').forEach(function (b) {
       b.addEventListener('click', function () {
         var p = PLANETS[+b.getAttribute('data-planet')];
@@ -1543,6 +1534,11 @@
       step(1);
     });
     if (window.TEACH && prose) TEACH.mount(prose, id, cur.i, unlockTeachNext);
+    if (blockLesson && !teachCanEnter(id,cur.i)) {
+      var first = visible.find(function (x) { return !TEACH.isPassed(id,x.i) && sectionHasQuiz(id,x.i); });
+      var crumb = $('.breadcrumb',main);
+      if (first && crumb) crumb.insertAdjacentHTML('afterend','<div class="preview-note">'+Academy.say('正在预览 · ','Preview · ')+'<a href="'+lessonUrl(id,first.i)+'">'+Academy.say('回到未完成的课程','Resume your course')+'</a></div>');
+    }
     if (blockLesson && window.CoursePractice) CoursePractice.mount(id, cur.i, LANG, main);
     mountTradeLabs(prose);
     bindLessonSpeech();
@@ -2026,19 +2022,23 @@
   /* ---------- Punycode 页面。计算在 js/punycode.js，这里只渲染，用户输入只用 textContent。 ---------- */
   function punyFillMarked(el, text) {
     el.textContent = '';
-    var cps = PUNY.codePoints(text), any = false, i, cp, ch, m;
+    var labels = text.split('.'), index = 0;
+    var cps = PUNY.codePoints(text), i, cp, ch, m;
+    var mixed = labels.map(function (label) {
+      return /[a-z]/i.test(label) && /[\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Han}]/u.test(label);
+    });
     for (i = 0; i < cps.length; i++) {
       cp = cps[i]; ch = PUNY.fromCodePoint(cp);
       if (cp > 127) {
-        any = true;
         m = document.createElement('mark');
-        m.className = 'puny-odd';
+        m.className = mixed[index] ? 'puny-odd' : 'puny-neutral';
         m.textContent = ch;
-        m.title = PUNY.kindName(cp, LANG) + ' U+' + ('0000' + cp.toString(16).toUpperCase()).slice(-4);
+        m.title = PUNY.kindName(cp, LANG) + ' U+' + cp.toString(16).toUpperCase().padStart(4,'0');
         el.appendChild(m);
       } else el.appendChild(document.createTextNode(ch));
+      if (ch === '.') index++;
     }
-    return any;
+    return mixed.some(Boolean);
   }
   function punyCopy(text, statusEl, okText) {
     function ok() { statusEl.textContent = okText; }
@@ -2160,18 +2160,21 @@
       else if (res.kind === 'ip') msg = t('puny.k.ip');
       dir.className = 'puny-dir';
       dir.textContent = msg;
+      var mixed = punyFillMarked(uniEl, res.unicode);
       if (res.warn) {
         warn.hidden = false;
-        warn.textContent = '\u26a0\ufe0f ' + t('puny.warn');
+        warn.textContent = mixed
+          ? Academy.say('同一段域名混用了不同文字，请逐字核对橙色下划线处和 ASCII 域名。','Mixed scripts in one label. Check the orange underlines and ASCII domain.')
+          : Academy.say('含国际化域名。蓝色标出非 ASCII 字符，编码转换无法判断网站是否安全。','Internationalized domain. Blue marks non-ASCII characters. Conversion cannot establish site safety.');
+        warn.classList.toggle('puny-info',!mixed);
       } else { warn.hidden = true; warn.textContent = ''; }
       if (res.userinfo) {
         userNote.hidden = false;
         userNote.textContent = t('puny.user');
       } else { userNote.hidden = true; userNote.textContent = ''; }
       rawEl.textContent = res.input;
-      punyFillMarked(uniEl, res.unicode);
       var note = PUNY.markNote(res.unicode, LANG);
-      if (note) { noteEl.hidden = false; noteEl.textContent = '\u26a0\ufe0f ' + note; }
+      if (note) { noteEl.hidden = false; noteEl.textContent = note; }
       else { noteEl.hidden = true; noteEl.textContent = ''; }
       hostEl.textContent = res.ascii;
       state.ascii = res.ascii; state.unicode = res.unicode;
@@ -2196,7 +2199,7 @@
   function mountHero() {
     if (releaseHero) releaseHero();
     var frame = $('.hero-frame', main);
-    if (!frame || stillHero.matches) return;
+    if (!frame || stillHero.matches || navigator.connection?.saveData || /(^|-)[23]g$/.test(navigator.connection?.effectiveType || '')) return;
     var video = document.createElement('video');
     video.className = phoneHero.matches ? 'hero-video-m' : 'hero-video';
     video.setAttribute('aria-hidden', 'true');
@@ -2292,7 +2295,30 @@
   }
 
   /* ---------- 路由 ---------- */
+  var initialPath = location.pathname, activeDescription;
+  var navigation = 0;
   function route(keep) {
+    var token = ++navigation;
+    Academy.hide(false);
+    var target = currentHash();
+    var feature = /^#\/star(?:\/|$)/.test(target) ? 'star' : /^#\/lab(?:$|[/?])/.test(target) ? 'lab' : '';
+    if ((feature==='star' && !window.AdvancedStar) || (feature==='lab' && !window.Lab) || (LANG==='en' && !window.SITE_DATA_EN)) {
+      // Retain an active chart while its language pack loads.
+      var keepLab = keep && feature === 'lab' && window.Lab && Lab.mounted;
+      if (!keepLab) main.innerHTML='<p class="loading-course" role="status">'+Academy.say('正在加载…','Loading…')+'</p>';
+      var jobs = feature ? [Academy.load(feature)] : [];
+      if (LANG==='en') jobs.push(Academy.load('en'));
+      return Promise.all(jobs).then(function () {
+        if (token !== navigation) return;
+        if ((feature==='star' && !window.AdvancedStar) || (feature==='lab' && !window.Lab) || (LANG==='en' && !window.SITE_DATA_EN)) throw Error('Module unavailable');
+        applyCourse();
+        route(keep);
+      }).catch(function () {
+        if(token===navigation && keepLab) { setLang('zh'); return; }
+        if(token===navigation) main.innerHTML='<p class="loading-course"><a href="'+esc(location.href)+'">'+Academy.say('加载失败，点击刷新','Load failed. Refresh')+'</a></p>';
+      });
+      return;
+    }
     if (releaseHero) releaseHero();
     stopLessonSpeech();
     document.body.classList.remove('is-lb', 'is-lb-day');
@@ -2313,6 +2339,9 @@
       else { renderLab(); if (!keep) window.scrollTo(0, 0); }
     }
     else if (star && window.AdvancedStar) {
+      if (StarIndex.some(function(l){return l.id===star[1] && l.lesson===star[2];})) {
+        try { localStorage.setItem(LAST_LESSON, JSON.stringify({star:star[1],lesson:star[2]})); } catch(e) {}
+      }
       AdvancedStar.render(main, { lang: LANG, t: t, esc: esc, isDone: isDone, setDone: setDone, listenBar: listenBarHtml, bindListen: bindLessonSpeech }, star[1], star[2]);
       if (!keep) window.scrollTo(0, 0);
     }
@@ -2327,7 +2356,31 @@
     else if (rm) renderRoute(rm[1], rm[2] ? +rm[2] : 0, keep);
     else if (m) renderChapter(m[1], m[2] != null ? +m[2] : null, keep);
     else { renderHome(); if (!keep && !pendingAnchor) window.scrollTo(0, 0); }
-    if (m || planetRoute || rm || star) applyCourseMode();
+    // Preserve query-bearing legacy links and local file navigation.
+    if (location.protocol !== 'file:' && location.hash && /^#\/(c|p|star)\/[\w/-]+$/.test(h) && (m || star || planetRoute)) {
+      if (!$('base')) {
+        var base = document.createElement('base');
+        base.href = '/';
+        document.head.prepend(base);
+      }
+      history.replaceState(null,'',h.slice(1)+'/');
+    }
+    var canonical = $('link[rel=canonical]');
+    if (canonical && location.protocol !== 'file:') canonical.href='https://0xmay.space'+location.pathname;
+    var intro = main.querySelector('.lb-root .hero-copy > p,.star-one');
+    var meta = $('meta[name=description]');
+    var desc = intro && intro.textContent.trim().slice(0,160);
+    if (!desc && location.pathname === initialPath) desc = meta.getAttribute('data-desc-'+LANG);
+    activeDescription = desc || (m && chap(m[1]) && chap(m[1]).intro) || t('meta.desc');
+    $('meta[property="og:title"]').content = document.title;
+    $('meta[property="og:url"]').content = canonical.href;
+    $('meta[property="og:description"]').content = activeDescription;
+    if (!main.querySelector('h1')) {
+      var title = document.createElement('h1');
+      title.className='sr'; title.textContent=document.title.split(' - ')[0]; main.prepend(title);
+    }
+    Academy.study({m,star,chapters:CH,order,isDone,homeLesson,esc,main,planetRoute,t});
+    if (m || planetRoute || rm || star || py || lab) applyCourseMode();
     else delete document.body.dataset.courseTheme;
     setHdr();
     if (!keep && h && h !== '#/' && !(m && m[2])) main.focus({ preventScroll: true });
@@ -2346,7 +2399,7 @@
     var meta = document.querySelector('meta[name="description"]');
     if (meta) {
       var pageDesc = meta.getAttribute(LANG === 'en' ? 'data-desc-en' : 'data-desc-zh');
-      meta.setAttribute('content', pageDesc || t('meta.desc'));
+      meta.setAttribute('content', activeDescription || pageDesc || t('meta.desc'));
     }
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
@@ -2444,8 +2497,9 @@
     applyChrome();
     if (dlg) dlg.remove();
     renderFooter();
-    route(true);
-    restoreInputs(snap);
+    var loading = route(true);
+    if (loading) loading.then(function () { if (LANG === next) restoreInputs(snap); });
+    else restoreInputs(snap);
     if (donateOpen) openDonate();
     if (exsWas) paintExchangeShortcuts();
     setHdr();
@@ -2466,6 +2520,9 @@
     requestAnimationFrame(function () { navTick = false; syncNavTone(); });
   }, { passive: true });
   window.addEventListener('hashchange', function () { route(); });
+  window.addEventListener('popstate', function () {
+    if (!location.hash) route();
+  });
   $('#lang-zh').addEventListener('click', function () { setLang('zh'); });
   $('#lang-en').addEventListener('click', function () { setLang('en'); });
   $('#nav-menu').addEventListener('click', function (e) {
