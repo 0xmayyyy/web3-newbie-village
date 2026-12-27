@@ -7,7 +7,7 @@
 <!-- w3nv-course-entry -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>10-04｜链上交易工具 - Web3 新手村</title>
-<meta name="description" content="DeBot 和币安 Web3 钱包用来买卖已经发行的代币，不是一级认购，链上新币风险很高。 想直接在链上买卖代币，可以用这两个工具。 DeBot 与币安 Web3 钱包都用于在链上买卖已经发行的代币（二级市场），不是一级市场认购。 链上新币风险很高，先读第 04、05 章再动手。…" data-desc-zh="DeBot 和币安 Web3 钱包用来买卖已经发行的代币，不是一级认购，链上新币风险很高。 想直接在链上买卖代币，可以用这两个工具。 DeBot 与币安 Web3 钱包都用于在链上买卖已经发行的代币（二级市场），不是一级市场认购。 链上新币风险很高，先读第 04、05 章再动手。…" data-desc-en="DeBot and Binance Web3 Wallet are for buying and selling tokens that are already issued; they are not a primary subscription, and new on-chain tokens are high…">
+<meta name="description" content="本节用 DeBot 和币安 Web3 钱包举例，介绍已发行代币的二级市场兑换。 想直接在链上买卖代币，可以用这两个工具。 同一个钱包也可能提供新币发行活动。判断交易类型要看代币来自谁、如何分配、何时解锁和领取。 链上新币风险很高，先读第 04、05 章再动手。…" data-desc-zh="本节用 DeBot 和币安 Web3 钱包举例，介绍已发行代币的二级市场兑换。 想直接在链上买卖代币，可以用这两个工具。 同一个钱包也可能提供新币发行活动。判断交易类型要看代币来自谁、如何分配、何时解锁和领取。 链上新币风险很高，先读第 04、05 章再动手。…" data-desc-en="This lesson uses DeBot and Binance Web3 Wallet to illustrate secondary trading of issued tokens. If you want to buy and sell tokens directly on-chain, these…">
 <meta name="theme-color" content="#fff8ef">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -41,11 +41,11 @@
 <link rel="stylesheet" href="css/reading.css?v=20261215090002">
 <link rel="stylesheet" href="css/night.css?v=20261220020000">
 <link rel="stylesheet" href="css/course-theme.css?v=2026122004">
-<link rel="stylesheet" href="css/academy.css?v=2026122704">
+<link rel="stylesheet" href="css/academy.css?v=2026122706">
 <meta property="og:image" content="https://0xmay.space/assets/hero/hero-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="10-04｜链上交易工具 - Web3 新手村">
-<meta property="og:description" content="DeBot 和币安 Web3 钱包用来买卖已经发行的代币，不是一级认购，链上新币风险很高。 想直接在链上买卖代币，可以用这两个工具。 DeBot 与币安 Web3 钱包都用于在链上买卖已经发行的代币（二级市场），不是一级市场认购。 链上新币风险很高，先读第 04、05 章再动手。…">
+<meta property="og:description" content="本节用 DeBot 和币安 Web3 钱包举例，介绍已发行代币的二级市场兑换。 想直接在链上买卖代币，可以用这两个工具。 同一个钱包也可能提供新币发行活动。判断交易类型要看代币来自谁、如何分配、何时解锁和领取。 链上新币风险很高，先读第 04、05 章再动手。…">
 <meta property="og:url" content="https://0xmay.space/c/05/3/">
 </head>
 <body>
@@ -85,40 +85,40 @@
 <footer class="footer" id="footer"></footer>
 <noscript><p style="padding:1rem">本站需要启用 JavaScript 才能显示目录与章节内容。 This site needs JavaScript to show the contents and chapters.</p></noscript>
 <script src="js/config.js?v=20261107660000"></script>
-<script src="js/data.js?v=20261215150100"></script>
-<script type="application/x-lazy" data-group="en" data-src="js/data-en.js?v=20261215150100"></script>
-<script src="js/i18n.js?v=2026122701"></script>
+<script src="js/data.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="en" data-src="js/data-en.js?v=2026122706"></script>
+<script src="js/i18n.js?v=2026122706"></script>
 <script src="js/punycode.js?v=2026122701"></script>
-<script src="js/teach.js?v=2026122701"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/data-advanced.js?v=2026122704"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-math.js?v=20261110900000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-study.js?v=20261215010000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-pack.js?v=20261215150100"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch02.js?v=20261215010000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch03.js?v=20261215010000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch04.js?v=20261215060101"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch05.js?v=20261215060101"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch06.js?v=20261215060101"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch07.js?v=20261215060101"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch08.js?v=20261124750000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-chapters-bind.js?v=20261215150100"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-a2-data.js?v=20261110310000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-a3-data.js?v=20261110340000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-a4-data.js?v=20261110350000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-a5-data.js?v=20261110360000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-a6-data.js?v=20261110370000"></script>
+<script src="js/teach.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/data-advanced.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-math.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-study.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-pack.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch02.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch03.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch04.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch05.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch06.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch07.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch08.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-chapters-bind.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-a2-data.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-a3-data.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-a4-data.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-a5-data.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-a6-data.js?v=2026122706"></script>
 <script type="application/x-lazy" data-group="star" data-src="js/event-time.js?v=20261215053100"></script>
 <script src="js/course-order.js?v=20261215135000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/advanced.js?v=2026122704"></script>
-<script type="application/x-lazy" data-group="lab" data-src="js/lab.js?v=2026122702"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/advanced.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="lab" data-src="js/lab.js?v=2026122706"></script>
 <script type="application/x-lazy" data-group="lab" data-src="js/lab-draw-math.js?v=20261110580000"></script>
 <script type="application/x-lazy" data-group="lab" data-src="js/lab-draw.js?v=2026122702"></script>
 <script src="js/lesson-art.js?v=20261215090002"></script>
 <script src="js/lesson-blocks.js?v=2026122704"></script>
-<script src="js/practice.js?v=20261215051000"></script>
-<script src="js/lesson-index.js?v=2026122701"></script>
+<script src="js/practice.js?v=2026122706"></script>
+<script src="js/lesson-index.js?v=2026122706"></script>
 <script src="js/academy.js?v=2026122701"></script>
-<script src="js/app.js?v=2026122704"></script>
+<script src="js/app.js?v=2026122706"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "12f50d684faf4e4287f9cb7f1a503e34"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

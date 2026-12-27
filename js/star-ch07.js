@@ -96,6 +96,7 @@
         result: bi("3 倍", "Tripled"),
         mistake: bi("9 倍", "Ninefold"),
         claim: bi("产品付费用户也变成了原来的三倍", "Paying users also tripled"),
+        sourceQuestion: bi("要判断发帖热度是否转化为持续使用和付费，应优先查什么？", "What would show whether increased posting converted into repeat use and payments?"),
         source: bi("活跃留存和真实付费样本", "Retention and paid user samples"),
         pitfall: bi("把热度当作收入", "Treat attention as revenue"),
         method: bi("假设项目推出发帖送积分的活动。活动前 10 个账号发 20 条，平均每个账号 2 条。活动后还是这 10 个账号，发了 60 条，平均每个账号 6 条。你刷到的帖子变成原来的三倍，参与账号却没增加。", "A points campaign starts. Ten accounts post 20 times before it and 60 times after it. Posts per account rise from two to six. Exposure triples while the number of accounts stays flat."),

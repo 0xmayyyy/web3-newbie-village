@@ -45,7 +45,7 @@
   function routes() {
     return [
       { key: 'new', icon: '🧸', name: t('route.new'), ids: ['01', '02', '03', '08', '09', '05'], desc: t('route.new.d'), cls: 'pink' },
-      { key: 'buy', icon: '🛒', name: t('route.buy'), ids: ['05', '03', '09', '04', '06'], desc: t('route.buy.d'), cls: 'mint' },
+      { key: 'buy', icon: '🛒', name: t('route.buy'), ids: ['03', '09', '04', '06', '05'], desc: t('route.buy.d'), cls: 'mint' },
       { key: 'protect', icon: '🛡️', name: t('route.protect'), ids: ['08', '09', '17', '10', '15'], desc: t('route.protect.d'), cls: 'lilac' }
     ];
   }
@@ -149,33 +149,35 @@
   function routeHref(r) {
     return '#/r/' + r.key;
   }
+  function routeComplete(cid) {
+    return chap(cid).sections.every(function (_, i) { return TEACH.isPassed(cid, i); });
+  }
   function chapterBody(c) {
-    return '<header class="ch-head"><span class="ch-num">' + order.number(c.id) + '</span><div><h2 class="h1like">' + esc(c.title) + ' <span aria-hidden="true">' + c.emoji + '</span></h2><p>' + esc(c.intro) + '</p><span class="tags">' + tags(c) + '</span></div></header>' +
-      c.sections.map(function (s, i) {
-        return '<details class="sec" id="s' + i + '" open><summary><h2>' + esc(s.title) + '</h2></summary><div class="sec-body">' + s.html + '</div></details>';
-      }).join('') +
-      (c.tip ? '<aside class="tip"><img src="assets/img/panda.jpg?v=20261015171108" alt="" width="64" height="62"><p>' + esc(c.tip) + '</p></aside>' : '');
+    return '<h2>' + esc(c.title) + '</h2><ol class="route-lessons">' +
+      c.sections.map(function (section, i) {
+        var passed = TEACH.isPassed(c.id, i);
+        return '<li><a class="navbtn" href="#/c/' + c.id + '/' + i + '">' +
+          (passed ? '✓ ' : '') + esc(section.title) + '</a></li>';
+      }).join('') + '</ol>';
   }
   function renderRoute(key, step, keep) {
     var r = routes().filter(function (x) { return x.key === key; })[0]; if (!r) return renderHome(keep);
     var buy = r.key === 'buy', n = r.ids.length;
     var k = Math.min(Math.max((step || 1) - 1, 0), n - 1);
-    function label(j) { return buy && j === 0 ? t('route.signup') : searchHeading(chap(r.ids[j]), -1); }
+    function label(j) { return buy && j === n - 1 ? t('route.signup') : searchHeading(chap(r.ids[j]), -1); }
     function href(j) { return '#/r/' + r.key + '/' + (j + 1); }
     document.title = t('route.title', { name: r.name, n: k + 1 });
-    var isCh = !(buy && k === 0), cid = r.ids[k], mk = isCh ? ' data-mark="' + cid + '"' : '';
-    var body = isCh ? chapterBody(chap(cid)) + '<div class="done-box"><button type="button" class="btn btn-sm ' + (isDone(cid) ? '' : 'btn-ghost') + '" id="route-done" aria-pressed="' + isDone(cid) + '">' + (isDone(cid) ? t('done.mark') : t('done.mark2')) + '</button></div>' : '<section class="sec-plain"><h2>' + esc(t('route.signup.h')) + '</h2><p>' + esc(t('route.signup.p')) + '</p><div data-widget="exchanges"></div></section>';
+    var isCh = !(buy && k === n - 1), cid = r.ids[k];
+    var body = isCh ? chapterBody(chap(cid)) : '<section class="sec-plain"><h2>' + esc(t('route.signup.h')) + '</h2><p>' + esc(t('route.signup.p')) + '</p><div data-widget="exchanges"></div></section>';
     main.innerHTML = '<div class="route-page"><nav class="crumbs" aria-label="' + esc(t('crumb.where')) + '"><a href="#/">' + esc(t('crumb.home')) + '</a> › <span>' + esc(t('route.crumb')) + '</span></nav>' +
       '<header class="ch-head"><span class="ch-num" aria-hidden="true">' + r.icon + '</span><div><h1>' + esc(r.name) + '</h1><p>' + esc(r.desc) + '</p></div></header>' +
-      '<ol class="steps">' + r.ids.map(function (i, j) { return '<li class="' + (j === k ? 'cur' : '') + (isDone(i) ? ' ok' : '') + '"><a href="' + href(j) + '"' + (j === k ? ' aria-current="step"' : '') + '><b>' + esc(t('route.step', { n: j + 1 })) + '</b> ' + esc(label(j)) + (isDone(i) ? ' ✓' : '') + '</a></li>'; }).join('') + '</ol>' +
+      '<ol class="steps">' + r.ids.map(function (i, j) { return '<li class="' + (j === k ? 'cur' : '') + (routeComplete(i) ? ' ok' : '') + '"><a href="' + href(j) + '"' + (j === k ? ' aria-current="step"' : '') + '><b>' + esc(t('route.step', { n: j + 1 })) + '</b> ' + esc(label(j)) + (routeComplete(i) ? ' ✓' : '') + '</a></li>'; }).join('') + '</ol>' +
       '<div class="route-body" id="route-body" tabindex="-1">' + body + '</div>' +
       '<nav class="route-next" aria-label="' + esc(t('route.nav')) + '">' +
       (k > 0 ? '<a class="btn btn-ghost" href="' + href(k - 1) + '">' + esc(t('route.prev')) + '</a>' : '') +
-      (k < n - 1 ? '<a class="btn"' + mk + ' href="' + href(k + 1) + '">' + t('route.next', { label: esc(label(k + 1)) }) + '</a>' : '<a class="btn"' + mk + ' href="#/">' + esc(t('route.done')) + '</a>') +
-      (buy && k === 0 ? '<a class="btn btn-ghost" href="#/c/05">' + esc(t('route.read05', { title: chap('05').title })) + '</a>' : '') +
+      (k < n - 1 ? '<a class="btn" href="' + href(k + 1) + '">' + t('route.next', { label: esc(label(k + 1)) }) + '</a>' : '<a class="btn" href="#/">' + esc(t('route.done')) + '</a>') +
+      (buy && k === n - 1 ? '<a class="btn btn-ghost" href="#/c/05">' + esc(t('route.read05', { title: chap('05').title })) + '</a>' : '') +
       '</nav></div>';
-    $$('[data-mark]', main).forEach(function (a) { a.addEventListener('click', function () { setDone(a.getAttribute('data-mark')); }); });
-    var db = $('#route-done'); if (db) db.addEventListener('click', function () { toggleDone(cid); var y = window.scrollY; renderRoute(key, step); window.scrollTo(0, y); setTimeout(function () { window.scrollTo(0, y); var b = $('#route-done'); if (b) b.focus({ preventScroll: true }); }, 10); });
     mountWidgets(main); applyVerify(main);
     if (keep) return;
     if (step) { var rb = $('#route-body'); setTimeout(function () { rb.scrollIntoView({ block: 'start' }); rb.focus({ preventScroll: true }); }, 0); }
@@ -672,8 +674,13 @@
         pause: line('答对了。姓名不符。先暂停，保留订单、聊天和银行记录，走平台申诉。', 'Correct. The name does not match. Pause, keep the order, the chat, and the bank record, and appeal on the platform.', false),
         rule: line('答错了。姓名不符时，不能按“钱显示到了就放币”处理。', 'Not quite. When the name does not match, you cannot release the coins just because the money appears.', true)
       },
+      short: {
+        pause: line('答对了。少付 20 元。先不放币，保留记录，按订单流程核查或申诉。', 'Correct. The payment is short by 20. Hold release, save records and use the order dispute process.', false),
+        check: line('先不放币。确认少付后，保留凭证并在订单内处理。', 'Hold release. Keep evidence of the shortfall and resolve it within the order.', false),
+        rule: line('少付 20 元，不能按足额到账处理。先暂停放币并在平台核查。', 'The payment is short by 20. Hold release and verify it on the platform.', true)
+      },
       paid: {
-        check: line('答错了。官方渠道已经核实到账。下一步是按平台规则处理，不要改去站外。', 'Not quite. The official channel has already confirmed the credit. The next step is the platform rules, not a move off the site.', true),
+        check: line('可以再次核验。本笔金额、币种和付款人已匹配，按平台流程处理，别转到站外。', 'You can double-check. Amount, currency and payer match. Stay within the platform process.', false),
         pause: line('答错了。付款人和订单一致，不必因为一张截图去申诉。仍要按平台规则操作。', 'Not quite. The payer matches the order, so a screenshot is not a reason to appeal. Still follow the platform rules.', true),
         rule: line('答对了。银行官方渠道已核实，付款人与订单一致。按平台流程处理。不同地区的规则仍要以平台为准。', 'Correct. The bank official channel has confirmed it, and the payer matches the order. Follow the platform process. Rules still depend on the platform and the region.', false)
       }
@@ -702,12 +709,16 @@
     };
     var stateText = {
       filled: labT('状态：已成交。教学模拟，20 USDT 按 50,000 的报价、不计费用，约 0.0004 BTC。真实数量还要看费用和精度。', 'State: filled. Teaching simulation: 20 USDT at a quote of 50,000, before fees, is about 0.0004 BTC. The real amount also depends on fees and precision.'),
-      partial: labT('状态：部分成交。教学模拟。只买到一部分，剩下的委托还在。委托成功不等于全部成交。', 'State: partially filled. Teaching simulation. Only part was bought, and the rest of the order is still open. A submitted order is not a full fill.'),
+      partial: labT('部分成交。仅部分数量成交，剩余部分是否继续挂单取决于有效方式，请查看订单状态。', 'Partially filled. Remaining quantity may rest or cancel depending on time in force. Check order status.'),
       open: labT('状态：未成交。教学模拟。订单可能仍在等待匹配。钱不一定丢了，币也还没买到。', 'State: unfilled. Teaching simulation. The order may still be waiting for a match. The money is not necessarily lost, and the coins are not bought yet.')
     };
     function paint() {
       var text = labT('教学模拟：BTC/USDT = 50,000。花费 20 USDT，不计费用约 0.0004 BTC。', 'Teaching simulation: BTC/USDT = 50,000. Spending 20 USDT, before fees, is about 0.0004 BTC. ') + modeText[mode];
-      if (state) text += stateText[state];
+      if (mode === 'market' && state === 'partial') {
+        text += labT('部分成交。剩余数量可能因流动性不足或价格保护而取消，核对成交明细与状态。', 'Partial fill. Liquidity or price protection may cause the remainder to cancel. Check fills and status.');
+      } else if (mode === 'market' && state === 'open') {
+        text += labT('尚无成交记录。查看是否已取消或被拒绝，不要假定仍在排队。', 'No fill recorded. Check for cancellation or rejection before assuming the order is waiting.');
+      } else if (state) text += stateText[state];
       labResult(lab, text);
     }
     lab.querySelectorAll('[data-side]').forEach(function (btn) {
@@ -852,26 +863,26 @@
     var start = { circ: 2000, locked: 3000, issued: 5000, unlocked: false, minted: false };
     var s = Object.assign({}, start);
     function paint() {
-      lab.querySelector('[data-circ]').textContent = labNum(s.circ, 0) + ' 万枚';
-      lab.querySelector('[data-locked]').textContent = labNum(s.locked, 0) + ' 万枚';
-      lab.querySelector('[data-issued]').textContent = labNum(s.issued, 0) + ' 万枚';
+      lab.querySelector('[data-circ]').textContent = labT(labNum(s.circ, 0) + ' 万枚', labNum(s.circ / 100, 0) + ' million');
+      lab.querySelector('[data-locked]').textContent = labT(labNum(s.locked, 0) + ' 万枚', labNum(s.locked / 100, 0) + ' million');
+      lab.querySelector('[data-issued]').textContent = labT(labNum(s.issued, 0) + ' 万枚', labNum(s.issued / 100, 0) + ' million');
     }
     function note(text) { labResult(lab, text); }
     lab.querySelector('[data-unlock]').addEventListener('click', function () {
-      if (s.unlocked) { note(labT('解锁这一步已经做过。已发行总量仍是 ' + labNum(s.issued, 0) + ' 万枚。可以重置后再试另一种顺序。', 'The unlock step is already done. Issued supply is still ' + labNum(s.issued, 0) + ' ten-thousands of coins. Reset to try the other order.')); return; }
+      if (s.unlocked) { note(labT('解锁这一步已经做过。已发行总量仍是 ' + labNum(s.issued, 0) + ' 万枚。可以重置后再试另一种顺序。', 'The unlock step is already done. Issued supply is still ' + labNum(s.issued / 100, 0) + ' million. Reset to try the other order.')); return; }
       s.unlocked = true;
       s.circ += 500;
       s.locked -= 500;
       paint();
-      note(labT('教学虚构：解锁 500 万枚后，流通是 ' + labNum(s.circ, 0) + ' 万枚，已发行总量仍是 ' + labNum(s.issued, 0) + ' 万枚。解锁没有新发行代币。', 'Fictional teaching example: after unlocking 5 million coins, circulating supply is ' + labNum(s.circ, 0) + ' ten-thousands, and issued supply is still ' + labNum(s.issued, 0) + ' ten-thousands. An unlock does not issue new coins.'));
+      note(labT('教学虚构：解锁 500 万枚后，流通是 ' + labNum(s.circ, 0) + ' 万枚，已发行总量仍是 ' + labNum(s.issued, 0) + ' 万枚。解锁没有新发行代币。', 'Fictional teaching example: after unlocking 5 million coins, circulating supply is ' + labNum(s.circ / 100, 0) + ' million, and issued supply is still ' + labNum(s.issued / 100, 0) + ' million. An unlock does not issue new coins.'));
     });
     lab.querySelector('[data-mint]').addEventListener('click', function () {
-      if (s.minted) { note(labT('增发这一步已经做过。已发行总量是 ' + labNum(s.issued, 0) + ' 万枚。可以重置后再试另一种顺序。', 'The issuance step is already done. Issued supply is ' + labNum(s.issued, 0) + ' ten-thousands of coins. Reset to try the other order.')); return; }
+      if (s.minted) { note(labT('增发这一步已经做过。已发行总量是 ' + labNum(s.issued, 0) + ' 万枚。可以重置后再试另一种顺序。', 'The issuance step is already done. Issued supply is ' + labNum(s.issued / 100, 0) + ' million. Reset to try the other order.')); return; }
       s.minted = true;
       s.issued += 1000;
       s.circ += 1000;
       paint();
-      note(labT('教学虚构：增发 1,000 万枚并立即流通后，已发行总量是 ' + labNum(s.issued, 0) + ' 万枚，流通是 ' + labNum(s.circ, 0) + ' 万枚。', 'Fictional teaching example: after issuing 10 million coins into circulation, issued supply is ' + labNum(s.issued, 0) + ' ten-thousands and circulating supply is ' + labNum(s.circ, 0) + ' ten-thousands.'));
+      note(labT('教学虚构：增发 1,000 万枚并立即流通后，已发行总量是 ' + labNum(s.issued, 0) + ' 万枚，流通是 ' + labNum(s.circ, 0) + ' 万枚。', 'Fictional teaching example: after issuing 10 million coins into circulation, issued supply is ' + labNum(s.issued / 100, 0) + ' million and circulating supply is ' + labNum(s.circ / 100, 0) + ' million.'));
     });
     lab.querySelector('[data-reset]').addEventListener('click', function () {
       s = Object.assign({}, start);
@@ -1415,7 +1426,7 @@
       var article =
         '<article class="reading"><div class="meta"><span>LESSON ' + ('0' + (pos + 1)).slice(-2) + '</span><span>' + (pos + 1) + ' / ' + visible.length + '</span></div>' +
         listenBarHtml() +
-        '<h2>' + esc(cur.s.title) + '</h2>' + (highlight ? '<div class="summary">' + esc(highlight) + '</div>' : '') +
+        '<h2>' + esc(cur.s.title) + '</h2>' + (highlight && !(id === '16' && cur.i >= 9) ? '<div class="summary">' + esc(highlight) + '</div>' : '') +
         '<div class="prose" id="reader-prose"' + (c.id === '01' || c.id === '02' || c.id === '13' ? ' data-keep-sentences="1"' : '') + '>' + cur.s.html + '</div>' +
         '<div class="reading-footer"><button type="button" class="navbtn" id="reader-prev"' + (pos === 0 && slotIndex <= 0 ? ' disabled' : '') + '>' + esc(t('reader.prev')) + '</button>' +
         '<button type="button" class="done-link" id="done-btn" aria-pressed="' + isDone(c.id) + '">' + esc(isDone(c.id) ? t('ch.done') : t('ch.done.set')) + '</button>' +
@@ -1596,6 +1607,12 @@
   /* ---------- 核验状态 ---------- */
   function applyVerify(root) {
     applyRef(root);
+    root.querySelectorAll('a[href^="https://web3.binance.com/referral"]').forEach(function (link) {
+      if (C.verified[link.href]) return;
+      var note = document.createElement('span');
+      note.textContent = Academy.say('邀请入口核验中，暂未开放。', 'Invite unavailable pending verification.');
+      link.replaceWith(note);
+    });
     $$('.verify[data-url]', root).forEach(function (v) {
       var d = C.verified[v.dataset.url];
       if (d) { v.textContent = t('verify.ok', { d: d }); v.classList.add('ok'); v.title = t('verify.ok.title', { d: d }); }
@@ -1652,7 +1669,7 @@
         $$('.opt', fs).forEach(function (o) { o.disabled = true; o.classList.toggle('sel', o === b); });
         var qa = $('.qa', fs); qa.hidden = false;
         qa.className = 'qa ' + (ok ? 'right' : 'wrong');
-        qa.innerHTML = (ok ? '<b>' + esc(t('quiz.ok')) + '</b> ' : '<b>' + esc(t('quiz.bad')) + '</b> ') + esc(t('quiz.ans')) + ' ' + esc(x.ans) + ' <a href="#/c/' + x.ch + '">' + esc(t('quiz.back', { ch: order.number(x.ch) })) + '</a>';
+        qa.innerHTML = (ok ? '<b>' + esc(t('quiz.ok')) + '</b> ' : '<b>' + esc(t('quiz.bad')) + '</b> ') + esc(t('quiz.ans')) + ' ' + esc(x.ans) + ' <a href="#/c/' + x.ch + '/' + [0,1,4,1,5,4][i] + '">' + esc(t('quiz.back', { ch: order.number(x.ch) })) + '</a>';
         if (Object.keys(picked).length === QUIZ.length) {
           var all = QUIZ.every(function (_, k) { return picked[k]; });
           $('.qresult', el).innerHTML = all ? '<p class="res good">' + esc(t('quiz.all')) + '</p>' : '<p class="res">' + esc(t('quiz.some')) + '</p>';
@@ -1671,7 +1688,7 @@
       '<div class="calc-out" role="status" aria-live="polite"></div>' +
       '<details class="formula"><summary>' + esc(t('calc.formula')) + '</summary><p>' + t('calc.formula.p') + '</p></details>';
     var f = $('form', el), out = $('.calc-out', el);
-    function num(v) { v = String(v).trim().replace(/,/g, ''); return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v) ? Number(v) : NaN; }
+    function num(v) { v = String(v).trim(); return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v) ? Number(v) : NaN; }
     function fmt(n) { return (Math.round(n * 1e8) / 1e8).toLocaleString(LANG === 'en' ? 'en-US' : 'zh-CN', { maximumFractionDigits: 8 }); }
     f.addEventListener('submit', function (e) {
       e.preventDefault();

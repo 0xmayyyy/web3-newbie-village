@@ -161,3 +161,11 @@ body[data-course-theme=day] #lab-root :is(.anno-toggle.on,.study-btn.active) {co
 .tools-main .puny-tool:is(:hover,:focus-visible) {border-color:var(--log-accent)}
 .chart-reader :is(.content-wrap,.content,.star-stage,#star-chart) {min-width:0}
 .chart-reader .star-lesson h1 {color:var(--text);line-height:1.4}
+
+.route-lessons {padding-inline-start:1.8rem}
+.route-lessons li {margin:.65rem 0}
+.route-lessons .navbtn {white-space:normal;text-align:left}
+.pending-checks[hidden] {display:none!important}
+.pending-checks {margin-top:12px;white-space:normal}
+#star-chart {scroll-margin-top:110px}
+.star-lab .star-go {cursor:pointer;margin:6px 8px 6px 0;white-space:normal}

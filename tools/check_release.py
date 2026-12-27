@@ -52,6 +52,10 @@ for chapters in (zh, en):
             fail('invalid quiz answer keys')
         if not all(re.search('data-' + attr + '="[^"]+"', quiz) for attr in ('ok', 'bad')):
             fail('missing feedback')
+for left, right in zip(zh, en):
+    for index, (a, b) in enumerate(zip(left['sections'], right['sections'])):
+        if a['html'].count('data-answer=') != b['html'].count('data-answer='):
+            fail(f'quiz option count mismatch {left["id"]}/{index}')
 print('structure 17 chapters ok')
 
 zh_src = (ROOT / 'content/content.md').read_text(encoding='utf-8')
@@ -64,7 +68,10 @@ html = (ROOT / 'index.html').read_text(encoding='utf-8')
 
 need_zh = [
     '具体功能因平台而异',
-    '2022 年破产前，FTX 曾按交易量排全球第三（据 The Verge 当年 11 月报道）',
+    '本笔入账，款项足额到账',
+    '以后转入的同种代币也可能受影响',
+    '收款页要求的 Memo 或 Tag',
+    'CoinDesk 披露了 FTX 关联公司 Alameda Research 的资产负债表情况',
     '资金费可能一直吃掉利润（有时也是你收钱）',
     '连接钱包本身一般不会把币转走',
     '15,079 枚 fwDETH（当时约值 3500 万～3600 万美元）',
@@ -79,7 +86,10 @@ need_zh = [
 ]
 need_en = [
     'The exact features differ by platform',
-    'FTX had ranked about third in the world by volume (according to a November report that year by The Verge)',
+    'payment in full',
+    'Future deposits of the same token',
+    'any required Memo or Tag',
+    'CoinDesk reported on the balance sheet of Alameda Research',
     'sometimes you are the one who receives it',
     'Connecting a wallet does not usually move the coins',
     '15,079 fwDETH to a Permit phishing signature (then worth about 35 to 36 million dollars)',

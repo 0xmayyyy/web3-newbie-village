@@ -772,8 +772,8 @@
     var note;
     if (remain > 0) {
       note = zh
-        ? '卖出 ' + sizeText(want) + ' BTC。看得见的买盘一共 1.58872 BTC，先被吃掉 ' + sizeText(want - remain) + '。还剩 ' + sizeText(remain) + '，会在 61,242.6 下面成交，平均价比触发价更差。改成限价单，可能卖不完。'
-        : 'Sell ' + sizeText(want) + ' BTC. The bids you can see add up to 1.58872 BTC, and ' + sizeText(want - remain) + ' of them are taken first. ' + sizeText(remain) + ' remains and fills below 61,242.6, so the average price is worse than the trigger. A limit order may not sell it all.';
+        ? '卖出 ' + sizeText(want) + ' BTC。看得见的买盘一共 1.58872 BTC，先被吃掉 ' + sizeText(want - remain) + '。还剩 ' + sizeText(remain) + ' BTC。若更低买盘可用且规则允许，余量可能继续成交，也可能被取消。整单均价待成交明细确认。'
+        : 'Sell ' + sizeText(want) + ' BTC. The bids you can see add up to 1.58872 BTC, and ' + sizeText(want - remain) + ' of them are taken first. ' + sizeText(remain) + ' BTC remains. Further fills depend on lower bids and execution rules. The rest may cancel. Check actual fills for the average.';
     } else {
       note = zh
         ? '卖出 ' + sizeText(want) + ' BTC。看得见的买盘够用，标出来的绿色买盘会被吃掉。成交价仍按当时的买盘走，不是锁在触发价。'
@@ -844,40 +844,42 @@
     var liq = null;
     var cross = state.only === 'liq' && state.mode === 'cross';
     if (cross) {
-      if (wallet > maint) {
+      if (wallet >= margin) {
         var frac = (wallet - maint) / notional;
         liq = dir === 'short' ? open * (1 + frac) : open * (1 - frac);
-        if (liq < 0) liq = 0;
+        if (liq <= 0) liq = null;
       }
     } else {
       liq = roughLiqPrice(open, lev, dir);
     }
     var dist = liq == null ? null : Math.abs(liq - open);
     var pct = dist == null || !open ? null : dist / open * 100;
-    return { open: open, margin: margin, pnl: pnl, roe: roe, liq: liq, pct: pct, dir: dir, lev: lev };
+    return { units: notional / open, insufficient: cross && !(wallet >= margin), open: open, margin: margin, pnl: pnl, roe: roe, liq: liq, pct: pct, dir: dir, lev: lev };
   }
   function perpResult(state, lang) {
     var zh = lang !== 'en';
     var fig = perpFigures(state);
     if (!fig) {
       return zh
-        ? '<p class="pc-empty">开仓价格和成交数量要大于 0，杠杆在 1 到 125 之间。</p>'
+        ? '<p class="pc-empty">开仓价格和开仓名义价值要大于 0，杠杆在 1 到 125 之间。</p>'
         : '<p class="pc-empty">Open price and size must be above 0, and leverage between 1 and 125.</p>';
     }
+    var quantity = '<p class="pc-note">' + (zh ? '折合标的数量约 ' : 'Approximate units: ') + Number(fig.units.toPrecision(8)) + '</p>';
     if (state.tab === 'liq') {
+      if (fig.insufficient) {
+        return '<p class="pc-empty">' + (zh ? '按本例假设，余额不足以开仓。所需初始保证金为 ' : 'Insufficient balance to open. Required initial margin: ') + liqFmt(fig.margin) + ' USDT</p>';
+      }
       if (fig.liq == null) {
-        return zh
-          ? '<p class="pc-empty">全仓时，钱包余额要大于这一笔很小的维持保证金，才估得出强平价。</p>'
-          : '<p class="pc-empty">In cross mode, the wallet balance has to be above the small maintenance margin before a liquidation price can be estimated.</p>';
+        return '<p class="pc-empty">' + (zh ? '该简化模型下没有正的强平触发价。实际账户仍有风险。' : 'No positive liquidation price in this simplified model. Actual account risk remains.') + '</p>';
       }
       var way = fig.dir === 'short' ? (zh ? '上涨' : 'rise') : (zh ? '下跌' : 'fall');
       var line = zh
         ? '价格大约要' + way + ' ' + liqFmt(fig.pct) + '%，才会到这条粗估强平价。'
         : 'Price has to ' + way + ' about ' + liqFmt(fig.pct) + '% to reach this rough liquidation price.';
       var diff = zh
-        ? '逐仓最多亏这笔保证金；全仓会动用整个账户的钱，爆了会一起亏掉。'
-        : 'Isolated margin can lose at most this position’s margin. Cross margin uses the money in the whole account, so a liquidation can take all of it.';
-      return '<div class="pc-line"><span>' + (zh ? '强平价格' : 'Liq. price') + '</span><b>' + liqFmt(fig.liq) + '</b></div><p class="pc-note">' + esc(line) + '</p><p class="pc-note">' + esc(diff) + '</p>';
+        ? '逐仓追加保证金会增加承担的金额。全仓共用符合条件的担保资产，亏损可能影响其他仓位。'
+        : 'Isolated risk includes added margin. Cross losses may affect other positions sharing eligible collateral.';
+      return quantity + '<div class="pc-line"><span>' + (zh ? '强平价格' : 'Liq. price') + '</span><b>' + liqFmt(fig.liq) + '</b></div><p class="pc-note">' + esc(line) + '</p><p class="pc-note">' + esc(diff) + '</p>';
     }
     if (fig.pnl == null) {
       return zh
@@ -887,8 +889,10 @@
     var sign = fig.pnl > 0 ? ' pc-pos' : (fig.pnl < 0 ? ' pc-neg' : '');
     var pnlText = (fig.pnl > 0 ? '+' : '') + liqFmt(fig.pnl);
     var roeText = (fig.roe > 0 ? '+' : '') + liqFmt(fig.roe) + '%';
-    return '<div class="pc-line"><span>' + (zh ? '起始保证金' : 'Initial margin') + '</span><b>' + liqFmt(fig.margin) + ' USDT</b></div>' +
-      '<div class="pc-line"><span>' + (zh ? '盈亏' : 'PnL') + '</span><b class="' + sign.trim() + '">' + pnlText + ' USDT</b></div>' +
+    var beyond = state.dir === 'short' ? Number(state.close) >= fig.liq : Number(state.close) <= fig.liq;
+    var warning = beyond ? '<p class="pc-note">' + (zh ? '已达到或越过本课逐仓模型的粗估强平价 ' : 'At or beyond this lesson’s estimated isolated liquidation level of ') + liqFmt(fig.liq) + (zh ? '，仓位可能无法持有到该价格。' : '. The position might not survive to this price.') + '</p>' : '';
+    return quantity + warning + '<div class="pc-line"><span>' + (zh ? '起始保证金' : 'Initial margin') + '</span><b>' + liqFmt(fig.margin) + ' USDT</b></div>' +
+      '<div class="pc-line"><span>' + (zh ? '理论盈亏' : 'Theoretical P&L') + '</span><b class="' + sign.trim() + '">' + pnlText + ' USDT</b></div>' +
       '<div class="pc-line"><span>' + (zh ? '回报率' : 'Return') + '</span><b class="' + sign.trim() + '">' + roeText + '</b></div>';
   }
   function renderPerp(lang, state) {
@@ -909,8 +913,8 @@
         '<select disabled><option>' + (zh ? '单向持仓' : 'One-way') + '</option></select></label></div>'
       : '';
     var foot = liqOnly
-      ? (zh ? '这是教学粗估，维持保证金只按一个很小的比例。真的交易所算法会略有不同。' : 'This is a teaching estimate, with only a small maintenance margin. A real exchange’s math differs a little.')
-      : '';
+      ? (zh ? '单仓教学模型，维持保证金固定为初始保证金的 5%。未计费用、风险档位和其他仓位。' : 'Single-position example. Maintenance is fixed at 5% of initial margin. Fees, risk tiers and other positions are excluded.')
+      : (zh ? '假设能持有到所填价格，忽略费用与强平。' : 'Assumes the position survives to that price. Fees and liquidation are ignored.');
     return '<div class="pc">' +
       '<div class="pc-head"><strong>BTCUSDT</strong><span>' + (zh ? '永续' : 'Perp') + '</span></div>' +
       modes +
@@ -922,7 +926,7 @@
       '<input class="pc-slider" type="range" min="1" max="125" step="1" data-pc="lev" value="' + lev + '">' +
       field('open', zh ? '开仓价格' : 'Open price', false) +
       field('close', zh ? '平仓价格' : 'Close price', liqOnly) +
-      field('notional', zh ? '成交数量 (USDT)' : 'Size (USDT)', false) +
+      field('notional', zh ? '开仓名义价值 (USDT)' : 'Entry notional (USDT)', false) +
       field('wallet', zh ? '钱包余额' : 'Wallet balance', !(liqOnly && state.mode === 'cross')) +
       '<div class="pc-result">' + perpResult(state, lang) + '</div>' +
       '<button type="button" class="pc-calc" data-pc-calc="1">' + (zh ? '计算' : 'Calculate') + '</button>' +

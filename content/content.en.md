@@ -87,7 +87,7 @@ Many tokens are issued by contracts on a chain that already exists.
 
 ## Where BTC came from
 
-**Bitcoin was the first cryptocurrency; it started running in 2009, and its supply is capped at about 21 million coins.**
+**Bitcoin launched in 2009. Under current rules, coins are issued gradually up to a limit of about 21 million BTC.**
 
 October 31, 2008
 An author using the name "Satoshi Nakamoto" published the Bitcoin white paper :
@@ -109,7 +109,7 @@ Scarcity is one of its properties. It does not guarantee that the price only ris
 - English PDF: https://bitcoin.org/bitcoin.pdf
 - Other languages: https://bitcoin.org/en/bitcoin-paper
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. Under the current consensus rules, the cap is about 21 million. That is an issuance rule. It does not guarantee that the price only rises." data-bad="Not quite. BTC is not printed by a company on demand. The cap is about 21 million, and scarcity does not mean the price only rises."><h3>Think it through</h3><p>Under the current rules, about how many BTC can be issued at most?</p><button type="button" class="option" data-answer="a" data-note="Not quite. BTC is not printed by a company on demand. The cap is about 21 million, and scarcity does not mean the price only rises.">A. A company prints more when demand rises</button><button type="button" class="option" data-answer="b" data-note="Not quite. BTC is not printed by a company on demand. The cap is about 21 million, and scarcity does not mean the price only rises.">B. There is no cap. It can be issued without limit</button><button type="button" class="option" data-answer="c" data-note="Not quite. BTC is not printed by a company on demand. The cap is about 21 million, and scarcity does not mean the price only rises.">C. Exactly 1 million</button><button type="button" class="option" data-answer="d">D. About 21 million, and the price is not guaranteed to only rise</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="The cap is about 21 million. Demand can vary." data-bad="The cap is about 21 million. Demand can vary."><h3>Check your understanding</h3><p>Does the BTC supply cap guarantee price growth?</p><button type="button" class="option" data-answer="a">Yes, the cap fixes demand</button><button type="button" class="option" data-answer="b">No, demand can change</button><button type="button" class="option" data-answer="c">Yes, all coins already circulate</button><div class="feedback"></div></div>
 
 ## Coin or token?
 
@@ -122,7 +122,7 @@ ETH and an ERC-20 token on Ethereum are the example.
 In everyday talk, people often call all of them coins.
 The same name does not mean they were issued the same way.
 
-<div class="quiz" data-tone="box" data-correct="a" data-ok="Correct. ETH belongs to the Ethereum network itself. An ERC-20 token is issued on that existing network." data-bad="Not quite. Calling them all coins is only a way of speaking. ETH is the native coin. An ERC-20 token is not the chain itself."><h3>Think it through</h3><p>What is the main difference between ETH and an ERC-20 token on Ethereum?</p><button type="button" class="option" data-answer="a">A. ETH belongs to the network itself. An ERC-20 token is issued on a network that already exists</button><button type="button" class="option" data-answer="b" data-note="Not quite. Calling them all coins is only a way of speaking. ETH is the native coin. An ERC-20 token is not the chain itself.">B. There is no difference. Being on Ethereum makes them the same</button><button type="button" class="option" data-answer="c" data-note="Not quite. Calling them all coins is only a way of speaking. ETH is the native coin. An ERC-20 token is not the chain itself.">C. ERC-20 is Ethereum's native coin</button><button type="button" class="option" data-answer="d" data-note="Not quite. Calling them all coins is only a way of speaking. ETH is the native coin. An ERC-20 token is not the chain itself.">D. Only the number of decimals differs</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="ETH is the native asset of Ethereum." data-bad="ETH is the native asset of Ethereum."><h3>Check your understanding</h3><p>How do ETH and an ERC-20 token on Ethereum differ?</p><button type="button" class="option" data-answer="a">ETH is an ERC-20 token</button><button type="button" class="option" data-answer="b">Both are native</button><button type="button" class="option" data-answer="c">ETH is native and the token is issued by a contract</button><div class="feedback"></div></div>
 
 ## What is a public chain?
 
@@ -135,23 +135,23 @@ You can think of different networks as different transport systems.
 An address that looks the same does not mean the destination and the asset are compatible.
 A transfer needs the recipient to explicitly support that network.
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="Correct. A similar-looking address does not mean the network and the asset are compatible. The recipient has to explicitly support that network." data-bad="Not quite. Do not send just because the address looks similar, or because both sides are called public chains. Confirm the network the recipient supports first."><h3>Think it through</h3><p>If an address looks the same, can you send it straight onto another chain?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Do not send just because the address looks similar, or because both sides are called public chains. Confirm the network the recipient supports first.">A. Yes. If the address looks the same, you can send</button><button type="button" class="option" data-answer="b">B. Not by default. The recipient has to explicitly support that network</button><button type="button" class="option" data-answer="c" data-note="Not quite. Do not send just because the address looks similar, or because both sides are called public chains. Confirm the network the recipient supports first.">C. If both are called public chains, they can send to each other</button><button type="button" class="option" data-answer="d" data-note="Not quite. Do not send just because the address looks similar, or because both sides are called public chains. Confirm the network the recipient supports first.">D. Yes, if you pay enough gas</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="Matching addresses do not establish network support." data-bad="Matching addresses do not establish network support."><h3>Check your understanding</h3><p>A deposit page says Ethereum. Another network shows the same address. What matters?</p><button type="button" class="option" data-answer="a">The network the recipient supports</button><button type="button" class="option" data-answer="b">Address length alone</button><button type="button" class="option" data-answer="c">The cheapest available chain</button><div class="feedback"></div></div>
 
 ## What is Web3?
 
-**Web3 means internet apps you sign in to with a wallet and use on a chain.**
+**Web3 often refers to applications built with blockchains. Signing in with a wallet is one way to interact with them.**
 
 Web3 is often used for internet apps built with blockchains, wallets, and smart contracts.
 A user can manage digital assets, sign actions, and use on-chain apps through a wallet.
 
 But a Web3 label does not mean the project is actually decentralized.
-It also does not mean the app is usable or safe.
+Even with public code, a single administrator might control upgrades. Check upgrade permissions and governance.
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="Correct. Web3 is only a label. It does not guarantee decentralization, and it does not guarantee that something is usable or safe." data-bad="Not quite. A Web3 label, or a wallet sign-in, does not by itself prove safety or decentralization."><h3>Think it through</h3><p>If an app is labeled Web3, does that mean it is already decentralized and safe?</p><button type="button" class="option" data-answer="a" data-note="Not quite. A Web3 label, or a wallet sign-in, does not by itself prove safety or decentralization.">A. Yes. The label is the proof</button><button type="button" class="option" data-answer="b" data-note="Not quite. A Web3 label, or a wallet sign-in, does not by itself prove safety or decentralization.">B. If you can sign in with a wallet, it is definitely safe</button><button type="button" class="option" data-answer="c">C. No. The label does not guarantee decentralization, usability, or safety</button><button type="button" class="option" data-answer="d" data-note="Not quite. A Web3 label, or a wallet sign-in, does not by itself prove safety or decentralization.">D. Open source means it is safe</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="Check who can approve and execute upgrades." data-bad="Check who can approve and execute upgrades."><h3>Check your understanding</h3><p>An open-source app calls itself Web3. What reveals who can change its rules?</p><button type="button" class="option" data-answer="a">The login button</button><button type="button" class="option" data-answer="b">Upgrade powers and governance</button><button type="button" class="option" data-answer="c">Its branding</button><div class="feedback"></div></div>
 
 ## What is a smart contract?
 
-**A smart contract is a program on a chain that runs by its code, and if the code has a bug, things can go wrong.**
+**On Ethereum a smart contract runs its code when called by a transaction or another contract. Bugs can cause losses.**
 
 A smart contract is a program deployed on a blockchain that executes by its code.
 Swaps, lending, and token issuance are often done by one.
@@ -159,24 +159,24 @@ Swaps, lending, and token issuance are often done by one.
 Code can have bugs, and it can also be given admin permissions.
 Do not assume it is reliable just because it is called smart.
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. It is a program that runs by its code. The code can have bugs, and it may also have admin permissions." data-bad="Not quite. Calling it smart does not mean it cannot fail. A swap contract and other contracts can both have bugs or admin permissions."><h3>Think it through</h3><p>Can a smart contract be treated as something that will not go wrong?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Calling it smart does not mean it cannot fail. A swap contract and other contracts can both have bugs or admin permissions.">A. Yes, because it is called smart</button><button type="button" class="option" data-answer="b" data-note="Not quite. Calling it smart does not mean it cannot fail. A swap contract and other contracts can both have bugs or admin permissions.">B. Only swap contracts can go wrong</button><button type="button" class="option" data-answer="c" data-note="Not quite. Calling it smart does not mean it cannot fail. A swap contract and other contracts can both have bugs or admin permissions.">C. One audit means it cannot fail</button><button type="button" class="option" data-answer="d">D. No. The code can have bugs, and it may also have admin permissions</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="An audit covers a specific version and scope." data-bad="An audit covers a specific version and scope."><h3>Check your understanding</h3><p>A smart contract passed an audit. What else should you check?</p><button type="button" class="option" data-answer="a">Follower count</button><button type="button" class="option" data-answer="b">Logo color</button><button type="button" class="option" data-answer="c">Current version and unresolved findings</button><div class="feedback"></div></div>
 
 ## What is a stablecoin?
 
-**A stablecoin aims to stay 1:1 with the dollar, but it is not a bank deposit, and it can lose that peg.**
+**Stablecoins aim to track a reference value. Many target one US dollar, while others track the euro.**
 
 A stablecoin aims to track a reference value, often 1 US dollar, for example USDT and USDC.
 Different stablecoins may use fiat reserves, crypto collateral, or other mechanisms.
 
 A stablecoin can be used for pricing, transfers, and settling trades.
-It is not a bank deposit, and it is not guaranteed to stay redeemable at 1 dollar.
+The market price can move away from the target. A stablecoin is not a bank deposit.
 You need to understand the reserves, the redemption terms, freeze permissions, and the risk of losing the peg.
 
-<div class="quiz" data-tone="box" data-correct="a" data-ok="Correct. It aims to track a reference value, such as 1 dollar. It is not a bank deposit, and it can lose the peg." data-bad="Not quite. USD in the name does not mean it is a bank deposit, or that it will always equal 1 dollar."><h3>Think it through</h3><p>Is a stablecoin a bank deposit, and is it guaranteed to always equal 1 US dollar?</p><button type="button" class="option" data-answer="a">A. No. It aims to track a reference value, but it is not a bank deposit, and it can lose the peg</button><button type="button" class="option" data-answer="b" data-note="Not quite. USD in the name does not mean it is a bank deposit, or that it will always equal 1 dollar.">B. Yes, so it can be treated as a deposit</button><button type="button" class="option" data-answer="c" data-note="Not quite. USD in the name does not mean it is a bank deposit, or that it will always equal 1 dollar.">C. If the name contains USD, it always equals 1 dollar</button><button type="button" class="option" data-answer="d" data-note="Not quite. USD in the name does not mean it is a bank deposit, or that it will always equal 1 dollar.">D. Yes, if a bank issued it</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="Market price and target price can differ." data-bad="Market price and target price can differ."><h3>Check your understanding</h3><p>A stablecoin targets $1 but trades at $0.96. What does that show?</p><button type="button" class="option" data-answer="a">A deviation from its target</button><button type="button" class="option" data-answer="b">A guaranteed recovery</button><button type="button" class="option" data-answer="c">A new official peg</button><div class="feedback"></div></div>
 
 ## What is a wallet?
 
-<script type="application/json" class="lb-demo">{"title":"What is a wallet?","intro":"The assets are recorded on the blockchain. A wallet helps you manage keys, see assets, and sign the actions you authorize.","time":4,"diagram":"To know a wallet, first separate these four things","caption":"Click to see what each one does, and especially keep the address separate from the private key.","art":"wallet","tipLabel":"A note from the site owner","tip":"This is a safety lesson. The page will not connect a wallet, and it will not check a real transfer. In a real action, always check the address, the network, and what you are authorizing, on your own.","quizTitle":"Have you learned it? Try one question.","quizBadge":"Instant explanation","question":"Someone claims to be support and asks you to send your seed phrase to “fix the wallet”. What should you do?","answers":["Send only half. That should be fine","They have a profile picture, so you can trust them","Refuse to give it, and check through an official channel","Screenshot the seed phrase and send it to them"],"correct":2,"explanation":"Correct. Do not give a seed phrase or a private key to anyone, and do not type them into a site you do not know. Stop first, then confirm through an official channel you checked on your own.","wrong":"A seed phrase is not ordinary account information you can share. No matter what they call themselves, you should refuse and check on your own.","roles":[{"icon":"grid","label":"Wallet address","tag":"YOUR PUBLIC ADDRESS","title":"The public identifier you use when receiving.","text":"You can usually show an address to the person sending the transfer. But you must check that the network and the asset are supported. Do not transfer just because the address looks the same.","example":"Before a transfer, check the network and the address the recipient asks for."},{"icon":"lock","label":"Private key","tag":"KEEP IT PRIVATE","title":"An important credential that controls the matching assets.","text":"A private key is used to sign. Whoever can use the private key can usually control the assets at the matching address. Do not send it to someone who claims to be support, or to a site you do not know.","example":"Real support will not ask you for your private key."},{"icon":"book","label":"Seed phrase","tag":"BACK UP WITH CARE","title":"The way some wallets recover a key.","text":"A traditional seed-phrase wallet uses a set of words to recover the key. Not every wallet uses a seed phrase, but if it has one, you must keep it offline and safe.","example":"Do not screenshot it, send it in a chat, or type it into a page you do not know."},{"icon":"check","label":"Transaction signature","tag":"READ BEFORE SIGNING","title":"When you tap confirm, you are granting authority.","text":"A signature may authorize a transfer, a trade, or a contract action. Read the request, the target, and the permission. Do not rush to confirm a request you cannot understand.","example":"Connecting a wallet and approving a token are different actions."}]}</script>
+<script type="application/json" class="lb-demo">{"title":"What is a wallet?","intro":"The assets are recorded on the blockchain. A wallet helps you manage keys, see assets, and sign the actions you authorize.","time":4,"diagram":"To know a wallet, first separate these four things","caption":"Click to see what each one does, and especially keep the address separate from the private key.","art":"wallet","tipLabel":"A note from the site owner","tip":"This is a safety lesson. The page will not connect a wallet, and it will not check a real transfer. In a real action, always check the address, the network, and what you are authorizing, on your own.","quizTitle":"Have you learned it? Try one question.","quizBadge":"Instant explanation","question":"Someone claims to be support and asks you to send your seed phrase to “fix the wallet”. What should you do?","answers":["Send only half. That should be fine","They have a profile picture, so you can trust them","Refuse to give it, and check through an official channel","Screenshot the seed phrase and send it to them"],"correct":2,"explanation":"Correct. Do not give a seed phrase or a private key to anyone, and do not type them into a site you do not know. Stop first, then confirm through an official channel you checked on your own.","wrong":"A seed phrase is not ordinary account information you can share. No matter what they call themselves, you should refuse and check on your own.","roles":[{"icon":"grid","label":"Wallet address","tag":"YOUR PUBLIC ADDRESS","title":"The public identifier you use when receiving.","text":"You can usually show an address to the person sending the transfer. But you must check that the network and the asset are supported. Do not transfer just because the address looks the same.","example":"Before a transfer, check the network and the address the recipient asks for."},{"icon":"lock","label":"Private key","tag":"KEEP IT PRIVATE","title":"An important credential that controls the matching assets.","text":"A private key is used to sign. Whoever can use the private key can usually control the assets at the matching address. Do not send it to someone who claims to be support, or to a site you do not know.","example":"Real support will not ask you for your private key."},{"icon":"book","label":"Seed phrase","tag":"BACK UP WITH CARE","title":"The way some wallets recover a key.","text":"A traditional seed-phrase wallet uses a set of words to recover the key. Not every wallet uses a seed phrase, but if it has one, you must keep it offline and safe.","example":"Do not screenshot it, send it in a chat, or type it into a page you do not know."},{"icon":"check","label":"Transaction signature","tag":"READ BEFORE SIGNING","title":"Distinguish sign-in messages, transfers and token approvals.","text":"A signature may authorize a transfer, a trade, or a contract action. Read the request, the target, and the permission. Do not rush to confirm a request you cannot understand.","example":"Connecting a wallet and approving a token are different actions."}]}</script>
 
 <div class="quiz" data-tone="box" data-correct="c" data-ok="Correct. Do not give a seed phrase or a private key to anyone, and do not type them into a site you do not know. Stop first, then confirm through an official channel you checked on your own." data-bad="A seed phrase is not ordinary account information you can share. No matter what they call themselves, you should refuse and check on your own."><h3>Have you learned it? Try one question.</h3><p>Someone claims to be support and asks you to send your seed phrase to “fix the wallet”. What should you do?</p><button type="button" class="option" data-answer="a" data-note="A seed phrase is not ordinary account information you can share. No matter what they call themselves, you should refuse and check on your own.">Send only half. That should be fine</button><button type="button" class="option" data-answer="b" data-note="A seed phrase is not ordinary account information you can share. No matter what they call themselves, you should refuse and check on your own.">They have a profile picture, so you can trust them</button><button type="button" class="option" data-answer="c">Refuse to give it, and check through an official channel</button><button type="button" class="option" data-answer="d" data-note="A seed phrase is not ordinary account information you can share. No matter what they call themselves, you should refuse and check on your own.">Screenshot the seed phrase and send it to them</button><div class="feedback"></div></div>
 
@@ -192,7 +192,7 @@ A falling price does not automatically prove that it is cheap.
 
 Note: Look at what it is and why it exists before you decide to take part.
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="Correct. The price is formed by buying and selling. A rise does not mean the project is more valuable, and a drop does not automatically mean it is cheap." data-bad="Not quite. A price move by itself cannot prove that a project is more valuable, or that it is already cheap."><h3>Think it through</h3><p>If the price rises, does that mean the project is more valuable?</p><button type="button" class="option" data-answer="a" data-note="Not quite. A price move by itself cannot prove that a project is more valuable, or that it is already cheap.">A. Yes. If it rose, it is more valuable</button><button type="button" class="option" data-answer="b" data-note="Not quite. A price move by itself cannot prove that a project is more valuable, or that it is already cheap.">B. Only a drop can show that it has no value</button><button type="button" class="option" data-answer="c">C. Not necessarily. The price is formed by buying and selling, and a rise does not mean the project is more valuable</button><button type="button" class="option" data-answer="d" data-note="Not quite. A price move by itself cannot prove that a project is more valuable, or that it is already cheap.">D. Only if volume rises with it</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="Compare user counts with the same definition and time window." data-bad="Compare user counts with the same definition and time window."><h3>Check your understanding</h3><p>A token rose 30% and a chat claims users doubled. What would verify that claim?</p><button type="button" class="option" data-answer="a">Total supply</button><button type="button" class="option" data-answer="b">The price chart</button><button type="button" class="option" data-answer="c">Comparable user counts</button><div class="feedback"></div></div>
 
 # 02｜Primary and secondary markets 🌱
 
@@ -211,7 +211,7 @@ It is not a real project, and it does not mean taking part this way will make mo
 Early participation can mean a longer lockup, less public information, and a harder exit.
 "Early" only means earlier in time. It does not mean easier money.
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. Early only means earlier in time. It can also mean a longer lockup, less information, and a harder exit." data-bad="Not quite. Early does not mean easier money. A private sale is not more profitable just because it is earlier."><h3>Think it through</h3><p>Does "early" mean it is easier to make money?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Early does not mean easier money. A private sale is not more profitable just because it is earlier.">A. Yes. The earlier it is, the easier it is to profit</button><button type="button" class="option" data-answer="b" data-note="Not quite. Early does not mean easier money. A private sale is not more profitable just because it is earlier.">B. Only a private sale is easier money because it is earlier</button><button type="button" class="option" data-answer="c" data-note="Not quite. Early does not mean easier money. A private sale is not more profitable just because it is earlier.">C. The longer it is locked, the easier the profit</button><button type="button" class="option" data-answer="d">D. No. Early only means earlier in time, and the exit can be harder</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="A quote does not guarantee that you can sell." data-bad="A quote does not guarantee that you can sell."><h3>Check your understanding</h3><p>A subscription costs half the quoted market price. What is still unknown?</p><button type="button" class="option" data-answer="a">Whether the quote is higher</button><button type="button" class="option" data-answer="b">Whether a discount exists</button><button type="button" class="option" data-answer="c">Unlock and exit conditions</button><div class="feedback"></div></div>
 
 ## Secondary market: trading coins already issued
 
@@ -224,7 +224,7 @@ So primary / secondary describes issuance and later circulation.
 CEX / DEX describes the venue and the mechanism.
 They are not the same classification.
 
-<div class="quiz" data-tone="box" data-correct="a" data-ok="Correct. Buying BTC that someone else already holds is generally a secondary trade. It does not become a primary issuance just because it happens on a CEX." data-bad="Not quite. Primary is the issuance step. Buying already issued BTC on an exchange is generally a secondary trade. CEX names the venue, not primary or secondary."><h3>Think it through</h3><p>Buying BTC that someone else is selling on an exchange is generally which kind?</p><button type="button" class="option" data-answer="a">A. A secondary trade</button><button type="button" class="option" data-answer="b" data-note="Not quite. Primary is the issuance step. Buying already issued BTC on an exchange is generally a secondary trade. CEX names the venue, not primary or secondary.">B. A primary issuance</button><button type="button" class="option" data-answer="c" data-note="Not quite. Primary is the issuance step. Buying already issued BTC on an exchange is generally a secondary trade. CEX names the venue, not primary or secondary.">C. Unrelated to primary or secondary. It only matters whether it is a CEX</button><button type="button" class="option" data-answer="d" data-note="Not quite. Primary is the issuance step. Buying already issued BTC on an exchange is generally a secondary trade. CEX names the venue, not primary or secondary.">D. A private sale</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="An existing asset changes hands." data-bad="An existing asset changes hands."><h3>Check your understanding</h3><p>You buy issued tokens from another holder. What is this?</p><button type="button" class="option" data-answer="a">A secondary trade</button><button type="button" class="option" data-answer="b">New issuance</button><button type="button" class="option" data-answer="c">A token unlock</button><div class="feedback"></div></div>
 
 ## Common ways to take part early
 
@@ -243,11 +243,11 @@ They are not the same classification.
 An airdrop, points, and a testnet are not automatically a primary investment.
 They also do not guarantee a future token or a reward.
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="Correct. A testnet is for trying the product. Test assets are usually not real assets." data-bad="Not quite. Test assets usually cannot be treated as real assets. A high points score does not mean the test assets have become real assets."><h3>Think it through</h3><p>Are test assets on a testnet usually the same as real assets?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Test assets usually cannot be treated as real assets. A high points score does not mean the test assets have become real assets.">A. Yes. Once the test passes, you can use them as real assets</button><button type="button" class="option" data-answer="b">B. Usually not</button><button type="button" class="option" data-answer="c" data-note="Not quite. Test assets usually cannot be treated as real assets. A high points score does not mean the test assets have become real assets.">C. If the points are high enough, they are real assets</button><button type="button" class="option" data-answer="d" data-note="Not quite. Test assets usually cannot be treated as real assets. A high points score does not mean the test assets have become real assets.">D. Yes, once it is sent to a mainnet address</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="Test balances do not guarantee real rewards." data-bad="Test balances do not guarantee real rewards."><h3>Check your understanding</h3><p>You get 100 test tokens. What determines any mainnet reward?</p><button type="button" class="option" data-answer="a">A guaranteed 1 to 1 conversion</button><button type="button" class="option" data-answer="b">Official allocation rules</button><button type="button" class="option" data-answer="c">The test balance alone</button><div class="feedback"></div></div>
 
 ## What are lockups and unlocks?
 
-**A lockup means you cannot sell for a while, and after the unlock, more of the coin can be sold.**
+**Lockups restrict transfers or withdrawals. An unlock can make a transfer possible under the applicable rules.**
 
 A lockup means the asset cannot be transferred or withdrawn for a time, under certain conditions.
 An unlock means the restriction is lifted on a schedule.
@@ -255,9 +255,9 @@ An early subscription may be delivered in batches. Finishing the subscription do
 
 An unlock changes the supply that can circulate.
 The actual effect on price still depends on what holders do, on demand, and on market liquidity.
-An unlock does not mean the price will definitely rise.
+An unlock does not imply an immediate sale or predict price direction.
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="Correct. During a lockup you may be unable to transfer for a while. Finishing the subscription does not mean you can sell right away." data-bad="Not quite. Finishing the subscription does not mean you can sell immediately. An unlock increases the amount that can be sold, but it does not guarantee a higher price."><h3>Think it through</h3><p>Once the subscription is finished, can you sell immediately?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Finishing the subscription does not mean you can sell immediately. An unlock increases the amount that can be sold, but it does not guarantee a higher price.">A. Yes. Once you have paid, you can sell</button><button type="button" class="option" data-answer="b" data-note="Not quite. Finishing the subscription does not mean you can sell immediately. An unlock increases the amount that can be sold, but it does not guarantee a higher price.">B. After the unlock, the price definitely rises</button><button type="button" class="option" data-answer="c">C. Not necessarily. During a lockup you may be unable to transfer for a while</button><button type="button" class="option" data-answer="d" data-note="Not quite. Finishing the subscription does not mean you can sell immediately. An unlock increases the amount that can be sold, but it does not guarantee a higher price.">D. A listing means you can always sell</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="Listing does not unlock your allocation." data-bad="Listing does not unlock your allocation."><h3>Check your understanding</h3><p>Trading is live but your allocation is locked for 90 days. What should you check?</p><button type="button" class="option" data-answer="a">Other holders’ balances</button><button type="button" class="option" data-answer="b">The latest price</button><button type="button" class="option" data-answer="c">Your unlock schedule</button><div class="feedback"></div></div>
 
 ## CEX and DEX
 
@@ -278,7 +278,7 @@ The front end, an admin, an oracle, and other components can create risk too.
 
 Note: First say which asset you are buying, and who issued it, before you talk about primary or secondary.
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. CEX and DEX distinguish the venue and the mechanism. Primary and secondary distinguish issuance and later circulation." data-bad="Not quite. CEX / DEX is not primary versus secondary, and it is not coin versus token. It says where you trade, and by what mechanism."><h3>Think it through</h3><p>What do the words CEX and DEX mainly distinguish?</p><button type="button" class="option" data-answer="a" data-note="Not quite. CEX / DEX is not primary versus secondary, and it is not coin versus token. It says where you trade, and by what mechanism.">A. The primary market and the secondary market</button><button type="button" class="option" data-answer="b" data-note="Not quite. CEX / DEX is not primary versus secondary, and it is not coin versus token. It says where you trade, and by what mechanism.">B. A native coin and a token</button><button type="button" class="option" data-answer="c" data-note="Not quite. CEX / DEX is not primary versus secondary, and it is not coin versus token. It says where you trade, and by what mechanism.">C. Whether the price is high or low</button><button type="button" class="option" data-answer="d">D. The venue and the mechanism</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="Venue and issuance stage are separate questions." data-bad="Venue and issuance stage are separate questions."><h3>Check your understanding</h3><p>You swap for existing tokens from holders on a DEX. How is this classified?</p><button type="button" class="option" data-answer="a">Decentralized venue and secondary trade</button><button type="button" class="option" data-answer="b">Centralized venue</button><button type="button" class="option" data-answer="c">New issuance</button><div class="feedback"></div></div>
 
 # 03｜What to know before you buy 📚
 
@@ -579,7 +579,7 @@ If you cannot answer one of them, look it up first. You do not have to force an 
 <h3>A check before a simulated order</h3>
 <p class="lab-kicker">Fictional teaching project ABC. There is no real buy button, and this does not connect to an exchange.</p>
 <ul class="lab-facts">
-<li>Quoted as ABC/USDT, unit price 0.1 dollars</li>
+<li>Quoted as ABC/USDT, price 0.1 USDT per ABC</li>
 <li>Circulating supply 100 million</li>
 <li data-miss>50 million unlock in three days</li>
 <li data-miss>The book is thin right now</li>
@@ -778,13 +778,13 @@ stay alert to a third-party payment or a name that does not match.
 Do not read a freeze, a chargeback, or fraud-related funds as "if the balance shows the money, it is absolutely safe."
 
 <div class="ch03-lab ch04-lab" data-lab="p2p">
-<h3>Three P2P messages</h3>
-<p class="lab-kicker">Teaching simulation. All three cards are on this screen. There is no one-tap release.</p>
+<h3>Four P2P messages</h3>
+<p class="lab-kicker">Teaching simulation. All four cards are on this screen. There is no one-tap release.</p>
 <div class="ch04-card">
 <p>1. They send a transfer screenshot, and your bank has not received it.</p>
 <div class="lab-choices">
 <button type="button" data-card="shot" data-act="check">Keep checking</button>
-<button type="button" data-card="shot" data-act="pause">Pause and appeal</button>
+<button type="button" data-card="shot" data-act="pause">Hold release and appeal</button>
 <button type="button" data-card="shot" data-act="rule">Follow the platform rules</button>
 </div>
 <p class="lab-feedback" hidden aria-live="polite"></p>
@@ -793,17 +793,26 @@ Do not read a freeze, a chargeback, or fraud-related funds as "if the balance sh
 <p>2. The bank shows a credit, but the payer's name does not match the order.</p>
 <div class="lab-choices">
 <button type="button" data-card="name" data-act="check">Keep checking</button>
-<button type="button" data-card="name" data-act="pause">Pause and appeal</button>
+<button type="button" data-card="name" data-act="pause">Hold release and appeal</button>
 <button type="button" data-card="name" data-act="rule">Follow the platform rules</button>
 </div>
 <p class="lab-feedback" hidden aria-live="polite"></p>
 </div>
 <div class="ch04-card">
-<p>3. The bank's official channel confirms the credit, and the payer matches the order.</p>
+<p>3. Your bank account shows this payment in full. Currency and payer match the order.</p>
 <div class="lab-choices">
 <button type="button" data-card="paid" data-act="check">Keep checking</button>
-<button type="button" data-card="paid" data-act="pause">Pause and appeal</button>
+<button type="button" data-card="paid" data-act="pause">Hold release and appeal</button>
 <button type="button" data-card="paid" data-act="rule">Follow the platform rules</button>
+</div>
+<p class="lab-feedback" hidden aria-live="polite"></p>
+</div>
+<div class="ch04-card">
+<p>4. The payer matches, but only 80 of the required 100 arrived.</p>
+<div class="lab-choices">
+<button type="button" data-card="short" data-act="check">Keep checking</button>
+<button type="button" data-card="short" data-act="pause">Hold release and appeal</button>
+<button type="button" data-card="short" data-act="rule">Follow the platform rules</button>
 </div>
 <p class="lab-feedback" hidden aria-live="polite"></p>
 </div>
@@ -970,7 +979,7 @@ Whether it is open to you depends on the region, identity, and the rules of the 
 A platform account balance is usually an internal record of the platform.
 You rely on the operator to hold the assets and process withdrawals. Do not treat it as a wallet whose private key you control.
 
-<div class="quiz" data-tone="box" data-correct="a" data-ok="Correct. On a CEX, the platform usually holds the assets." data-bad="Not quite. On a CEX, the platform usually holds the assets."><h3>Think it through</h3><p>Who usually holds the assets behind a CEX balance?</p><button type="button" class="option" data-answer="a">A. The platform</button><button type="button" class="option" data-answer="b" data-note="Not quite. On a CEX, the platform usually holds the assets.">B. The user's own private key</button><button type="button" class="option" data-answer="c" data-note="Not quite. On a CEX, the platform usually holds the assets.">C. Miners</button><button type="button" class="option" data-answer="d" data-note="Not quite. On a CEX, the platform usually holds the assets.">D. A smart contract</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="An account balance does not grant control of the custody keys." data-bad="An account balance does not grant control of the custody keys."><h3>Check your understanding</h3><p>Who usually signs for a custodial wallet on an exchange?</p><button type="button" class="option" data-answer="a">Any deposit sender</button><button type="button" class="option" data-answer="b">The user alone</button><button type="button" class="option" data-answer="c">The custodian</button><div class="feedback"></div></div>
 
 ## How is a CEX different from a DEX?
 
@@ -1007,16 +1016,16 @@ Card note: this is the platform's promotional sign-up domain. After you register
 
 ## On-chain trading tools
 
-DeBot and Binance Web3 Wallet are for buying and selling tokens that are already issued; they are not a primary subscription, and new on-chain tokens are high risk.
+This lesson uses DeBot and Binance Web3 Wallet to illustrate secondary trading of issued tokens.
 
 **If you want to buy and sell tokens directly on-chain, these two tools can do that.**
 
-DeBot and Binance Web3 Wallet are both for buying and selling tokens that are already issued on-chain (the secondary market), not a primary-market subscription.<br>
+The same wallet may offer launch events. Check the token source, allocation, unlock and claim terms to classify a transaction.
 New on-chain tokens are high risk. Read chapters 04 and 05 before you act.
 
 Several pools can use the same ticker. Check the chain and token contract before comparing depth.
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. Buying an already issued token on a DEX is generally secondary-market trading." data-bad="Not quite. Buying an already issued token on a DEX is generally secondary-market trading."><h3>Think it through</h3><p>What is buying an already issued token on a DEX?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Buying an already issued token on a DEX is generally secondary-market trading.">A. Always a private sale</button><button type="button" class="option" data-answer="b" data-note="Not quite. Buying an already issued token on a DEX is generally secondary-market trading.">B. A bank deposit</button><button type="button" class="option" data-answer="c" data-note="Not quite. Buying an already issued token on a DEX is generally secondary-market trading.">C. A primary issuance</button><button type="button" class="option" data-answer="d">D. Generally secondary-market trading</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="Confirm the asset before comparing liquidity." data-bad="Confirm the asset before comparing liquidity."><h3>Check your understanding</h3><p>Two pools use the same token name. What should you check first?</p><button type="button" class="option" data-answer="a">The displayed price alone</button><button type="button" class="option" data-answer="b">The logo</button><button type="button" class="option" data-answer="c">Network and token contract</button><div class="feedback"></div></div>
 
 ## How do you choose?
 
@@ -1025,7 +1034,7 @@ Look first at whether you can use it, then at safety, fees, and withdrawals, not
 First check whether your location can use it, then the trading you need, the deposit method, the depth of the market you care about, the fees, the security settings, the withdrawal rules, and the support channel.
 Do not decide only because of a sign-up reward or one KOL's recommendation.
 
-<div class="quiz" data-tone="box" data-correct="a" data-ok="Correct. First check whether your region can use it, and how withdrawals work." data-bad="Not quite. First check whether your region can use it, and how withdrawals work."><h3>Think it through</h3><p>What should you look at first when choosing a platform?</p><button type="button" class="option" data-answer="a">A. Whether your region can use it, and withdrawals</button><button type="button" class="option" data-answer="b" data-note="Not quite. First check whether your region can use it, and how withdrawals work.">B. A rebate slogan</button><button type="button" class="option" data-answer="c" data-note="Not quite. First check whether your region can use it, and how withdrawals work.">C. A KOL ranking</button><button type="button" class="option" data-answer="d" data-note="Not quite. First check whether your region can use it, and how withdrawals work.">D. Whether the screen looks nice</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="Confirm that you can use the service and withdraw." data-bad="Confirm that you can use the service and withdraw."><h3>Check your understanding</h3><p>One exchange advertises lower fees. What should you check first?</p><button type="button" class="option" data-answer="a">Regional access and withdrawal limits</button><button type="button" class="option" data-answer="b">Only the fee</button><button type="button" class="option" data-answer="c">Ranking</button><div class="feedback"></div></div>
 
 ## What does proof of reserves mean?
 
@@ -1035,12 +1044,12 @@ Proof of reserves can provide a check of assets or liabilities at a specific tim
 It is not necessarily a full financial audit, and it cannot guarantee that nothing will go wrong later or that you can withdraw at any time.
 
 > 📰 **A real case: the FTX collapse (2022)**
-> Before the 2022 bankruptcy, FTX had ranked about third in the world by volume (according to a November report that year by The Verge). On November 2, 2022, balance-sheet problems were reported. Six days later, on November 8, it stopped all crypto withdrawals. Users had withdrawn about 6 billion dollars in the first 72 hours. On November 11 it filed for bankruptcy protection. Founder SBF was later sentenced to 25 years.
-> **The lesson: a large platform can fail too. Keep an eye on exchange news and announcements. If withdrawals slow down or the bad news piles up, move the assets out first.**
+> On November 2, 2022, CoinDesk reported on the balance sheet of Alameda Research, a trading firm affiliated with FTX. The report raised concerns about their financial ties. FTX filed for bankruptcy protection on November 11.
+> If withdrawals slow down, verify official notices and withdrawal status independently. Check available routes, fees and deposit conditions. Beware of unsolicited emergency withdrawal links.
 
 Note: Check the domain before you click, read the rules before you open an account, and think about platform risk before you deposit.
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="Correct. Proof of reserves does not guarantee you can withdraw at any time." data-bad="Not quite. Proof of reserves does not guarantee you can withdraw at any time."><h3>Think it through</h3><p>Does proof of reserves guarantee you can withdraw at any time?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Proof of reserves does not guarantee you can withdraw at any time.">A. It certainly guarantees that</button><button type="button" class="option" data-answer="b">B. It cannot guarantee that</button><button type="button" class="option" data-answer="c" data-note="Not quite. Proof of reserves does not guarantee you can withdraw at any time.">C. It is the same as deposit insurance</button><button type="button" class="option" data-answer="d" data-note="Not quite. Proof of reserves does not guarantee you can withdraw at any time.">D. A bigger auditor guarantees it more</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="A snapshot has a limited scope and date." data-bad="A snapshot has a limited scope and date."><h3>Check your understanding</h3><p>What is missing from a reserve snapshot showing yesterday’s assets?</p><button type="button" class="option" data-answer="a">The logo</button><button type="button" class="option" data-answer="b">Liability coverage and current availability</button><button type="button" class="option" data-answer="c">A referral code</button><div class="feedback"></div></div>
 
 # 06｜Spot orders for beginners 🧾
 
@@ -1053,11 +1062,11 @@ An ordinary spot position with no loan is not liquidated because the price falls
 
 For leverage and contracts, see [Chapter 12, "Going further: leverage and risk"](#/c/07).
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="Correct. Unlevered spot is not usually liquidated automatically because the price fell." data-bad="Not quite. Unlevered spot is not usually liquidated automatically because the price fell."><h3>Think it through</h3><p>Will unlevered spot be liquidated automatically because the price fell?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Unlevered spot is not usually liquidated automatically because the price fell.">A. Always</button><button type="button" class="option" data-answer="b" data-note="Not quite. Unlevered spot is not usually liquidated automatically because the price fell.">B. There is no loss</button><button type="button" class="option" data-answer="c">C. Usually not</button><button type="button" class="option" data-answer="d" data-note="Not quite. Unlevered spot is not usually liquidated automatically because the price fell.">D. Yes, after a 10% drop</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="A price move changes valuation, not your unit count." data-bad="A price move changes valuation, not your unit count."><h3>Check your understanding</h3><p>You buy one spot coin outright and its price halves. What changes?</p><button type="button" class="option" data-answer="a">Its market value</button><button type="button" class="option" data-answer="b">The number of coins automatically halves</button><button type="button" class="option" data-answer="c">You acquire debt</button><div class="feedback"></div></div>
 
 ## Order types
 
-A market order fills soon but does not fix the price, and a limit order fixes the price but may not fill.
+Market orders seek immediate execution at available prices and may fill partially. Limit orders set a maximum buy or minimum sell price. A fill depends on liquidity and order conditions.
 
 | Type | What it does | An easy misunderstanding |
 |---|---|---|
@@ -1071,7 +1080,7 @@ Read the description before you submit.
 
 **Fictional teaching example:** a market order walks the book, and a limit order waits for a fill. Those are two timelines.
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. A limit order is not guaranteed to fill." data-bad="Not quite. A limit order is not guaranteed to fill."><h3>Think it through</h3><p>Is a limit order guaranteed to fill?</p><button type="button" class="option" data-answer="a" data-note="Not quite. A limit order is not guaranteed to fill.">A. Always</button><button type="button" class="option" data-answer="b" data-note="Not quite. A limit order is not guaranteed to fill.">B. It needs no other side</button><button type="button" class="option" data-answer="c" data-note="Not quite. A limit order is not guaranteed to fill.">C. It fills completely once price arrives</button><button type="button" class="option" data-answer="d">D. Not necessarily</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="Only two units satisfy the price limit." data-bad="Only two units satisfy the price limit."><h3>Check your understanding</h3><p>A limit buy for 5 at 100 meets only 2 units priced at or below 100. How many can fill immediately at most?</p><button type="button" class="option" data-answer="a">5 units</button><button type="button" class="option" data-answer="b">2 units</button><button type="button" class="option" data-answer="c">3 units</button><div class="feedback"></div></div>
 
 ## Candle basics
 
@@ -1095,7 +1104,7 @@ After the trade, write whether the execution matched the plan, where it drifted,
 Practice first with a simulated trade.
 Simulated profit also does not directly represent real trading. Real money adds emotion, depth, and execution cost.
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="Correct. A trade log should record the plan and where execution drifted." data-bad="Not quite. A trade log should record the plan and where execution drifted."><h3>Think it through</h3><p>What should a trade log record?</p><button type="button" class="option" data-answer="a" data-note="Not quite. A trade log should record the plan and where execution drifted.">A. Only the profits</button><button type="button" class="option" data-answer="b">B. The plan and where execution drifted</button><button type="button" class="option" data-answer="c" data-note="Not quite. A trade log should record the plan and where execution drifted.">C. Only the coin name</button><button type="button" class="option" data-answer="d" data-note="Not quite. A trade log should record the plan and where execution drifted.">D. Only the entry price</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="The same outcome can follow different decisions." data-bad="The same outcome can follow different decisions."><h3>Check your understanding</h3><p>Two simulated trades earn 5 each. How do you compare execution quality?</p><button type="button" class="option" data-answer="a">Compare actions with each plan</button><button type="button" class="option" data-answer="b">Judge only by profit</button><button type="button" class="option" data-answer="c">Compare only token names</button><div class="feedback"></div></div>
 
 ## Three moments when people lose their head
 
@@ -1107,21 +1116,21 @@ A winning streak: you treat short-term luck as a stable skill.
 
 When you are in one of these states, pausing and rereading the plan helps more than hunting for one more indicator.
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="Correct. Rushing to add size after a loss can magnify the loss." data-bad="Not quite. Rushing to add size after a loss can magnify the loss."><h3>Think it through</h3><p>What is the risk of rushing to add size after a loss?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Rushing to add size after a loss can magnify the loss.">A. It guarantees you get back to even</button><button type="button" class="option" data-answer="b" data-note="Not quite. Rushing to add size after a loss can magnify the loss.">B. There is no risk</button><button type="button" class="option" data-answer="c">C. It magnifies the loss</button><button type="button" class="option" data-answer="d" data-note="Not quite. Rushing to add size after a loss can magnify the loss.">D. Only a bit more in fees</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="A previous loss does not justify a larger risk." data-bad="A previous loss does not justify a larger risk."><h3>Check your understanding</h3><p>You want to double the next trade just to recover a loss. What comes first?</p><button type="button" class="option" data-answer="a">Double immediately</button><button type="button" class="option" data-answer="b">Pause and review risk limits</button><button type="button" class="option" data-answer="c">Ignore your limits</button><div class="feedback"></div></div>
 
 # 07｜Going further: leverage and risk ⚖️
 
 ## Leverage and contracts
 
-Leverage magnifies both gains and losses, so beginners should leave it alone at first.
+Taking a larger position with the same capital magnifies gains and losses. At fixed exposure, leverage changes initial margin and the return on it.
 
 Leveraged trading widens the risk through borrowing or margin.
-Both gains and losses get larger, and there are borrowing costs and liquidation risk.
+For a linear long with 1,000 USDT exposure, a 1% fall costs 10 USDT at either 1× or 10× before fees and liquidation. Initial margin is 1,000 or 100 USDT respectively. Funding costs and liquidation risk also matter.
 
 Contract trading is a derivatives exposure. You do not necessarily hold the matching spot asset.
 A perpetual contract has no traditional fixed expiry. A funding fee and similar mechanisms are often used to keep its price near a reference price.
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. Leverage magnifies profit and loss relative to the margin." data-bad="Not quite. Leverage magnifies profit and loss relative to the margin."><h3>Think it through</h3><p>What does leverage magnify?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Leverage magnifies profit and loss relative to the margin.">A. The win rate</button><button type="button" class="option" data-answer="b" data-note="Not quite. Leverage magnifies profit and loss relative to the margin.">B. The coin price itself</button><button type="button" class="option" data-answer="c" data-note="Not quite. Leverage magnifies profit and loss relative to the margin.">C. How often you are right</button><button type="button" class="option" data-answer="d">D. Profit and loss relative to the margin</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="The same exposure produces the same P&amp;L on less initial margin." data-bad="The same exposure produces the same P&amp;L on less initial margin."><h3>Check your understanding</h3><p>At fixed exposure, leverage rises from 1× to 10×. With the same price move, ignoring fees and liquidation, what changes?</p><button type="button" class="option" data-answer="a">Absolute profit or loss</button><button type="button" class="option" data-answer="b">Return on initial margin</button><button type="button" class="option" data-answer="c">Market price</button><div class="feedback"></div></div>
 
 ## Long and short
 
@@ -1131,11 +1140,11 @@ A long hopes to profit if the price rises;
 a short hopes to profit if the price falls.
 A short is not as simple as selling spot you already hold. It often involves borrowing or a derivatives mechanism.
 
-<div class="quiz" data-tone="box" data-correct="a" data-ok="Correct. A short can involve borrowing or liquidation." data-bad="Not quite. A short can involve borrowing or liquidation."><h3>Think it through</h3><p>What can a short involve?</p><button type="button" class="option" data-answer="a">A. Borrowing or liquidation</button><button type="button" class="option" data-answer="b" data-note="Not quite. A short can involve borrowing or liquidation.">B. A loss that can never happen</button><button type="button" class="option" data-answer="c" data-note="Not quite. A short can involve borrowing or liquidation.">C. No fees</button><button type="button" class="option" data-answer="d" data-note="Not quite. A short can involve borrowing or liquidation.">D. It can only be done in spot</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="A short loses when the price rises. Here 100 − 110 = −10." data-bad="A short loses when the price rises. Here 100 − 110 = −10."><h3>Check your understanding</h3><p>A linear short of one unit opens at 100. Price rises to 110. Ignoring fees, what is the unrealized result?</p><button type="button" class="option" data-answer="a">Zero</button><button type="button" class="option" data-answer="b">A gain of 10</button><button type="button" class="option" data-answer="c">A loss of 10</button><div class="feedback"></div></div>
 
 ## Margin, cross, and isolated
 
-Cross can drag in the whole account, and isolated can lose only that position's margin.
+Cross margin shares eligible collateral across positions. Isolated risk depends on the margin allocated to a position, including any manual or automatic additions.
 
 Margin is the funds supporting a position.
 Isolated margin limits the margin to a specific position;
@@ -1145,7 +1154,7 @@ The exact rules depend on the platform and the account mode.
 Cross can put more of the account's funds at risk;
 isolated is not risk-free either.
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="Correct. Cross margin can affect more of the account's funds." data-bad="Not quite. Cross margin can affect more of the account's funds."><h3>Think it through</h3><p>What can cross margin affect?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Cross margin can affect more of the account's funds.">A. Only one fixed amount</button><button type="button" class="option" data-answer="b">B. More of the account's funds</button><button type="button" class="option" data-answer="c" data-note="Not quite. Cross margin can affect more of the account's funds.">C. Zero risk</button><button type="button" class="option" data-answer="d" data-note="Not quite. Cross margin can affect more of the account's funds.">D. Only unrealized profit</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="Shared collateral makes the buffers interdependent." data-bad="Shared collateral makes the buffers interdependent."><h3>Check your understanding</h3><p>Two positions share cross collateral. Can a loss on one affect the other?</p><button type="button" class="option" data-answer="a">Yes, it can reduce their shared buffer</button><button type="button" class="option" data-answer="b">Never</button><button type="button" class="option" data-answer="c">It always closes both</button><div class="feedback"></div></div>
 
 ## Liquidation
 
@@ -1159,7 +1168,7 @@ A liquidation trigger usually follows rules such as the mark price, not the last
 Do not treat "10x leverage means a 10% drop liquidates you" as an exact formula.
 Maintenance margin, fees, position size, and the platform's rules all change the result.
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="Correct. Liquidation is not judged by the leverage multiple alone." data-bad="Not quite. Liquidation is not judged by the leverage multiple alone."><h3>Think it through</h3><p>Is liquidation judged only by the leverage multiple?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Liquidation is not judged by the leverage multiple alone.">A. Yes</button><button type="button" class="option" data-answer="b" data-note="Not quite. Liquidation is not judged by the leverage multiple alone.">B. Only by the candle color</button><button type="button" class="option" data-answer="c">C. No</button><button type="button" class="option" data-answer="d" data-note="Not quite. Liquidation is not judged by the leverage multiple alone.">D. Only the funding rate</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="Leverage alone is insufficient." data-bad="Leverage alone is insufficient."><h3>Check your understanding</h3><p>Do two 10× positions on different platforms have the same liquidation price?</p><button type="button" class="option" data-answer="a">Always</button><button type="button" class="option" data-answer="b">Check maintenance margin and mark price rules</button><button type="button" class="option" data-answer="c">Only the ticker matters</button><div class="feedback"></div></div>
 
 ## Funding rate
 
@@ -1171,7 +1180,7 @@ A perpetual settles a funding fee on a schedule between long and short holders.
 The direction, the interval, and the rules differ by platform.
 On a long hold, that fee clearly changes the result.
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. The direction of the funding fee is not fixed." data-bad="Not quite. The direction of the funding fee is not fixed."><h3>Think it through</h3><p>Is the direction of the funding payment fixed?</p><button type="button" class="option" data-answer="a" data-note="Not quite. The direction of the funding fee is not fixed.">A. Longs always pay shorts</button><button type="button" class="option" data-answer="b" data-note="Not quite. The direction of the funding fee is not fixed.">B. The platform always pays the user</button><button type="button" class="option" data-answer="c" data-note="Not quite. The direction of the funding fee is not fixed.">C. Shorts always pay longs</button><button type="button" class="option" data-answer="d">D. It is not fixed</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="Funding can change between settlements." data-bad="Funding can change between settlements."><h3>Check your understanding</h3><p>Longs paid funding last time. How do you verify the next direction?</p><button type="button" class="option" data-answer="a">Count traders</button><button type="button" class="option" data-answer="b">Assume the same direction</button><button type="button" class="option" data-answer="c">Check the applicable rate, timing and rules</button><div class="feedback"></div></div>
 
 ## Position size and a risk budget
 
@@ -1209,7 +1218,7 @@ The planned risk above holds only if the position stays the same, it is not liqu
 Fees, funding, slippage, and a failed execution also change the real loss.
 Leave room in the budget for costs, and check where liquidation sits. Do not treat "100 U" as a guaranteed ceiling.
 
-<div class="quiz" data-tone="box" data-correct="a" data-ok="Correct. The example position is 0.1 BTC." data-bad="Not quite. The example position is 0.1 BTC."><h3>Think it through</h3><p>What is the example position?</p><button type="button" class="option" data-answer="a">A. 0.1 BTC</button><button type="button" class="option" data-answer="b" data-note="Not quite. The example position is 0.1 BTC.">B. 1 BTC</button><button type="button" class="option" data-answer="c" data-note="Not quite. The example position is 0.1 BTC.">C. 10 BTC</button><button type="button" class="option" data-answer="d" data-note="Not quite. The example position is 0.1 BTC.">D. 0.01 BTC</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="100 divided by 1,000 gives 0.1. Execution may differ." data-bad="100 divided by 1,000 gives 0.1. Execution may differ."><h3>Check your understanding</h3><p>Planned risk is 100 and exit distance is 1,000 per coin. Ignoring costs, what size follows?</p><button type="button" class="option" data-answer="a">0.1 coin</button><button type="button" class="option" data-answer="b">10 coins</button><button type="button" class="option" data-answer="c">1 coin</button><div class="feedback"></div></div>
 
 ## Indicators
 
@@ -1225,7 +1234,7 @@ RSI: the relative strength index, watching the relative strength of price change
 MACD: watching trend and momentum through the relationship of averages and similar inputs.
 Stoch RSI: a stochastic calculation applied to RSI, and it is usually more sensitive.
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="Correct. A high RSI does not mean the price must fall immediately." data-bad="Not quite. A high RSI does not mean the price must fall immediately."><h3>Think it through</h3><p>If RSI is high, must the price fall immediately?</p><button type="button" class="option" data-answer="a" data-note="Not quite. A high RSI does not mean the price must fall immediately.">A. Always</button><button type="button" class="option" data-answer="b">B. Not necessarily</button><button type="button" class="option" data-answer="c" data-note="Not quite. A high RSI does not mean the price must fall immediately.">C. It cannot show history</button><button type="button" class="option" data-answer="d" data-note="Not quite. A high RSI does not mean the price must fall immediately.">D. Only on the 4-hour chart</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="Relative strength alone cannot confirm a turning point." data-bad="Relative strength alone cannot confirm a turning point."><h3>Check your understanding</h3><p>RSI has been high for days. What can you record?</p><button type="button" class="option" data-answer="a">A fall is certain</button><button type="button" class="option" data-answer="b">Gains dominate losses, reversal unconfirmed</button><button type="button" class="option" data-answer="c">A rally is guaranteed</button><div class="feedback"></div></div>
 
 # 08｜Wallets, cold wallets, and CEX 👛
 
@@ -1254,7 +1263,7 @@ A leak can affect several accounts under that seed phrase.
 A wallet password only protects the local app or file. It is not control of the chain.
 Changing the app password cannot invalidate a seed phrase that has already leaked.
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. Changing the app password cannot invalidate a leaked seed phrase." data-bad="Not quite. Changing the app password cannot invalidate a leaked seed phrase."><h3>Think it through</h3><p>Can changing the app password undo the risk of a leaked seed phrase or private key?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Changing the app password cannot invalidate a leaked seed phrase.">A. Yes</button><button type="button" class="option" data-answer="b" data-note="Not quite. Changing the app password cannot invalidate a leaked seed phrase.">B. Uninstalling is enough</button><button type="button" class="option" data-answer="c" data-note="Not quite. Changing the app password cannot invalidate a leaked seed phrase.">C. Updating the app does it</button><button type="button" class="option" data-answer="d">D. No</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="Receiving does not require sharing secrets." data-bad="Receiving does not require sharing secrets."><h3>Check your understanding</h3><p>A colleague wants to send test assets. What can you share?</p><button type="button" class="option" data-answer="a">Your receiving address for the correct network</button><button type="button" class="option" data-answer="b">Your seed phrase</button><button type="button" class="option" data-answer="c">Your private key</button><div class="feedback"></div></div>
 
 ## Two different classifications
 
@@ -1266,7 +1275,7 @@ The point is whether the keys are in an environment that is online.</p>
 
 A hardware wallet is a common tool for cold storage and signing, but you cannot treat "any hardware device" as automatically a reliable cold wallet.
 
-<div class="quiz" data-tone="box" data-correct="a" data-ok="Correct. Hot and cold are mainly separated by whether the keys are in an online environment." data-bad="Not quite. Hot and cold are mainly separated by whether the keys are in an online environment."><h3>Think it through</h3><p>What mainly separates hot and cold?</p><button type="button" class="option" data-answer="a">A. Whether the keys are online</button><button type="button" class="option" data-answer="b" data-note="Not quite. Hot and cold are mainly separated by whether the keys are in an online environment.">B. The coin price</button><button type="button" class="option" data-answer="c" data-note="Not quite. Hot and cold are mainly separated by whether the keys are in an online environment.">C. The size of the platform</button><button type="button" class="option" data-answer="d" data-note="Not quite. Hot and cold are mainly separated by whether the keys are in an online environment.">D. How expensive the device is</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="Key control and connectivity are separate properties." data-bad="Key control and connectivity are separate properties."><h3>Check your understanding</h3><p>You control the keys on an online phone. Which wallet is this?</p><button type="button" class="option" data-answer="a">Custodial cold wallet</button><button type="button" class="option" data-answer="b">Self-custodial hot wallet</button><button type="button" class="option" data-answer="c">Custodial hot wallet</button><div class="feedback"></div></div>
 
 ## Comparing a CEX, a software wallet, and a hardware wallet
 
@@ -1280,7 +1289,7 @@ A hardware wallet is a common tool for cold storage and signing, but you cannot 
 | Main risks | The platform, the account, withdrawal limits, and similar | Malware, phishing, the backup, and signing the wrong thing | Supply chain, the backup, a bad signature, and operating the device |
 | What you are responsible for | Account security and choosing the platform | The keys, the backup, and safe interaction | The keys, the backup, the device, and safe interaction |
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="Correct. A hardware wallet cannot rule out a malicious signature." data-bad="Not quite. A hardware wallet cannot rule out a malicious signature."><h3>Think it through</h3><p>Can a hardware wallet rule out a malicious signature?</p><button type="button" class="option" data-answer="a" data-note="Not quite. A hardware wallet cannot rule out a malicious signature.">A. Yes</button><button type="button" class="option" data-answer="b">B. No</button><button type="button" class="option" data-answer="c" data-note="Not quite. A hardware wallet cannot rule out a malicious signature.">C. No backup is needed</button><button type="button" class="option" data-answer="d" data-note="Not quite. A hardware wallet cannot rule out a malicious signature.">D. One confirmation on the screen does it</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="Verify the entire address before confirming." data-bad="Verify the entire address before confirming."><h3>Check your understanding</h3><p>Your hardware device shows an unexpected address. What should you do?</p><button type="button" class="option" data-answer="a">Compare only the first digit</button><button type="button" class="option" data-answer="b">Approve anyway</button><button type="button" class="option" data-answer="c">Stop and verify the source</button><div class="feedback"></div></div>
 
 ## How does keyless recovery work?
 
@@ -1294,7 +1303,7 @@ Binance Wallet is one product example. Check the current recovery rules separate
 
 Buttons: binance-wallet
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="Correct. An MPC wallet still requires you to confirm the recovery conditions." data-bad="Not quite. An MPC wallet still requires you to confirm the recovery conditions."><h3>Think it through</h3><p>What else does an MPC wallet require you to confirm?</p><button type="button" class="option" data-answer="a" data-note="Not quite. An MPC wallet still requires you to confirm the recovery conditions.">A. The color of the candlesticks</button><button type="button" class="option" data-answer="b" data-note="Not quite. An MPC wallet still requires you to confirm the recovery conditions.">B. A guaranteed return</button><button type="button" class="option" data-answer="c">C. The recovery conditions</button><button type="button" class="option" data-answer="d" data-note="Not quite. An MPC wallet still requires you to confirm the recovery conditions.">D. What the group recommends</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="Recovery methods vary by wallet." data-bad="Recovery methods vary by wallet."><h3>Check your understanding</h3><p>Before replacing your phone, what should you verify about a keyless wallet?</p><button type="button" class="option" data-answer="a">Recovery requirements after device loss</button><button type="button" class="option" data-answer="b">Token prices</button><button type="button" class="option" data-answer="c">The app icon</button><div class="feedback"></div></div>
 
 ## Do you need to buy a hardware wallet?
 
@@ -1311,7 +1320,7 @@ If an amount already matters a lot to you, and you plan to self-custody it for a
 A hardware wallet can reduce some of the risk of keys touching an online environment, but it is not a magic safe.
 A leaked backup, a swapped device, or actively signing a malicious action can still lose the assets.
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. A hardware wallet does not have to be chosen by one shared amount." data-bad="Not quite. A hardware wallet does not have to be chosen by one shared amount."><h3>Think it through</h3><p>Does a hardware wallet have to be chosen by one shared amount?</p><button type="button" class="option" data-answer="a" data-note="Not quite. A hardware wallet does not have to be chosen by one shared amount.">A. It must</button><button type="button" class="option" data-answer="b" data-note="Not quite. A hardware wallet does not have to be chosen by one shared amount.">B. Only by how popular it is</button><button type="button" class="option" data-answer="c" data-note="Not quite. A hardware wallet does not have to be chosen by one shared amount.">C. You must switch once you pass 10,000</button><button type="button" class="option" data-answer="d">D. No</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="Storage choices depend on your needs and ability to restore access." data-bad="Storage choices depend on your needs and ability to restore access."><h3>Check your understanding</h3><p>A friend recommends a hardware wallet. How do you assess fit?</p><button type="button" class="option" data-answer="a">Buy only by popularity</button><button type="button" class="option" data-answer="b">Compare usage, backup skills and risks</button><button type="button" class="option" data-answer="c">Assume all devices remove risk</button><div class="feedback"></div></div>
 
 ## How do you keep them separate?
 
@@ -1324,17 +1333,17 @@ Long-term savings wallet: cut down unnecessary interaction, and use a storage sc
 Creating several accounts under the same seed phrase does not isolate the risk of a leaked seed phrase.
 To separate that kind of risk, you need an independent key or recovery scheme.
 
-<div class="quiz" data-tone="box" data-correct="a" data-ok="Correct. Several accounts under the same seed phrase do not isolate the risk of a leak." data-bad="Not quite. Several accounts under the same seed phrase do not isolate the risk of a leak."><h3>Think it through</h3><p>Do several accounts under the same seed phrase isolate the risk of a leak?</p><button type="button" class="option" data-answer="a">A. No</button><button type="button" class="option" data-answer="b" data-note="Not quite. Several accounts under the same seed phrase do not isolate the risk of a leak.">B. Yes</button><button type="button" class="option" data-answer="c" data-note="Not quite. Several accounts under the same seed phrase do not isolate the risk of a leak.">C. Renaming them is enough</button><button type="button" class="option" data-answer="d" data-note="Not quite. Several accounts under the same seed phrase do not isolate the risk of a leak.">D. Different apps do it</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="The same recovery material can control both." data-bad="The same recovery material can control both."><h3>Check your understanding</h3><p>Two addresses share one recovery phrase. What happens if it leaks?</p><button type="button" class="option" data-answer="a">Neither is exposed</button><button type="button" class="option" data-answer="b">Only the newest is exposed</button><button type="button" class="option" data-answer="c">Both may be exposed</button><div class="feedback"></div></div>
 
 ## What if the device is lost?
 
-**A lost phone is not the scary part; having no backup is.**
+**After losing a phone, secure the device and accounts against unauthorized use. Then check the recovery options for your wallet and backups.**
 
 Losing the device does not automatically mean the assets are lost, and whether you can recover depends on the backup and the wallet's scheme. **So finish the backup when you create the wallet, confirm by the official method that the backup can restore it, and do not wait until the phone breaks or the device is gone.** For a seed-phrase wallet, the words, their order, and the related recovery details all have to be exact.
 Restore in a trusted environment, following the official instructions;
 if you suspect someone else already has the device or the backup, consider moving the remaining assets to an account that uses a brand-new key.
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="Correct. Whether a lost device can be recovered depends on the backup and the wallet's scheme." data-bad="Not quite. Whether a lost device can be recovered depends on the backup and the wallet's scheme."><h3>Think it through</h3><p>What decides whether a lost device can be recovered?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Whether a lost device can be recovered depends on the backup and the wallet's scheme.">A. The coin price</button><button type="button" class="option" data-answer="b">B. The backup and the wallet's scheme</button><button type="button" class="option" data-answer="c" data-note="Not quite. Whether a lost device can be recovered depends on the backup and the wallet's scheme.">C. The phone brand</button><button type="button" class="option" data-answer="d" data-note="Not quite. Whether a lost device can be recovered depends on the backup and the wallet's scheme.">D. Whether support can look it up</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="An address alone cannot restore control." data-bad="An address alone cannot restore control."><h3>Check your understanding</h3><p>You lost a device but know your public address. What do you need to regain wallet access?</p><button type="button" class="option" data-answer="a">The wallet’s secure recovery requirements</button><button type="button" class="option" data-answer="b">Only the address</button><button type="button" class="option" data-answer="c">A public transaction ID</button><div class="feedback"></div></div>
 
 # 09｜Safety and scam guide 🛡️
 
@@ -1442,7 +1451,7 @@ An unlimited approval lets the other side use a very large token allowance, with
 It is more convenient, and it also magnifies the loss from a contract bug or a malicious permission.
 Read the scope of the permission first, then approve only the amount you need.
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. An unlimited approval is riskier, and it makes it easier for a hacker to move all the assets." data-bad="Not quite. An unlimited approval is not risk-free, and it does not revoke itself. It lets the other side use a very large allowance."><h3>Think it through</h3><p>What is the main difference between an unlimited approval and approving a specific amount each time?</p><button type="button" class="option" data-answer="a" data-note="Not quite. An unlimited approval is not risk-free, and it does not revoke itself. It lets the other side use a very large allowance.">A. It only saves one click, with no extra risk</button><button type="button" class="option" data-answer="b" data-note="Not quite. An unlimited approval is not risk-free, and it does not revoke itself. It lets the other side use a very large allowance.">B. An unlimited approval revokes itself the same day</button><button type="button" class="option" data-answer="c" data-note="Not quite. An unlimited approval is not risk-free, and it does not revoke itself. It lets the other side use a very large allowance.">C. Unlimited approval can be used only once</button><button type="button" class="option" data-answer="d">D. It saves one approval, but the other side may use a very large allowance</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="d" data-ok="A larger allowance lets the spender use more of this token. Future deposits of the same token may be exposed while the approval remains active." data-bad="Compare how much of this token the spender can use under each approval."><h3>Check your understanding</h3><p>How does unlimited ERC-20 approval differ from approving a specific amount?</p><button type="button" class="option" data-answer="a">It only saves a click without added risk</button><button type="button" class="option" data-answer="b">It automatically expires today</button><button type="button" class="option" data-answer="c">It can only be used once</button><button type="button" class="option" data-answer="d">It allows a much larger amount of that token</button><div class="feedback"></div></div>
 
 ## Common scams
 
@@ -1486,7 +1495,7 @@ That can be using your account to move money from a bad source.
 Helping move funds, or lending a bank card to receive coins, can be the crime of assisting a criminal information network.
 In a serious case it can also be concealing or hiding criminal proceeds.
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="Correct. A premium offer for your coins, plus lending a bank card to receive funds, is not a normal trade. It can be the crime of assisting a criminal network, and in a serious case it can involve concealing criminal proceeds." data-bad="Not quite. This is not a normal P2P trade with a verified merchant, and it is not a risk-free favor. Lending an account to receive funds can be illegal."><h3>Think it through</h3><p>Someone offers a high price for your coins and also asks to borrow your bank card to receive the money. Which situation is this closer to?</p><button type="button" class="option" data-answer="a" data-note="Not quite. This is not a normal P2P trade with a verified merchant, and it is not a risk-free favor. Lending an account to receive funds can be illegal.">A. A normal P2P trade with a merchant the platform verified</button><button type="button" class="option" data-answer="b">B. The risk of letting someone run funds through your account. Lending an account to receive money can involve assisting a crime</button><button type="button" class="option" data-answer="c" data-note="Not quite. This is not a normal P2P trade with a verified merchant, and it is not a risk-free favor. Lending an account to receive funds can be illegal.">C. Just helping a friend, with no legal risk</button><button type="button" class="option" data-answer="d" data-note="Not quite. This is not a normal P2P trade with a verified merchant, and it is not a risk-free favor. Lending an account to receive funds can be illegal.">D. A normal rebate promotion</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="Do not let strangers use your account to receive payments. Restrictions and legal consequences depend on local law and the facts." data-bad="Do not let strangers use your account to receive payments. Restrictions and legal consequences depend on local law and the facts."><h3>Check your understanding</h3><p>Someone offers a premium for USDT and wants to borrow your bank account to receive payments. What is the concern?</p><button type="button" class="option" data-answer="a">Normal verification</button><button type="button" class="option" data-answer="b">Possible misuse of your account to move funds</button><button type="button" class="option" data-answer="c">Guaranteed safe payment</button><div class="feedback"></div></div>
 
 ## Stop the clipboard from leaking
 
@@ -1512,7 +1521,7 @@ For how to guard against a replaced address, see Chapter 14, "Four checks before
 
 ## Protect the account and the device
 
-**If the email and the phone are held, the account has lost most of its front doors.**
+**Protect your email and phone to reduce the risk of account takeover.**
 
 Protect the email.
 Use a password that is not reused, and turn on a reliable second factor.
@@ -1544,7 +1553,7 @@ Note: Safety is not just one cold wallet. It is a set of habits you keep.
 
 ## Receiving
 
-**To receive, you only give an address and a network, and you do not give a seed phrase.**
+**Check the asset, network and full receiving address. Include the exact Memo or Tag when required. Never share a recovery phrase.**
 
 Open a wallet or platform you trust, choose the correct asset and network, and copy the receiving address;
 if a Memo / Tag is required, provide that too.
@@ -1553,7 +1562,7 @@ Confirm the sender supports that asset and that network.
 Do not give a seed phrase to anyone in order to receive.
 Receiving usually needs only the public receiving details.
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="Correct. You do not give a seed phrase in order to receive." data-bad="Not quite. You do not give a seed phrase in order to receive."><h3>Think it through</h3><p>Do you give a seed phrase in order to receive?</p><button type="button" class="option" data-answer="a" data-note="Not quite. You do not give a seed phrase in order to receive.">A. Yes</button><button type="button" class="option" data-answer="b">B. No</button><button type="button" class="option" data-answer="c" data-note="Not quite. You do not give a seed phrase in order to receive.">C. It depends on the amount</button><button type="button" class="option" data-answer="d" data-note="Not quite. You do not give a seed phrase in order to receive.">D. Yes, the first time someone pays you</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="A shared address may require a Tag to credit the right account." data-bad="A shared address may require a Tag to credit the right account."><h3>Check your understanding</h3><p>A deposit page requires a Tag. What should you verify?</p><button type="button" class="option" data-answer="a">Only the address</button><button type="button" class="option" data-answer="b">Asset, network, full address and required Tag</button><button type="button" class="option" data-answer="c">A nickname instead of the Tag</button><div class="feedback"></div></div>
 
 ## Four checks before you send
 
@@ -1576,7 +1585,7 @@ A scan cannot rule out a fake QR code or a malicious QR code.
 Also check the minimum deposit, the fees, whether the network is paused, and how many confirmations are required.
 A small test transfer has to be above the relevant minimum. Move the rest only after it arrives.
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="Correct. Checking only the first and last characters of an address is not enough." data-bad="Not quite. Checking only the first and last characters of an address is not enough."><h3>Think it through</h3><p>Is checking only the first and last characters of an address enough?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Checking only the first and last characters of an address is not enough.">A. Yes</button><button type="button" class="option" data-answer="b" data-note="Not quite. Checking only the first and last characters of an address is not enough.">B. There is no need to check</button><button type="button" class="option" data-answer="c">C. No</button><button type="button" class="option" data-answer="d" data-note="Not quite. Checking only the first and last characters of an address is not enough.">D. The middle four characters are enough</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="Even a single mismatch matters." data-bad="Even a single mismatch matters."><h3>Check your understanding</h3><p>The pasted address matches at both ends but differs in the middle. What now?</p><button type="button" class="option" data-answer="a">Check only the suffix</button><button type="button" class="option" data-answer="b">Send anyway</button><button type="button" class="option" data-answer="c">Stop and verify the full address independently</button><div class="feedback"></div></div>
 
 ## Why does the same coin have different networks?
 
@@ -1590,13 +1599,13 @@ A receiving page listing only USDT on Ethereum and a sending page offering only 
 
 ## An address and a contract address
 
-**A contract address is a token's identity card, not your receiving address.**
+**A token contract identifies the token on a network. Use the address verified by the recipient for that asset and network.**
 
 A receiving address is the account that receives.
 A contract address identifies a token or a contract.
-When you buy a token you may use the contract address to check its identity, but in an ordinary transfer you cannot treat the token's contract address as your own receiving address.
+A smart contract wallet can receive assets too. Never substitute the token contract on a listing for your deposit address.
 
-<div class="quiz" data-tone="box" data-correct="a" data-ok="Correct. A contract address is not the same as a user's receiving address." data-bad="Not quite. A contract address is not the same as a user's receiving address."><h3>Think it through</h3><p>Is a contract address the same as a user's receiving address?</p><button type="button" class="option" data-answer="a">A. No</button><button type="button" class="option" data-answer="b" data-note="Not quite. A contract address is not the same as a user's receiving address.">B. Yes</button><button type="button" class="option" data-answer="c" data-note="Not quite. A contract address is not the same as a user's receiving address.">C. They are fully interchangeable</button><button type="button" class="option" data-answer="d" data-note="Not quite. A contract address is not the same as a user's receiving address.">D. Yes, for a token with the same name</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="The token contract identifies the token." data-bad="The token contract identifies the token."><h3>Check your understanding</h3><p>You see a token contract and your personal deposit address. Where should the transfer go?</p><button type="button" class="option" data-answer="a">The token contract</button><button type="button" class="option" data-answer="b">The verified deposit address</button><button type="button" class="option" data-answer="c">Any similar address</button><div class="feedback"></div></div>
 
 ## Gas and network resources
 
@@ -1604,7 +1613,7 @@ Why can a wallet with USDT still lack fees?
 
 An ordinary Ethereum account generally pays gas in ETH. BNB Smart Chain uses BNB. TRON uses bandwidth and energy and may consume TRX. Check sponsorship terms and distinguish network fees from service fees.
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="Correct. Sending USDT on Ethereum usually pays the network fee with ETH, or with a supported sponsored payment." data-bad="Not quite. Sending USDT on Ethereum usually pays the network fee with ETH, or with a supported sponsored payment."><h3>Think it through</h3><p>What usually pays the network fee when you send USDT on Ethereum?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Sending USDT on Ethereum usually pays the network fee with ETH, or with a supported sponsored payment.">A. It has to be USDT only</button><button type="button" class="option" data-answer="b">B. ETH, or a supported sponsored payment</button><button type="button" class="option" data-answer="c" data-note="Not quite. Sending USDT on Ethereum usually pays the network fee with ETH, or with a supported sponsored payment.">C. BTC</button><button type="button" class="option" data-answer="d" data-note="Not quite. Sending USDT on Ethereum usually pays the network fee with ETH, or with a supported sponsored payment.">D. The coins the other person holds</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="The network fee normally requires ETH here." data-bad="The network fee normally requires ETH here."><h3>Check your understanding</h3><p>Your ordinary Ethereum wallet holds USDT but no ETH and has no gas sponsor. What is missing?</p><button type="button" class="option" data-answer="a">A second address</button><button type="button" class="option" data-answer="b">A new USDT contract</button><button type="button" class="option" data-answer="c">ETH for gas</button><div class="feedback"></div></div>
 
 ## How do you check a transaction's status?
 
@@ -1616,7 +1625,7 @@ Use the block explorer for that network to see whether it succeeded, the receivi
 Success on the chain and a credit on an exchange are two different things.
 The platform may also require a number of confirmations, a minimum amount, or manual processing.
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="Correct. Success on the chain does not mean the platform credits you immediately." data-bad="Not quite. Success on the chain does not mean the platform credits you immediately."><h3>Think it through</h3><p>Does success on the chain mean the platform credits you immediately?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Success on the chain does not mean the platform credits you immediately.">A. Yes</button><button type="button" class="option" data-answer="b" data-note="Not quite. Success on the chain does not mean the platform credits you immediately.">B. You do not need a TxID</button><button type="button" class="option" data-answer="c">C. No</button><button type="button" class="option" data-answer="d" data-note="Not quite. Success on the chain does not mean the platform credits you immediately.">D. Yes, after one confirmation</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="Four confirmations are below the platform threshold." data-bad="Four confirmations are below the platform threshold."><h3>Check your understanding</h3><p>A transaction succeeded on-chain. The exchange shows 4 of 12 confirmations. What does this mean?</p><button type="button" class="option" data-answer="a">More confirmations are needed</button><button type="button" class="option" data-answer="b">Credit is complete</button><button type="button" class="option" data-answer="c">The transfer failed</button><div class="feedback"></div></div>
 
 ## Swap: exchanging on-chain
 
@@ -1629,7 +1638,7 @@ On some protocols, approving and then swapping are two separate actions.
 A successful approval is not a completed swap.
 Raising the slippage does not make the trade safe, and setting it too high means you accept a very bad fill.
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="Correct. A successful approval does not mean the swap is finished." data-bad="Not quite. A successful approval does not mean the swap is finished."><h3>Think it through</h3><p>Does a successful approval mean the swap is finished?</p><button type="button" class="option" data-answer="a" data-note="Not quite. A successful approval does not mean the swap is finished.">A. Yes</button><button type="button" class="option" data-answer="b" data-note="Not quite. A successful approval does not mean the swap is finished.">B. There is no network fee</button><button type="button" class="option" data-answer="c" data-note="Not quite. A successful approval does not mean the swap is finished.">C. Yes, if slippage is set to 0</button><button type="button" class="option" data-answer="d">D. No</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="An approval is distinct from a swap." data-bad="An approval is distinct from a swap."><h3>Check your understanding</h3><p>The only transaction is an approval. What do you know?</p><button type="button" class="option" data-answer="a">The swap finished</button><button type="button" class="option" data-answer="b">Approval was submitted, check the swap separately</button><button type="button" class="option" data-answer="c">The token was sold</button><div class="feedback"></div></div>
 
 ## Cross-chain bridges
 
@@ -1637,9 +1646,9 @@ Your USDC is on chain A. The app you want to use accepts it only on chain B. Wha
 
 **A bridge can move assets between networks.** Picture two separate ledgers. Switching networks in your wallet opens the other ledger without moving your balance.
 
-Imagine bridging 10 USDC over a supported route. Chain A shows a transfer, but the bridge is still processing it. Check the receipt on chain B, the version of USDC the app accepts and the amount after fees.
+Before bridging, verify the destination network, accepted USDC version and contract. Compare the bridge output, fees and expected receipt with the deposit minimum. After sending 10 USDC on A, wait for B and verify the version and amount again.
 
-Bridging changes networks. Swapping USDC for ETH changes assets. Bridges can fail. Check progress before considering another transfer.
+Switching networks only changes which ledger you see. A bridge delivers assets on the destination chain, possibly in another version. Check progress before retrying.
 
 <div class="quiz" data-tone="box" data-correct="b" data-ok="The debit is only the first step. Check the asset and amount on B." data-bad="The debit is only the first step. Check the asset and amount on B."><h3>Your turn</h3><p>Chain A shows a debit. The bridge is processing it and chain B shows nothing yet. What comes first?</p><button type="button" class="option" data-answer="a" data-note="Switching networks only changes the view.">Switch networks again to move the balance.</button><button type="button" class="option" data-answer="b">Check bridge progress and the receipt on B.</button><button type="button" class="option" data-answer="c" data-note="Both transfers could go through.">Send the same amount again.</button><div class="feedback"></div></div>
 
@@ -1664,6 +1673,8 @@ A friend shows you a receipt. The latte cost ¥20, the token covered ¥2 and you
 A good product does not mean the token captures value. Check what the token is for, how supply and demand work, what rights holders actually have, where fees go, and who governs.
 
 "Platform revenue is growing" does not automatically mean that revenue is paid to token holders. A buyback plan also has to be checked: is it actually carried out, and can it continue?
+
+Imagine a music app with free listening and optional token redemptions for concert tickets. Its audience doubled this month, but it published no redemption data.
 
 <div class="quiz" data-tone="box" data-correct="a" data-ok="Look up how many people exchanged tokens for tickets." data-bad="Look up how many people exchanged tokens for tickets."><h3>Your turn</h3><p>The app has more listeners. What can we conclude?</p><button type="button" class="option" data-answer="a">Listening grew. Ticket numbers are unknown.</button><button type="button" class="option" data-answer="b" data-note="People can listen for free.">All the new listeners must buy tokens</button><button type="button" class="option" data-answer="c" data-note="The ticket offer says nothing about sharing income.">Token holders get a share of ad revenue</button><div class="feedback"></div></div>
 
@@ -1721,7 +1732,7 @@ If something stops working tomorrow, who can turn it back on?
 
 A game lets an administrator pause item transfers. Find out who can restore transfers and how long a pause can last. Write down what the rules leave out.
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="These tell you when transfers could return." data-bad="These tell you when transfers could return."><h3>Your turn</h3><p>Which rule helps you work out how long your items may be locked?</p><button type="button" class="option" data-answer="a" data-note="Last month’s sales say little about this pause.">How many items sold last month</button><button type="button" class="option" data-answer="b" data-note="The player count doesn’t set the deadline.">How many players are online</button><button type="button" class="option" data-answer="c">Pause duration and conditions for resuming</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="If there is no maximum duration, record it as unknown." data-bad="If there is no maximum duration, record it as unknown."><h3>Check your understanding</h3><p>What determines how long transfers can be paused?</p><button type="button" class="option" data-answer="a">Online player count</button><button type="button" class="option" data-answer="b">Monthly sales</button><button type="button" class="option" data-answer="c">Pause limits and restart conditions</button><div class="feedback"></div></div>
 
 ## What does an audit mean?
 
@@ -1743,7 +1754,7 @@ When you read a KOL, notice whether they hold the asset, whether they are paid t
 
 ## A one-page research note
 
-**Write the research on one page. If you cannot, you have not thought it through.**
+**Keep a one-page evidence log. Mark missing facts as undisclosed or unverified and list what to check next.**
 
 Project name and official entrance:
 Product and users:
@@ -1777,7 +1788,7 @@ Binance Wallet (keyless)：https://web3.binance.com/referral?ref=0XMAY
 
 ## DeFi: financial apps on a chain
 
-**DeFi is banking and exchange functions on a chain. There is no support desk to catch you.**
+**DeFi applications use smart contracts for services such as swaps and loans. Technical support cannot guarantee transaction reversals or compensation.**
 
 DeFi means apps that use smart contracts for swaps, lending, and similar financial functions. You usually interact with a wallet. Costs include network fees and protocol fees. Risk can come from the code, the collateral, oracles, governance powers, and the economic design.
 
@@ -1896,7 +1907,7 @@ Note: For every activity, ask four things: what it is, how you take part, what i
 
 ## Serious terms
 
-**Serious terms are community shorthand, and you need the meaning before you can tell a slogan from a fact.**
+**Crypto vocabulary includes words, abbreviations and metaphors. Learn their meanings and separate facts from opinions.**
 
 The table below lists common words in their existing wording.
 Knowing the meaning is so you can understand what other people are saying.
@@ -2134,7 +2145,7 @@ Save the TxID, the coin, the amount, the network, and the deposit order first.
 Then apply through the platform's official process for a missing Memo / Tag.
 Whether recovery is offered, how long it takes, and whether it costs money all depend on the platform's rules. It is not guaranteed.
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="Correct. A missing Memo means you keep the TxID and the order, and you use the platform's official process. Whether it can be recovered depends on the platform's rules, and it is not guaranteed." data-bad="Not quite. Another deposit does not fill in the Memo on the previous one. You also cannot edit the record on a block explorer."><h3>Think it through</h3><p>Fictional teaching example: the deposit address is correct, the Memo was left blank, and the chain already shows success. What next?</p><button type="button" class="option" data-answer="a" data-note="Not quite. Another deposit does not fill in the Memo on the previous one. You also cannot edit the record on a block explorer.">A. Deposit again immediately, and put the Memo on the next transfer</button><button type="button" class="option" data-answer="b" data-note="Not quite. Another deposit does not fill in the Memo on the previous one. You also cannot edit the record on a block explorer.">B. Edit the record on the block explorer</button><button type="button" class="option" data-answer="c">C. Gather the TxID and the order, and submit them through the official missing-Memo process</button><button type="button" class="option" data-answer="d" data-note="Not quite. Another deposit does not fill in the Memo on the previous one. You also cannot edit the record on a block explorer.">D. Wait 24 hours and it fills itself in</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="Recovery options, fees and timing depend on the platform." data-bad="Recovery options, fees and timing depend on the platform."><h3>Check your understanding</h3><p>A required Memo was omitted and a confirmed deposit was not credited. What now?</p><button type="button" class="option" data-answer="a">Use the official recovery process with the order and TxID</button><button type="button" class="option" data-answer="b">Repeat the deposit</button><button type="button" class="option" data-answer="c">Edit the blockchain</button><div class="feedback"></div></div>
 
 ## The wallet does not show the asset
 
@@ -2167,14 +2178,14 @@ Read the transaction record and the official instructions first, then decide whe
 
 ## You suspect a bad approval or a bad signature
 
-If you suspect a bad signature or approval, stop first; disconnecting is not the same as revoking, so check and revoke it, then judge the risk that remains.
+Stop and save the request. Distinguish token approvals, off-chain permits and key exposure.
 
 **If you just signed or approved something on a site you do not know, stop. Do not click another popup on that site.**
 
 Save the site address, the transaction hash, or the contents of the signature.
 Check again from a device or an environment you trust.
 If it was a token approval, you can check it with a tool you trust and revoke it if you need to.
-If some other signature permission or control of the account is involved, revoking an ordinary approval may not be enough.
+An unused signed permit may not appear in an approval list. Check the protocol’s invalidation process. Treat an exposed key or seed as a compromised wallet. Revoking approvals cannot secure that key.
 You may then need to move the remaining assets to a new wallet that is safe.
 Do not treat "I disconnected the site" as "the risk is gone".
 
@@ -2238,7 +2249,7 @@ A seed phrase and a private key must never be provided.
 If this happened inside a platform account, use the official ticket.
 Do not post a full set of personal details in a public group.
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="Correct. A TxID and an order number can help the official side check. A seed phrase and a private key must not appear in the material you send for help." data-bad="Not quite. A seed phrase must not be provided, and do not post full details in a public group. A TxID and an order number go through an official ticket."><h3>Think it through</h3><p>Support asks for the TxID, the order number, and the seed phrase at the same time. Which choice is right?</p><button type="button" class="option" data-answer="a" data-note="Not quite. A seed phrase must not be provided, and do not post full details in a public group. A TxID and an order number go through an official ticket.">A. Send all three into a public group so everyone can look</button><button type="button" class="option" data-answer="b">B. The TxID and the order number can be given through the official process. The seed phrase is never given</button><button type="button" class="option" data-answer="c" data-note="Not quite. A seed phrase must not be provided, and do not post full details in a public group. A TxID and an order number go through an official ticket.">C. Send only the seed phrase, and do not keep the order number</button><button type="button" class="option" data-answer="d" data-note="Not quite. A seed phrase must not be provided, and do not post full details in a public group. A TxID and an order number go through an official ticket.">D. You can send the seed if part of it is covered</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="Never share keys or a phrase. Provide only necessary order details through an independently verified channel." data-bad="Never share keys or a phrase. Provide only necessary order details through an independently verified channel."><h3>Check your understanding</h3><p>Support requests an order number, TxID and recovery phrase. What now?</p><button type="button" class="option" data-answer="a">Send part of the phrase</button><button type="button" class="option" data-answer="b">Stop contact and open a separate verified official ticket</button><button type="button" class="option" data-answer="c">Follow their link</button><div class="feedback"></div></div>
 
 # 16｜Common questions and practice ✅
 
@@ -2307,8 +2318,8 @@ Answer: No. The recipient has to support that network and that asset.
 3. If you disconnect a site, are previous token approvals revoked?
 Answer: Usually not. You have to check them separately.
 
-4. A coin priced at 0.001 dollar is always cheaper than a coin priced at 100 dollars. True?
-Answer: You cannot judge it that way. You also have to look at supply, valuation, and the asset itself.
+4. Can unit prices of $0.001 and $100 alone establish which token has a lower circulating market cap?
+Answer: No. You also need circulating supply.
 
 5. You set a stop. Is the real loss guaranteed to stay within the amount you planned?
 Answer: No. Slippage, a price jump, how the order works, and execution problems can all change the result.
@@ -2326,8 +2337,8 @@ Enter the buy price, the sell price, and the cost (how much you spent to buy). A
 
 Quantity bought = cost ÷ buy price.
 Proceeds = quantity bought × sell price.
-Net profit or loss = proceeds − cost.
-Simplified return = net profit or loss ÷ cost × 100% (= sell price ÷ buy price − 1).
+Pre-fee P&L = proceeds − cost.
+Simplified return = pre-fee P&L ÷ cost. From 100 to 110 the return is 0.1 or 10%.
 Trading fees, slippage, and similar costs are not included.
 
 Invalid input: "Enter valid numbers. Buy price and cost must be greater than 0. The sell price cannot be negative."
@@ -2360,19 +2371,19 @@ Done message: "Check finished. Check once more on the final confirmation screen.
 <div class="scene-bottom">Same brand is not the same account · the transfer method follows the official rules</div></div>
 <div class="caption">A diagram of the structure. It does not describe how the platform's database is actually built.</div></div>
 
-A recent case: a user wanted to move assets from Binance international to Binance TH (the Thailand version). The transfer went wrong because they assumed the two platforms' accounts were connected.
+Scenario: An wants to transfer from Binance.com to Binance TH by entering a UID from the other platform. What must be checked first?
 
-The person had not failed to check the receiving UID. They missed a different point: **platforms under the same brand do not mean they use the same account system.**
+A UID identifies an account within a particular platform. Check which platform’s UIDs the form accepts.
 
 Take Binance international and Binance TH as the example.
 
 They both use the Binance brand, but they are different services, and the account systems do not connect directly.
 
-There is a simple way to judge it:
+Registration and identity checks cannot establish whether a transfer route is supported.
 
-If you already registered on platform A, and you try to register the same account system again with the same email, it usually says this email is already registered.
+For example, Binance TH internal UID transfers accept only Binance TH UIDs.
 
-If the same email can register an account in two apps under the same brand, and you even have to complete KYC again, that is already a clear signal: these two platforms' account systems do not connect directly.
+Eligible linked accounts may have a dedicated transfer option. It is separate from an internal UID transfer. Check current instructions and eligibility.
 
 Because they are two independent accounts, you have to confirm before a transfer whether the platforms support moving funds between them. Do not look only at the brand name.
 
@@ -2403,7 +2414,7 @@ Because they are two independent accounts, you have to confirm before a transfer
 <div class="diagram"><h3>The safety check before a transfer</h3>
 <div class="cosmic-scene check-scene" role="img" aria-label="Three stages: confirm the platform, check the receiving details and the network, then test a small amount"><div class="check-track"><div class="track-line"></div>
 <div class="check-node"><div class="node-orb orb-blue"><span class="planet-texture" aria-hidden="true"></span><span class="orb-number">01</span></div><b>Confirm the platform</b><small>Does it support the transfer</small></div>
-<div class="check-node"><div class="node-orb orb-rose"><span class="planet-texture" aria-hidden="true"></span><span class="orb-number">02</span></div><b>Check the details</b><small>Identity · coin · network</small></div>
+<div class="check-node"><div class="node-orb orb-rose"><span class="planet-texture" aria-hidden="true"></span><span class="orb-number">02</span></div><b>Check the details</b><small>Identity · asset · network · address · required Memo/Tag</small></div>
 <div class="check-node"><div class="node-orb orb-gold"><span class="planet-texture" aria-hidden="true"></span><span class="orb-number">03</span></div><b>Small test</b><small>Confirm it actually arrived</small></div>
 </div><div class="scene-bottom">Finish the checks in order before you consider the real transfer</div></div></div>
 
@@ -2411,7 +2422,7 @@ Because they are two independent accounts, you have to confirm before a transfer
 
 See clearly which platform the sender belongs to, and which platform the receiver belongs to.
 
-In general, different app entrances correspond to different account systems and databases, especially platforms run for different countries or regions.
+An app name or icon cannot establish compatibility. Check the official instructions on both sides.
 
 So do not recognize only the brand logo.
 Even if the names are similar, confirm the specific platform, whether the accounts connect, and whether an internal transfer is supported.
@@ -2422,7 +2433,7 @@ For an internal transfer, besides the UID, the email, and other receiving identi
 
 But a username and an avatar are only extra checks. They cannot by themselves prove who the recipient is.
 
-For an on-chain transfer, check the coin, the receiving address, and the blockchain network.
+For on-chain transfers, verify the asset, full address, network and any required Memo or Tag.
 
 Match the supported networks, such as Ethereum or TRON. ERC-20 and TRC-20 describe token standards.
 
@@ -2430,11 +2441,11 @@ Match the supported networks, such as Ethereum or TRON. ERC-20 and TRC-20 descri
 
 Especially the first time you transfer to a platform, an address, or an account, test with a small amount first.
 
-Confirm that the other side actually received it, and that the coin and the network are right, before you send the rest.
+After a successful test, verify every field and the final confirmation screen against a trusted source again.
 
-A small test cannot guarantee that later transfers are absolutely safe, but it can at least stop one mistake from losing the whole amount.
+A test verifies only that transfer. The next address could still be wrong. Avoid copying addresses from recent transactions.
 
-<div class="checklist"><label class="checkrow"><input type="checkbox"><span><b>Confirm the platform</b><small>Do not look only at the brand logo. Check the platform name and whether it supports this transfer.</small></span></label><label class="checkrow"><input type="checkbox"><span><b>Confirm the receiving details and the network</b><small>Internally, check the UID, username, avatar, and so on. On-chain, check the address, the coin, and the network. The avatar is only an extra check.</small></span></label><label class="checkrow"><input type="checkbox"><span><b>Test a small amount first</b><small>The first transfer to a place should be a small test. Confirm it really arrived before you consider the rest.</small></span></label></div>
+<div class="checklist"><label class="checkrow"><input type="checkbox"><span><b>Confirm the platform</b><small>Do not look only at the brand logo. Check the platform name and whether it supports this transfer.</small></span></label><label class="checkrow"><input type="checkbox"><span><b>Confirm the receiving details and the network</b><small>Internally, check the UID, username, avatar, and so on. On-chain, check the full address, asset, network and any required Memo or Tag. The avatar is only an extra check.</small></span></label><label class="checkrow"><input type="checkbox"><span><b>Test a small amount first</b><small>The first transfer to a place should be a small test. Confirm it really arrived before you consider the rest.</small></span></label></div>
 <p class="teach-status" data-tpl="Checks {n} / {m} · scenario {quiz}" data-yes="Passed" data-no="Not yet">Checks 0 / 3 · scenario Not yet</p>
 
 <div class="key"><strong>Note:</strong> a small test does not replace checking the platform and the recipient, and it does not guarantee that later transfers are absolutely safe.</div>

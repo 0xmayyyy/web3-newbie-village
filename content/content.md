@@ -83,7 +83,7 @@ ETH 是以太坊网络的原生资产，可以用于支付网络费用等。
 
 ## BTC 的起源：币圈从哪里开始？
 
-**比特币是第一个加密货币，2009 年开始运行，总量约 2,100 万枚。**
+**比特币网络于 2009 年开始运行。按现行规则，发行上限约为 2,100 万枚，新币逐步发行。**
 
 2008 年 10 月 31 日
 一位使用「Satoshi Nakamoto（中本聪）」名字的作者公布了比特币白皮书 ：
@@ -135,19 +135,19 @@ ETH 是以太坊网络的原生资产，可以用于支付网络费用等。
 
 ## Web3 是什么？
 
-**Web3 就是用钱包登录、在链上使用的互联网应用。**
+**Web3 常指利用区块链等技术构建的应用。用钱包登录只是其中一种交互方式。**
 
 Web3 常被用来描述利用区块链、钱包和智能合约构建的互联网应用。
 用户可以通过钱包管理数字资产、签署操作、使用链上应用。
 
 但「Web3」标签不保证项目真的去中心化。
-它也不保证好用或安全。
+例如，代码即使公开，若只有管理员能升级合约，改规则的权力仍可能集中。要查升级权限和治理流程。
 
 <div class="quiz" data-tone="box" data-correct="c" data-ok="把谁提议、谁批准、谁执行分开查。" data-bad="把谁提议、谁批准、谁执行分开查。"><h3>换你判断</h3><p>应用开源并自称 Web3。想知道谁能改变规则，该看什么？</p><button type="button" class="option" data-answer="a" data-note="人气无法说明管理员权限。">代码仓库收到的星标数</button><button type="button" class="option" data-answer="b" data-note="连接方式无法说明谁能改规则。">网页有没有钱包连接按钮</button><button type="button" class="option" data-answer="c">升级权限和治理流程</button><div class="feedback"></div></div>
 
 ## 智能合约是什么？
 
-**智能合约是链上自动执行的程序，代码有漏洞就会出事。**
+**以以太坊为例，智能合约是链上的程序，收到交易或其他合约的调用时按代码执行。漏洞可能造成损失。**
 
 智能合约是部署在区块链上、按代码规则执行的程序。
 兑换、借贷、代币发行等功能常由它完成。
@@ -159,20 +159,20 @@ Web3 常被用来描述利用区块链、钱包和智能合约构建的互联网
 
 ## 稳定币是什么？
 
-**稳定币想跟美元保持 1:1，但它不是银行存款，也会脱锚。**
+**稳定币力图跟踪某个参考价值。美元稳定币通常以 1 美元为目标，也有跟踪欧元的稳定币。**
 
 稳定币的目标是尽量跟踪某个参考价值，常见的是 1 美元，例如 USDT、USDC。
 不同稳定币可能使用法币储备、加密资产抵押或其他机制。
 
 稳定币可以用于计价、转账与交易结算。
-但它不是银行存款，也不保证始终能按 1 美元兑换。
+目标价不保证等于成交价。稳定币可能脱锚，也不等同于银行存款。
 需要了解储备、赎回条件、冻结权限和脱锚风险。
 
 <div class="quiz" data-tone="box" data-correct="b" data-ok="目标、市场成交价和实际赎回条件要分开看。" data-bad="目标、市场成交价和实际赎回条件要分开看。"><h3>换你判断</h3><p>一枚目标价格为 1 美元的稳定币，市场报价 0.96 美元。怎么解释？</p><button type="button" class="option" data-answer="a" data-note="跟踪目标不保证每次成交都在目标价。">钱包显示错误，价格只能是 1</button><button type="button" class="option" data-answer="b">市场价格暂时偏离目标</button><button type="button" class="option" data-answer="c" data-note="赎回通常有条件，报价本身没有说明资格。">所有持有人都能立刻按 1 美元赎回</button><div class="feedback"></div></div>
 
 ## 钱包是什么？
 
-<script type="application/json" class="lb-demo">{"title":"钱包是什么？","intro":"资产记录在区块链上。钱包帮你管理密钥、查看资产，并签署你授权的操作。","time":4,"diagram":"认识钱包，先分清这四件事","caption":"点击查看它们的作用，尤其要分清地址与私钥。","art":"wallet","tipLabel":"站长提醒","tip":"这是一节安全教学示范。页面不会连接钱包，也不会验证真实转账。请始终在真实操作中独立核对地址、网络和授权内容。","quizTitle":"学会了吗？试一题","quizBadge":"即时解析","question":"有人自称客服，要你发助记词来“修复钱包”。你应该怎么做？","answers":["只发一半，应该没事","对方有头像，就可以相信","拒绝提供，通过官方渠道核实","把助记词截图发给对方"],"correct":2,"explanation":"正确。不要向任何人提供助记词或私钥，也不要输入陌生网站。先停止操作，再通过独立核实的官方渠道确认。","wrong":"助记词不能当作普通账号信息分享。无论对方如何自称，都应该拒绝提供并独立核实。","roles":[{"icon":"grid","label":"钱包地址","tag":"YOUR PUBLIC ADDRESS","title":"收款时使用的公开标识。","text":"地址通常可以公开给转账的人。但必须核对网络和资产是否支持，不能因为地址长得一样就直接转账。","example":"在转账前，核对收款方要求的网络与地址。"},{"icon":"lock","label":"私钥","tag":"KEEP IT PRIVATE","title":"控制相应资产的重要凭证。","text":"私钥用于签名。谁能使用私钥，通常就能控制对应地址的资产。不要把它发给所谓客服或陌生网站。","example":"正规客服不会要求你提供私钥。"},{"icon":"book","label":"助记词","tag":"BACK UP WITH CARE","title":"某些钱包的密钥恢复方式。","text":"传统助记词钱包使用一组词来恢复密钥。并非所有钱包都采用助记词，但只要有，就必须妥善离线保管。","example":"不要截图、发聊天记录或填写到陌生网页。"},{"icon":"check","label":"交易签名","tag":"READ BEFORE SIGNING","title":"点确认，就是在授予权限。","text":"签名可能授权转账、交易或合约操作。看清请求内容、目标与权限，无法理解的请求不要急着确认。","example":"连接钱包与授权代币，是不同的操作。"}]}</script>
+<script type="application/json" class="lb-demo">{"title":"钱包是什么？","intro":"资产记录在区块链上。钱包帮你管理密钥、查看资产，并签署你授权的操作。","time":4,"diagram":"认识钱包，先分清这四件事","caption":"点击查看它们的作用，尤其要分清地址与私钥。","art":"wallet","tipLabel":"站长提醒","tip":"这是一节安全教学示范。页面不会连接钱包，也不会验证真实转账。请始终在真实操作中独立核对地址、网络和授权内容。","quizTitle":"学会了吗？试一题","quizBadge":"即时解析","question":"有人自称客服，要你发助记词来“修复钱包”。你应该怎么做？","answers":["只发一半，应该没事","对方有头像，就可以相信","拒绝提供，通过官方渠道核实","把助记词截图发给对方"],"correct":2,"explanation":"正确。不要向任何人提供助记词或私钥，也不要输入陌生网站。先停止操作，再通过独立核实的官方渠道确认。","wrong":"助记词不能当作普通账号信息分享。无论对方如何自称，都应该拒绝提供并独立核实。","roles":[{"icon":"grid","label":"钱包地址","tag":"YOUR PUBLIC ADDRESS","title":"收款时使用的公开标识。","text":"地址通常可以公开给转账的人。但必须核对网络和资产是否支持，不能因为地址长得一样就直接转账。","example":"在转账前，核对收款方要求的网络与地址。"},{"icon":"lock","label":"私钥","tag":"KEEP IT PRIVATE","title":"控制相应资产的重要凭证。","text":"私钥用于签名。谁能使用私钥，通常就能控制对应地址的资产。不要把它发给所谓客服或陌生网站。","example":"正规客服不会要求你提供私钥。"},{"icon":"book","label":"助记词","tag":"BACK UP WITH CARE","title":"某些钱包的密钥恢复方式。","text":"传统助记词钱包使用一组词来恢复密钥。并非所有钱包都采用助记词，但只要有，就必须妥善离线保管。","example":"不要截图、发聊天记录或填写到陌生网页。"},{"icon":"check","label":"交易签名","tag":"READ BEFORE SIGNING","title":"先分清登录签名、转账和代币授权。","text":"签名可能授权转账、交易或合约操作。看清请求内容、目标与权限，无法理解的请求不要急着确认。","example":"连接钱包与授权代币，是不同的操作。"}]}</script>
 
 <div class="quiz" data-tone="box" data-correct="c" data-ok="正确。不要向任何人提供助记词或私钥，也不要输入陌生网站。先停止操作，再通过独立核实的官方渠道确认。" data-bad="助记词不能当作普通账号信息分享。无论对方如何自称，都应该拒绝提供并独立核实。"><h3>学会了吗？试一题</h3><p>有人自称客服，要你发助记词来“修复钱包”。你应该怎么做？</p><button type="button" class="option" data-answer="a" data-note="助记词不能当作普通账号信息分享。无论对方如何自称，都应该拒绝提供并独立核实。">只发一半，应该没事</button><button type="button" class="option" data-answer="b" data-note="助记词不能当作普通账号信息分享。无论对方如何自称，都应该拒绝提供并独立核实。">对方有头像，就可以相信</button><button type="button" class="option" data-answer="c">拒绝并从官方入口核实</button><button type="button" class="option" data-answer="d" data-note="助记词不能当作普通账号信息分享。无论对方如何自称，都应该拒绝提供并独立核实。">把助记词截图发给对方</button><div class="feedback"></div></div>
 
@@ -243,7 +243,7 @@ CEX / DEX 描述的是交易场所与机制。
 
 ## 什么是锁仓与解锁？
 
-**锁仓是暂时不能卖，解锁后可卖的币变多。**
+**锁仓限制代币的转让或提取。解锁后，持有人才可能按规则转让。**
 
 锁仓表示资产在一定条件下暂时不能转让或提取。
 解锁表示限制按计划解除。
@@ -251,7 +251,7 @@ CEX / DEX 描述的是交易场所与机制。
 
 解锁会改变可流通供应。
 但实际价格影响还取决于持有人行为、需求和市场流动性。
-解锁不等于价格一定上涨。
+解锁不代表持有人马上卖出。只看解锁数量，判断不了价格涨跌。
 
 <div class="quiz" data-tone="box" data-correct="c" data-ok="市场可交易与自己的份额可转让是两个条件。" data-bad="市场可交易与自己的份额可转让是两个条件。"><h3>换你判断</h3><p>项目已经上线，认购页面仍显示锁定 90 天。应查什么？</p><button type="button" class="option" data-answer="a" data-note="首笔交易可能来自别人的流通份额。">交易所开盘的时间</button><button type="button" class="option" data-answer="b" data-note="存在买家不代表你的份额可以转出。">当天市场上的最高出价</button><button type="button" class="option" data-answer="c">个人份额的解锁日程</button><div class="feedback"></div></div>
 
@@ -575,7 +575,7 @@ FDV 也不是未来一定会达到的价格或规模。
 <h3>模拟下单前检查</h3>
 <p class="lab-kicker">教学虚构项目 ABC。这里没有真实买入按钮，也不会连接交易所。</p>
 <ul class="lab-facts">
-<li>报价 ABC/USDT，单价 0.1 美元</li>
+<li>报价 ABC/USDT，每枚 ABC 报价 0.1 USDT</li>
 <li>流通 1 亿枚</li>
 <li data-miss>三天后解锁 5,000 万枚</li>
 <li data-miss>当前盘口很浅</li>
@@ -774,13 +774,13 @@ P2P 常见场景是：你和另一位用户交易，平台按规则提供订单�
 也不要把银行冻结、拒付、涉诈资金风险理解成「只要钱显示到账就绝对安全」。
 
 <div class="ch03-lab ch04-lab" data-lab="p2p">
-<h3>三张 P2P 消息</h3>
-<p class="lab-kicker">教学模拟。三张卡都在这一屏。没有一键放币。</p>
+<h3>四张 P2P 消息</h3>
+<p class="lab-kicker">教学模拟。四张卡都在这一屏。没有一键放币。</p>
 <div class="ch04-card">
 <p>① 对方发来转账截图，你的银行还没入账。</p>
 <div class="lab-choices">
 <button type="button" data-card="shot" data-act="check">继续核验</button>
-<button type="button" data-card="shot" data-act="pause">暂停申诉</button>
+<button type="button" data-card="shot" data-act="pause">暂停放币并申诉</button>
 <button type="button" data-card="shot" data-act="rule">按平台规则处理</button>
 </div>
 <p class="lab-feedback" hidden aria-live="polite"></p>
@@ -789,17 +789,26 @@ P2P 常见场景是：你和另一位用户交易，平台按规则提供订单�
 <p>② 银行显示入账，但付款人姓名和订单不符。</p>
 <div class="lab-choices">
 <button type="button" data-card="name" data-act="check">继续核验</button>
-<button type="button" data-card="name" data-act="pause">暂停申诉</button>
+<button type="button" data-card="name" data-act="pause">暂停放币并申诉</button>
 <button type="button" data-card="name" data-act="rule">按平台规则处理</button>
 </div>
 <p class="lab-feedback" hidden aria-live="polite"></p>
 </div>
 <div class="ch04-card">
-<p>③ 银行官方渠道已核实到账，付款人与订单一致。</p>
+<p>③ 本人已在银行账户核对本笔入账，款项足额到账，币种和付款人都与订单一致。</p>
 <div class="lab-choices">
 <button type="button" data-card="paid" data-act="check">继续核验</button>
-<button type="button" data-card="paid" data-act="pause">暂停申诉</button>
+<button type="button" data-card="paid" data-act="pause">暂停放币并申诉</button>
 <button type="button" data-card="paid" data-act="rule">按平台规则处理</button>
+</div>
+<p class="lab-feedback" hidden aria-live="polite"></p>
+</div>
+<div class="ch04-card">
+<p>④ 付款人一致，但应收 100 元，只到账 80 元。</p>
+<div class="lab-choices">
+<button type="button" data-card="short" data-act="check">继续核验</button>
+<button type="button" data-card="short" data-act="pause">暂停放币并申诉</button>
+<button type="button" data-card="short" data-act="rule">按平台规则处理</button>
 </div>
 <p class="lab-feedback" hidden aria-live="polite"></p>
 </div>
@@ -1003,11 +1012,11 @@ DEX 也有中心化环节。
 
 ## 链上交易工具
 
-DeBot 和币安 Web3 钱包用来买卖已经发行的代币，不是一级认购，链上新币风险很高。
+本节用 DeBot 和币安 Web3 钱包举例，介绍已发行代币的二级市场兑换。
 
 **想直接在链上买卖代币，可以用这两个工具。**
 
-DeBot 与币安 Web3 钱包都用于在链上买卖已经发行的代币（二级市场），不是一级市场认购。<br>
+同一个钱包也可能提供新币发行活动。判断交易类型要看代币来自谁、如何分配、何时解锁和领取。
 链上新币风险很高，先读第 04、05 章再动手。
 
 行情页可能有多个同名交易池。先核对网络和代币合约，再看对应池子的成交深度。
@@ -1031,8 +1040,8 @@ DeBot 与币安 Web3 钱包都用于在链上买卖已经发行的代币（二�
 它不必然等于完整财务审计，也不能保证未来不会出事或随时能提款。
 
 > 📰 **真实案例：FTX 爆雷（2022 年）**
-> 2022 年破产前，FTX 曾按交易量排全球第三（据 The Verge 当年 11 月报道）。2022 年 11 月 2 日被曝出资产负债表问题，6 天后（11 月 8 日）就停止了所有加密资产提现，前 72 小时用户已提走约 60 亿美元；11 月 11 日申请破产保护。创始人 SBF 后来被判 25 年。
-> **教训：大平台也会出事。平时多留意交易所的新闻和公告，看到提现变慢、负面消息变多，就先把资产转出来。**
+> 2022 年 11 月 2 日，CoinDesk 披露了 FTX 关联公司 Alameda Research 的资产负债表情况，引发市场对两家公司关联风险的关注。11 月 11 日，FTX 申请破产保护。
+> 发现提现异常时，先通过独立核实的官方渠道查证公告和提现状态，评估可用路径、费用及收款条件。警惕陌生人提供的「紧急提现通道」。
 
 小提醒：点击之前看域名，开户之前看规则，存钱之前想清楚平台风险。
 
@@ -1053,7 +1062,7 @@ DeBot 与币安 Web3 钱包都用于在链上买卖已经发行的代币（二�
 
 ## 订单类型
 
-**市价单马上成交但价格不定，限价单价格定了但不一定成交。**
+**市价单按可用报价尽快撮合，可能部分成交。限价买单规定最高买价，限价卖单规定最低卖价，能否成交取决于市场和订单条件。**
 
 | 类型 | 作用 | 容易误解的地方 |
 |---|---|---|
@@ -1109,10 +1118,10 @@ DeBot 与币安 Web3 钱包都用于在链上买卖已经发行的代币（二�
 
 ## 杠杆和合约
 
-**杠杆把赚和亏一起放大，新手先别碰。**
+**同样的本金开更大的仓位，盈亏都会放大。仓位不变时，调整杠杆改变的是所需保证金和按它计算的收益率。**
 
 杠杆交易通过借款或保证金机制扩大风险敞口。
-收益和亏损都会放大，还有借贷成本与强平风险。
+例如，名义价值同为 1,000 USDT 的线性多单，价格跌 1%，忽略费用与强平，1 倍和 10 倍都亏 10 USDT。初始保证金分别为 1,000 和 100 USDT。还要考虑资金成本和强平风险。
 
 合约交易是交易衍生品敞口，不一定持有对应现货资产。
 永续合约没有传统的固定到期日，常用资金费率等机制帮助其价格接近参考价格。
@@ -1127,11 +1136,11 @@ DeBot 与币安 Web3 钱包都用于在链上买卖已经发行的代币（二�
 做空是希望价格下跌获利。
 做空不是把自己已有的现货卖掉这么简单，往往涉及借贷或衍生品机制。
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="空头对标的价格变化的敞口为负。" data-bad="空头对标的价格变化的敞口为负。"><h3>换你判断</h3><p>模拟空仓遇到价格上涨，其他条件不变。哪项符合方向？</p><button type="button" class="option" data-answer="a" data-note="衍生品空仓仍有价格风险。">只要没有借币，空仓就没有风险</button><button type="button" class="option" data-answer="b" data-note="多空方向相反。">涨了就和多仓一样获利</button><button type="button" class="option" data-answer="c">空仓产生浮亏</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="空头仓位在价格上涨时亏损。本例为 100 − 110 = −10。" data-bad="空头仓位在价格上涨时亏损。本例为 100 − 110 = −10。"><h3>换你判断</h3><p>以 100 开立 1 单位线性空头仓位，现价涨到 110，忽略费用，浮动盈亏是多少？</p><button type="button" class="option" data-answer="a">没有盈亏</button><button type="button" class="option" data-answer="b">浮盈 10</button><button type="button" class="option" data-answer="c">浮亏 10</button><div class="feedback"></div></div>
 
 ## 保证金、全仓与逐仓
 
-**全仓会拖累整个账户，逐仓只亏这一单的保证金。**
+**全仓下，多个仓位可能共用符合条件的担保资产。逐仓的风险取决于分配给该仓位的保证金，包括后续手动或自动追加的金额。**
 
 保证金是支持相关头寸的资金。
 逐仓把保证金限定在特定仓位；
@@ -1328,7 +1337,7 @@ Stoch RSI：对 RSI 再做随机指标处理，通常更敏感。
 
 ## 设备丢失怎么办？
 
-**手机丢了不可怕，没备份才可怕。**
+**手机丢失后，先防止他人使用设备和账户，再按钱包类型与备份方式恢复访问。**
 
 设备丢失不一定等于资产丢失，能否恢复要看备份与钱包方案。**所以创建钱包时就要完成备份，并按官方方法确认备份可用于恢复，不能等手机坏了或设备丢了才想起来。** 对使用助记词的钱包，备份的词语、顺序和相关恢复信息都需要准确。
 按官方说明在可信环境中恢复；
@@ -1442,7 +1451,7 @@ GoPlus 可以帮助检查代币、授权，以及一部分链上风险。
 它更省事，也会把合约漏洞或恶意权限的损失放大。
 先看清权限范围，再按自己需要的数量授权。
 
-<div class="quiz" data-tone="box" data-correct="d" data-ok="答对了。无限授权风险更大，容易让黑客转走所有资产。" data-bad="答错了。无限授权不是没有风险，也不会自动撤销。它允许对方使用很大的额度。"><h3>想一想</h3><p>无限授权和每次按数量批准，主要差别是什么？</p><button type="button" class="option" data-answer="a" data-note="答错了。无限授权不是没有风险，也不会自动撤销。它允许对方使用很大的额度。">A. 只是少点一次，没有额外风险</button><button type="button" class="option" data-answer="b" data-note="答错了。无限授权不是没有风险，也不会自动撤销。它允许对方使用很大的额度。">B. 无限授权会在当天自动撤销</button><button type="button" class="option" data-answer="c" data-note="只要授权仍有效且剩余额度足够，就可能再次被使用。">C. 无限授权只能用一次</button><button type="button" class="option" data-answer="d">可动用的额度更大</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="d" data-ok="答对了。在 ERC-20 标准下，获授权者可在剩余额度内使用这种代币。若授权持续有效，以后转入的同种代币也可能受影响。" data-bad="答错了。无限授权不是没有风险，也不会自动撤销。它允许对方使用很大的额度。"><h3>想一想</h3><p>无限授权和每次按数量批准，主要差别是什么？</p><button type="button" class="option" data-answer="a" data-note="答错了。无限授权不是没有风险，也不会自动撤销。它允许对方使用很大的额度。">A. 只是少点一次，没有额外风险</button><button type="button" class="option" data-answer="b" data-note="答错了。无限授权不是没有风险，也不会自动撤销。它允许对方使用很大的额度。">B. 无限授权会在当天自动撤销</button><button type="button" class="option" data-answer="c" data-note="只要授权仍有效且剩余额度足够，就可能再次被使用。">C. 无限授权只能用一次</button><button type="button" class="option" data-answer="d">可动用的额度更大</button><div class="feedback"></div></div>
 
 ## 常见骗局
 
@@ -1485,7 +1494,7 @@ P2P 买卖时，如果收到来源不干净的钱，银行卡可能被冻结，�
 这可能是借你的账户转移来源不正的资金。
 可能涉及违法风险，具体责任取决于所在地法律和事实。遇到可疑收款，停止操作并联系银行官方渠道。
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="答对了。高价收 U 并出借银行卡收款，不是正常交易。可能构成帮信罪，严重时还可能涉及掩饰、隐瞒犯罪所得。" data-bad="答错了。这不是认证商家的正常 P2P，也不是没有风险的帮忙。出借账户收款可能违法。"><h3>想一想</h3><p>有人出高价收 U，还让你把银行卡借给他收款。这更接近哪一种情况？</p><button type="button" class="option" data-answer="a" data-note="答错了。这不是认证商家的正常 P2P，也不是没有风险的帮忙。出借账户收款可能违法。">A. 平台认证商家的正常 P2P</button><button type="button" class="option" data-answer="b">疑似借账户转移资金</button><button type="button" class="option" data-answer="c" data-note="答错了。这不是认证商家的正常 P2P，也不是没有风险的帮忙。出借账户收款可能违法。">C. 只是帮朋友的忙，没有法律风险</button><button type="button" class="option" data-answer="d" data-note="平台奖励不需要借用你的银行卡代人收款。">D. 平台返佣的正常活动</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="不要出借银行卡或账户替陌生人收付款。这可能导致账户受限和法律风险，具体责任取决于所在地法律和实际行为。" data-bad="不要出借银行卡或账户替陌生人收付款。这可能导致账户受限和法律风险，具体责任取决于所在地法律和实际行为。"><h3>换你判断</h3><p>有人高价收 U，还要借你的银行卡代收款。主要风险是什么？</p><button type="button" class="option" data-answer="a">正常的身份验证</button><button type="button" class="option" data-answer="b">疑似借账户转移资金</button><button type="button" class="option" data-answer="c">可以保证收款安全</button><div class="feedback"></div></div>
 
 ## 防止剪贴板泄露
 
@@ -1511,7 +1520,7 @@ P2P 买卖时，如果收到来源不干净的钱，银行卡可能被冻结，�
 
 ## 账户与设备保护
 
-**邮箱和手机守住了，账户就少了一大半入口。**
+**保护邮箱与手机，降低账户被他人接管的风险。**
 
 保护邮箱。
 密码单独设置，并打开可靠的双重验证。
@@ -1543,7 +1552,7 @@ API 密钥也是秘密。
 
 ## 收币
 
-**收币只需要给出地址和网络，不需要助记词。**
+**收币前，核对资产、网络和完整收款地址。收款页要求 Memo 或 Tag 时也要准确提供。无需交出助记词。**
 
 打开可信钱包或平台，选择正确资产与网络，复制收款地址；
 如果需要 Memo / Tag，一并提供。
@@ -1589,13 +1598,13 @@ API 密钥也是秘密。
 
 ## 地址与合约地址
 
-**合约地址是代币的身份证，不是你的收款地址。**
+**代币合约地址用于在指定网络上识别代币。收款请用收款方核实过的、支持该资产和网络的地址。**
 
 收款地址是收款账户。
 合约地址用于识别某个代币或合约。
-购买代币时可能用到合约地址核验身份，但普通转账不能直接把代币合约地址当成自己的收款地址。
+智能合约钱包也能有收款地址。不要把代币详情里的代币合约地址当成自己的充值地址。
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="合约地址用于识别代币，不能直接代替收款人。" data-bad="合约地址用于识别代币，不能直接代替收款人。"><h3>换你判断</h3><p>页面给出代币合约地址和个人充值地址，哪一个才是收款目标？</p><button type="button" class="option" data-answer="a" data-note="持有同一资产无法证明对方身份。">区块浏览器里最新的持有人地址</button><button type="button" class="option" data-answer="b" data-note="这标识的是代币合约。">代币信息页的合约地址</button><button type="button" class="option" data-answer="c">接收方核验过的充值地址</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="代币合约地址用于识别代币，不能代替已核实的收款地址。" data-bad="代币合约地址用于识别代币，不能代替已核实的收款地址。"><h3>换你判断</h3><p>页面给出代币合约地址和个人充值地址，哪一个才是收款目标？</p><button type="button" class="option" data-answer="a" data-note="持有同一资产无法证明对方身份。">区块浏览器里最新的持有人地址</button><button type="button" class="option" data-answer="b" data-note="这标识的是代币合约。">代币信息页的合约地址</button><button type="button" class="option" data-answer="c">接收方核验过的充值地址</button><div class="feedback"></div></div>
 
 ## Gas 与网络资源
 
@@ -1638,9 +1647,9 @@ Swap 是把一种资产换成另一种。
 
 **跨链桥能帮你把资产从一条链转到另一条链。** 可以把两条链想成两本账。只在钱包里切换网络，就像翻开另一本账，余额不会跟着搬过去。
 
-假设你用一座支持这条路线的桥转 10 枚 USDC。A 链显示已转出，桥还在处理。等 B 链也有到账记录，再看收到的是哪种 USDC、应用认不认、扣费后还剩多少。
+转出前，核对目标网络、应用接受的 USDC 版本和代币合约，再对照桥的输出资产、费用和预计到账额，确认满足最低入账要求。假设转出 10 枚 USDC，A 链扣款后仍需等 B 链到账，再复核版本和实收金额。
 
-跨链是换网络。把 USDC 换成 ETH，才是换币。桥也可能出故障，第一次没到账，先查进度，别急着再转一遍。
+切换钱包网络只改变你查看的账本。跨链桥才会在目标链交付资产，交付的版本可能不同。未到账先查进度，避免重复转出。
 
 <div class="quiz" data-tone="box" data-correct="b" data-ok="A 链转出只是第一步。等桥处理完，还要核对 B 链实际收到的资产和金额。" data-bad="A 链转出只是第一步。等桥处理完，还要核对 B 链实际收到的资产和金额。"><h3>换你判断</h3><p>A 链已扣款，桥显示「处理中」，B 链还没收到。先做什么？</p><button type="button" class="option" data-answer="a" data-note="切换网络只是换个地方看余额，不会把钱转过去。">在钱包里再切一次网络，让余额过去</button><button type="button" class="option" data-answer="b">查看这笔跨链的进度和 B 链的到账记录</button><button type="button" class="option" data-answer="c" data-note="第一笔还在处理，重转可能变成两笔。">再转同样一笔，补上没到账的部分</button><div class="feedback"></div></div>
 
@@ -1665,6 +1674,8 @@ Swap 是把一种资产换成另一种。
 项目好，不等于代币一定有价值捕获。检查代币用途、供需机制、持有人实际权利、费用去向与治理权限。
 
 「平台收入增长」不自动等于收入分给持币者；回购计划也需要检查是否真正执行以及是否可持续。
+
+例如，音乐 App 可以免费听歌，也能用代币兑换演出票。本月听众翻倍，平台没公布换票数据。
 
 <div class="quiz" data-tone="box" data-correct="a" data-ok="可以继续查有多少人真的用代币换过票。" data-bad="可以继续查有多少人真的用代币换过票。"><h3>换你判断</h3><p>这款 App 有了更多听众。仅凭这一点，你知道什么？</p><button type="button" class="option" data-answer="a">听众变多了，换票人数还不清楚</button><button type="button" class="option" data-answer="b" data-note="免费听歌就能用这个 App。">所有新听众都要买币</button><button type="button" class="option" data-answer="c" data-note="换票规则里没提到分红。">持币的人可以分到广告收入</button><div class="feedback"></div></div>
 
@@ -1722,7 +1733,7 @@ Swap 是把一种资产换成另一种。
 
 比如游戏规则写着「管理员可以暂停道具转让」。先找一找，谁能恢复转让、要等多久。没写清楚的地方就记下来。
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="这两条能帮你了解最晚什么时候能再转让。" data-bad="这两条能帮你了解最晚什么时候能再转让。"><h3>换你判断</h3><p>你最想知道道具要锁多久，该查哪一条？</p><button type="button" class="option" data-answer="a" data-note="上月卖得多，也无法说明本次要暂停多久。">上个月卖了多少道具</button><button type="button" class="option" data-answer="b" data-note="在线人数和暂停期限是两回事。">今天有多少人在玩</button><button type="button" class="option" data-answer="c">暂停期限和恢复条件</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="c" data-ok="查清谁有权恢复、恢复条件和最长暂停期限。没有写明上限时，最晚恢复时间仍未知。" data-bad="查清谁有权恢复、恢复条件和最长暂停期限。没有写明上限时，最晚恢复时间仍未知。"><h3>换你判断</h3><p>想知道道具可能暂停转让多久，先查什么？</p><button type="button" class="option" data-answer="a">今天有多少人在线</button><button type="button" class="option" data-answer="b">上个月卖了多少道具</button><button type="button" class="option" data-answer="c">暂停期限和恢复条件</button><div class="feedback"></div></div>
 
 ## 审计代表什么？
 
@@ -1744,7 +1755,7 @@ Swap 是把一种资产换成另一种。
 
 ## 一页研究记录
 
-**用一页纸写下研究结果，写不出来就是还没想清楚。**
+**用一页纸记录证据。查不到的项目写「未披露」或「暂未核实」，再列出下一步要查的资料。**
 
 项目名称与官方入口：
 产品与用户：
@@ -1778,7 +1789,7 @@ Swap 是把一种资产换成另一种。
 
 ## DeFi：链上金融应用
 
-**DeFi 是链上的银行和交易所，没有客服兜底。**
+**DeFi 应用通过智能合约提供兑换、借贷等服务。即使有人提供技术支持，也不能假设交易可以撤回或损失会获赔。**
 
 DeFi 指利用智能合约提供兑换、借贷等金融功能的应用。常通过钱包交互，成本包括网络费、协议费等。风险可能来自代码、抵押资产、预言机、治理权限与经济机制。
 
@@ -1897,7 +1908,7 @@ DePIN 常指通过网络与激励组织现实基础设施，如算力、通信�
 
 ## 正经术语
 
-**正经术语是社区缩写，知道意思，才能分清口号和事实。**
+**常见术语里既有完整单词，也有缩写和社区比喻。先弄懂含义，再区分事实与观点。**
 
 下面这张表按原有说法列出常见词。
 知道意思，是为了听懂别人在说什么。
@@ -2134,7 +2145,7 @@ Ethereum 安全资料：https://ethereum.org/security/
 再通过平台官方的漏填 Memo / Tag 流程申请处理。
 是否支持找回、要多久、是否收费，都看平台规则，不能保证。
 
-<div class="quiz" data-tone="box" data-correct="c" data-ok="答对了。漏填 Memo 要留下 TxID 和订单，走平台官方流程。能否找回按平台规则，不能保证。" data-bad="答错了。再充一笔不能补上上一笔的 Memo。区块浏览器上的记录也不能由你改掉。"><h3>想一想</h3><p>教学虚构：充值地址正确，但 Memo 留空，链上已经成功。接下来该怎么做？</p><button type="button" class="option" data-answer="a" data-note="答错了。再充一笔不能补上上一笔的 Memo。区块浏览器上的记录也不能由你改掉。">A. 立刻再充一笔，把 Memo 补在下一笔里</button><button type="button" class="option" data-answer="b" data-note="答错了。再充一笔不能补上上一笔的 Memo。区块浏览器上的记录也不能由你改掉。">B. 去区块浏览器里把记录改掉</button><button type="button" class="option" data-answer="c">带订单和 TxID 走补录流程</button><button type="button" class="option" data-answer="d" data-note="等待不会自动补上缺失的用户识别码。">D. 等 24 小时它会自己补上</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="a" data-ok="能否补录、费用和处理时间取决于平台规则，不能保证找回。" data-bad="能否补录、费用和处理时间取决于平台规则，不能保证找回。"><h3>换你判断</h3><p>收款页明确要求 Memo，转账时漏填，链上已成功但平台尚未入账。该怎么做？</p><button type="button" class="option" data-answer="a">带订单和 TxID 走平台官方补录流程</button><button type="button" class="option" data-answer="b">再转一笔补上 Memo</button><button type="button" class="option" data-answer="c">修改链上记录</button><div class="feedback"></div></div>
 
 ## 钱包里看不到资产
 
@@ -2167,14 +2178,14 @@ Ethereum 安全资料：https://ethereum.org/security/
 
 ## 怀疑恶意授权或签名
 
-怀疑签错或授错时先停止操作，断开连接不等于撤销授权，要检查并撤销后再判断剩余风险。
+先停下，保存请求记录，分清你确认了什么。代币授权、链下许可签名和密钥泄露要分开处理。
 
 **刚在陌生网站点了签名或授权，先停止继续操作，不要再点网站弹窗。**
 
 保存网站地址、交易哈希或签名内容。
 换到可信的设备或环境再核查。
 如果是代币授权，可以通过可信工具检查，并按需要撤销。
-如果涉及其他签名权限或账户控制风险，撤销普通授权未必足够。
+未提交的链下许可签名可能不显示在普通授权列表里。查对应协议的失效方式。若私钥或助记词泄露，应按钱包失陷处理，撤销授权无法恢复密钥安全。
 这时可能需要把剩余资产转到一个全新的安全钱包。
 不要把「断开网站连接」当成风险已经解除。
 
@@ -2238,7 +2249,7 @@ Ethereum 安全资料：https://ethereum.org/security/
 如果事情发生在平台账户里，使用官方工单。
 不要在公开群里晒出完整的个人资料。
 
-<div class="quiz" data-tone="box" data-correct="b" data-ok="答对了。TxID 和订单号可以帮助官方核对。助记词和私钥不能出现在求助材料里。" data-bad="答错了。助记词不能提供，也不要在公开群里晒完整资料。TxID 和订单号走官方工单即可。"><h3>想一想</h3><p>客服同时要 TxID、订单号和助记词。哪一种做法是对的？</p><button type="button" class="option" data-answer="a" data-note="答错了。助记词不能提供，也不要在公开群里晒完整资料。TxID 和订单号走官方工单即可。">A. 三样都发到公开群里，让大家一起看</button><button type="button" class="option" data-answer="b">官方工单仅提供订单号和 TxID</button><button type="button" class="option" data-answer="c" data-note="答错了。助记词不能提供，也不要在公开群里晒完整资料。TxID 和订单号走官方工单即可。">C. 只把助记词发给对方，订单号不用留</button><button type="button" class="option" data-answer="d" data-note="客服不需要任何一部分恢复材料，打码也不要交出。">D. 助记词打码后可以发</button><div class="feedback"></div></div>
+<div class="quiz" data-tone="box" data-correct="b" data-ok="拒绝提供助记词和私钥。另行核实官方渠道后，只提交必要的订单资料。" data-bad="拒绝提供助记词和私钥。另行核实官方渠道后，只提交必要的订单资料。"><h3>换你判断</h3><p>客服同时要 TxID、订单号和助记词，怎么做？</p><button type="button" class="option" data-answer="a">把订单和半份助记词发给对方</button><button type="button" class="option" data-answer="b">停止联系，从独立核实的官方入口另开工单</button><button type="button" class="option" data-answer="c">点击对方给的工单链接</button><div class="feedback"></div></div>
 
 # 16｜新手常见问题与练习 ✅
 
@@ -2307,8 +2318,8 @@ Ethereum 安全资料：https://ethereum.org/security/
 3. 断开网站连接，之前的代币授权就撤销了吗？
 答案：通常没有，需要单独检查。
 
-4. 币价 0.001 美元，是否一定比价格 100 美元的币便宜？
-答案：不能这样判断，还要看供应、估值和资产本身。
+4. 只知道两种代币单价为 0.001 和 100 美元，能判断谁的流通市值更低吗？
+答案：不能，还需要知道各自的流通数量。
 
 5. 止损设置好了，实际损失是否一定不超过预设金额？
 答案：不能保证。滑点、跳价、订单机制与执行问题都可能影响结果。
@@ -2326,8 +2337,8 @@ Ethereum 安全资料：https://ethereum.org/security/
 
 买到数量 = 买入成本 ÷ 买入价。
 卖出所得 = 买到数量 × 卖出价。
-净盈亏 = 卖出所得 − 买入成本。
-简化收益率 = 净盈亏 ÷ 买入成本 × 100%（= 卖出价 ÷ 买入价 − 1）。
+费用前盈亏 = 卖出所得 − 买入成本。
+简化收益率 = 费用前盈亏 ÷ 买入成本。例如 100 涨至 110，收益率为 0.1，即 10%。
 未计入交易手续费、滑点等费用。
 
 输入无效时提示：「请填写有效数字，买入价与买入成本需要大于 0，卖出价不能为负。」
@@ -2360,19 +2371,19 @@ Ethereum 安全资料：https://ethereum.org/security/
 <div class="scene-bottom">同品牌 ≠ 同账户 · 转账方式以官方规则为准</div></div>
 <div class="caption">结构示意，不代表平台底层数据库的具体实现。</div></div>
 
-最近有个案例：一位用户想把资产从 Binance 国际版转到 Binance TH（泰国版），结果因为误以为两个平台的账户互通，导致转账出现问题。
+情景示例：小安打算从 Binance 国际版转到 Binance TH，准备直接填入另一平台的 UID。这样做之前要核对什么？
 
-当事人并不是没有核对收款 UID，而是忽略了一个问题：**同一个品牌旗下的平台，不代表使用同一套账户系统。**
+UID 只是特定平台内的账户标识。要先确认这个入口接受哪一平台的 UID。
 
 以 Binance 国际版和 Binance TH 为例。
 
 虽然都使用 Binance 品牌，但它们是不同的服务平台，账户体系并不直接互通。
 
-这里有一个很简单的判断方法：
+同一邮箱能否重复注册、是否重新认证，都不能证明某条转账路径可用。
 
-如果你已经在 A 平台注册了账号，再用相同的邮箱注册同一账户系统，通常会提示「此邮箱已被注册」。
+例如，Binance TH 的站内 UID 转账只接受 Binance TH 的 UID。
 
-如果同一个邮箱能在同一品牌旗下的两个 APP 分别注册账号，甚至需要重新完成 KYC（身份认证），就已经是一个很明显的信号：这两个平台的账户体系并不直接互通。
+符合条件的本人账户可能有专门的绑定转账入口。它与站内 UID 转账不同，使用前请核对当前官方说明和账户资格。
 
 既然是两个独立账户，转账前就必须先确认平台之间是否支持资金互转，而不是只看品牌名称。
 
@@ -2404,7 +2415,7 @@ Ethereum 安全资料：https://ethereum.org/security/
 <div class="diagram"><h3>转账安全检查路径</h3>
 <div class="cosmic-scene check-scene" role="img" aria-label="确认平台、核对收款信息与网络、小额测试三个阶段"><div class="check-track"><div class="track-line"></div>
 <div class="check-node"><div class="node-orb orb-blue"><span class="planet-texture" aria-hidden="true"></span><span class="orb-number">01</span></div><b>确认平台</b><small>是否支持互转</small></div>
-<div class="check-node"><div class="node-orb orb-rose"><span class="planet-texture" aria-hidden="true"></span><span class="orb-number">02</span></div><b>核对信息</b><small>身份 · 币种 · 网络</small></div>
+<div class="check-node"><div class="node-orb orb-rose"><span class="planet-texture" aria-hidden="true"></span><span class="orb-number">02</span></div><b>核对信息</b><small>身份 · 币种 · 网络 · 地址 · 必填 Memo/Tag</small></div>
 <div class="check-node"><div class="node-orb orb-gold"><span class="planet-texture" aria-hidden="true"></span><span class="orb-number">03</span></div><b>小额测试</b><small>确认实际到账</small></div>
 </div><div class="scene-bottom">按顺序完成检查，再考虑正式转账</div></div></div>
 
@@ -2412,7 +2423,7 @@ Ethereum 安全资料：https://ethereum.org/security/
 
 先看清楚发送方和接收方分别属于哪个平台。
 
-一般情况下，不同的 APP 入口对应不同的账户系统和数据库，尤其是面向不同国家或地区运营的平台。
+不同 App 的名称和图标无法说明支持哪一种转账路径。分别查发出方和收款方的官方说明。
 
 所以不要只认品牌 Logo。
 即使名称相似，也要确认具体平台、账户是否互通，以及是否支持站内转账。
@@ -2423,7 +2434,7 @@ Ethereum 安全资料：https://ethereum.org/security/
 
 但要注意，用户名和头像只能作为辅助核对信息，不能单独证明收款人身份。
 
-链上转账，则要核对币种、收款地址和区块链网络。
+链上转账要核对资产、完整收款地址、网络和收款页要求的 Memo 或 Tag。
 
 例如，USDT 可在 Ethereum（ERC-20）和 TRON（TRC-20）上流通。括号里是代币标准，要核对双方实际支持的网络。
 
@@ -2431,11 +2442,11 @@ Ethereum 安全资料：https://ethereum.org/security/
 
 尤其是首次向某个平台、地址或账户转账时，先确认双方支持该路线，核对最低入账金额和费用，再考虑符合门槛的小额测试。
 
-确认对方实际到账、币种和网络都正确，再转剩余金额。
+确认实际到账后，再次从可信来源逐项核对剩余款项的收款信息和最终确认页。
 
-小额测试虽然不能保证后续转账绝对安全，但至少能避免一次操作失误就损失全部资金。
+试转只能验证这一笔，不能防止下一笔填错地址。不要直接从最近交易记录复制地址。
 
-<div class="checklist"><label class="checkrow"><input type="checkbox"><span><b>确认平台</b><small>不只看品牌 Logo；核对平台名称及是否支持该转账方式。</small></span></label><label class="checkrow"><input type="checkbox"><span><b>确认收款信息与网络</b><small>站内核对 UID、用户名、头像等；链上核对地址、币种和网络。头像只是辅助信息。</small></span></label><label class="checkrow"><input type="checkbox"><span><b>先做小额测试</b><small>首次转账先用小额试转，确认真实到账，再考虑剩余资金。</small></span></label></div>
+<div class="checklist"><label class="checkrow"><input type="checkbox"><span><b>确认平台</b><small>不只看品牌 Logo；核对平台名称及是否支持该转账方式。</small></span></label><label class="checkrow"><input type="checkbox"><span><b>确认收款信息与网络</b><small>站内核对 UID、用户名、头像等；链上核对完整地址、币种、网络和必填 Memo / Tag。头像只是辅助信息。</small></span></label><label class="checkrow"><input type="checkbox"><span><b>先做小额测试</b><small>首次转账先用小额试转，确认真实到账，再考虑剩余资金。</small></span></label></div>
 <p class="teach-status" data-tpl="自检 {n} / {m} 项 · 情景题{quiz}" data-yes="已答对" data-no="待通过">自检 0 / 3 项 · 情景题待通过</p>
 
 <div class="key"><strong>注意：</strong>小额测试不能代替核对平台和收款人，也不能保证后续交易绝对安全。</div>

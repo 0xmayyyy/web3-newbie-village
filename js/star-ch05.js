@@ -96,6 +96,7 @@
         result: bi("上升 10 个基点", "Up 10 bp"),
         mistake: bi("上升 1 个基点", "Up 1 bp"),
         claim: bi("美元是这次下跌的唯一原因", "The dollar alone caused the fall"),
+        sourceQuestion: bi("要检验美元走强是否总伴随 BTC 下跌，还需要哪些证据？", "What evidence would test whether BTC always falls when the dollar strengthens?"),
         source: bi("更长样本、重叠事件与反例", "Longer samples, concurrent news and counterexamples"),
         pitfall: bi("同一天发生的事，谁先谁后很重要。假如 BTC 上午已经下跌，美元下午才走强，下午的变化就解释不了上午那一跌。写复盘时，先把两张图调到同一时区，标出转折时间，再看当时还发生了什么。", "Timing matters. If BTC fell in the morning and the dollar strengthened in the afternoon, the later move cannot explain the earlier fall. Align both charts to the same time zone, mark the turning points and check what else happened then."),
         method: bi("美元指数从 100 到 101，叫涨了 1 个指数点。收益率从 3.50% 到 3.70%，叫涨了 0.20 个百分点，也就是 20 个基点。名字里都有「点」，单位却不同。", "DXY moving from 100 to 101 is a gain of one index point. A yield moving from 3.50% to 3.70% rises 0.20 percentage points, or 20 basis points. The units differ."),

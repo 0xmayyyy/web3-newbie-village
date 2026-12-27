@@ -333,16 +333,16 @@ D: { zh: '这里记录的是下探后回升。判断压力失效还要看到向�
             en: 'If price crosses a boundary, does that already mean the breakout has held?'
           },
           one: {
-            zh: '价格越过区间边界叫突破，但是否站稳要看后续表现。',
-            en: 'Price crossing a range boundary is called a breakout, but whether it holds depends on what happens next.'
+            zh: '盘中越界不等于收盘确认。先看收盘是否越过门槛，再看后续能否站稳。',
+            en: 'An intrabar move does not confirm a breakout. Check the close against the threshold, then watch whether it holds.'
           },
           explain: {
-            zh: '越过前高、前低或震荡区边界可称为突破；越过后很快返回原区间，常称假突破；突破后重新接近边界测试叫回踩。回踩不是每次都有，收盘确认和成交量只能提供辅助信息，不能保证突破成功。越过边界不等于稳稳突破；要区分影线越界、收盘越界、回踩和重新跌回。候选震荡区100–110，上边界观察带109–111；本课用4h收盘价>111作为收盘突破的条件。',
-            en: 'Crossing a prior high, a prior low, or a range boundary can be called a breakout; a quick return to the old range after crossing is often called a failed breakout; coming back near the boundary to test it after a breakout is called a retest. A retest does not happen every time, and a close confirmation and volume can only add information, not guarantee that the breakout succeeds. Crossing a boundary is not the same as a breakout that has held; you need to separate a wick beyond the line, a close beyond the line, a retest, and a move back inside. The candidate range is 100–110, and the upper watch band is 109–111; this lesson uses a 4h close greater than 111 as the condition for a close breakout.'
+            zh: '本课以收盘确认突破。图中区间为 100 到 110，上方观察带为 109 到 111。4 小时收盘价高于 111，才算向上突破。仅有影线越过不算。确认后若很快收回原区间，本课称为假突破。重新靠近原边界测试称为回踩。回踩未必发生，也不能保证后续方向。',
+            en: 'Use the close for confirmation here. The range is 100 to 110 with a watch zone from 109 to 111. A 4-hour close above 111 confirms an upward breakout. A wick alone does not. A quick close back inside the original range after confirmation is a failed breakout. Revisiting the boundary is a retest. Retests are optional and do not guarantee direction.'
           },
           example: {
-            zh: '区间95–105，价格刺到107又收回103，是假突破示例；另一段收在108、回踩105后继续上行，是突破回踩示例。',
-            en: 'In a 95–105 range, price poking to 107 and coming back to 103 is an example of a failed breakout; another stretch that closes at 108, retests 105, and then continues up is an example of a breakout and retest.'
+            zh: "区间为 95 至 105，盘中冲到 107 却收在 103，属于盘中越界，收盘未确认。若先收在 108，随后收回 103，才算本课的假突破。若收在 108 后回踩 105 并继续上行，则是突破后回踩的例子。",
+            en: "In a 95–105 range, a high of 107 with a close of 103 is an unconfirmed intrabar move. A close at 108 followed by a close back at 103 is a failed breakout here. Closing at 108, retesting 105 and continuing higher illustrates a breakout and retest."
           },
           pitfalls: [
             { zh: '看到一根影线刺穿就追价。', en: 'Chasing because one wick poked through.' },
@@ -389,7 +389,7 @@ D: { zh: '影线长短不能让你提前确定。要等后面的走势出来。'
 { id: 'B', zh: '是', en: 'Yes' }
 ],
               answer: 'A',
-              why: { zh: '价格越过区间边界叫突破，但是否站稳要看后续表现。', en: 'Price crossing a range boundary is called a breakout, but whether it holds depends on what happens next.' }
+              why: { zh: '盘中越界不等于收盘确认。先看收盘是否越过门槛，再看后续能否站稳。', en: 'An intrabar move does not confirm a breakout. Check the close against the threshold, then watch whether it holds.' }
             },
             {
               q: { zh: '最高 113，收盘 108，门槛是收盘价大于 111。这根怎么看？', en: 'High 113, close 108. The line is a close above 111. How do you read this candle?' },
@@ -440,12 +440,12 @@ D: { zh: '影线长短不能让你提前确定。要等后面的走势出来。'
             en: 'Volume describes how active trading is, and it cannot by itself predict a future rise or fall.'
           },
           explain: {
-            zh: '放量表示相对近期成交更活跃，缩量表示相对近期更不活跃。成交量一般可以用来判断市场情绪，活跃程度反映市场参与有多投入。成交量有交易所、交易对和单位差异；BTC成交量与USDT成交额不能混作同一数值。现货成交量和合约成交量也不同。缩量上涨不一定会下跌，放量下跌也不一定会反弹。价格反映这段时间的结果向哪边移动；成交量表示成交数量，不能单靠它预测下一根。成交量是指定市场、时段的成交标的数量；成交额是逐笔价格×数量求和；持仓量是未平仓合约规模，不是成交量。现货和永续的口径不可混淆。每笔成交有买卖双方，成交量柱不是净买入量。本课里，量增或量减只和上一根K线比较。',
-            en: 'Heavier volume means trading is more active than the recent period, and lighter volume means it is less active than the recent period. Volume can generally be used to judge market sentiment, and the level of activity shows how engaged participation is. Volume differs by exchange, pair, and unit; BTC volume and USDT turnover cannot be mixed as the same number. Spot volume and contract volume are also different. A rise on less volume will not necessarily fall, and a drop on more volume will not necessarily bounce. Price shows which way the result of that period moved; volume shows how much was traded, and you cannot predict the next candle from it alone. Volume is the amount of the traded item in a named market and period; turnover is the sum of price times size trade by trade; open interest is the size of contracts still open, not volume. Spot and perpetual figures must not be mixed. Every trade has a buyer and a seller, so a volume bar is not net buying. In this lesson, more or less volume is compared only with the previous candle.'
+            zh: "先说清比较基准。本图练习把每根成交量与上一根比较。分析较长时间的活跃程度时，也可以对照过去一段的均量。\n同一交易所、同一交易对、同一周期和单位的数据才便于比较。成交量是交易数量，成交额是每笔成交价格乘以数量后求和。每笔交易都有买卖双方，成交量不代表净买入量，也不能单独预测价格方向。",
+            en: "State the baseline. The chart compares each bar with the previous one. For a longer perspective, compare with average volume over a specified window.\nMatch venue, pair, interval and units. Volume counts units traded. Turnover sums price times quantity across trades. Volume alone shows neither net buying nor future direction."
           },
           example: {
-            zh: '过去20根平均成交1000 BTC，本根1800 BTC可视为相对放量，但之后涨跌仍不确定。',
-            en: 'If the last 20 candles averaged 1000 BTC and this one trades 1800 BTC, that can be treated as relatively heavy volume, but whether it then rises or falls is still not settled.'
+            zh: "本根成交 1,800 BTC，上一根 2,000 BTC，环比缩量 10%。若前 20 根均量为 1,000 BTC，本根又比均量高 80%。两个结论使用了不同的参照。",
+            en: "At 1,800 BTC versus 2,000 BTC on the previous bar, volume fell 10%. Against a prior 20-bar average of 1,000 BTC, it is 80% higher. The baselines differ."
           },
           pitfalls: [
             { zh: '把成交量当资金净流入。', en: 'Treating volume as net money flowing in.' },
@@ -491,7 +491,7 @@ D: { zh: '收盘 111 高于开盘 108。量增不能把阳线变成阴线。', e
 { id: 'B', zh: '否', en: 'No' }
 ],
               answer: 'B',
-              why: { zh: '成交量不能单独预测未来涨跌。放量下跌也不一定会反弹。', en: 'Volume cannot by itself predict a future rise or fall. A drop on more volume will not necessarily bounce either.' }
+              why: { zh: '成交量不能单独预测未来涨跌。缩量下跌也不一定会反弹。', en: 'Volume alone cannot predict price. A drop on lower volume need not be followed by a rebound.' }
             },
             {
               q: { zh: '第 7 根开 111、收 107、成交量 210 BTC。前一根成交量 75 BTC。这根是？', en: 'Candle 7 opens at 111, closes at 107, and trades 210 BTC. The previous candle traded 75 BTC. What is candle 7?' },
@@ -524,7 +524,7 @@ D: { zh: '收盘 111 高于开盘 108。量增不能把阳线变成阴线。', e
 { id: 'D', zh: '这一根没有成交', en: 'This candle had no trades' }
 ],
               answer: 'C',
-              why: { zh: '本课的量增减只和上一根比。缩量上涨不一定会下跌。不能把缩量上涨写成必跌。', en: 'In this lesson, more or less volume is compared only with the previous candle. A rise on less volume will not necessarily fall. Do not write a rise on less volume as a certain drop.' }
+              why: { zh: '图中与上一根比较。缩量上涨无法单独确定后续涨跌。', en: 'This chart compares with the previous bar. A rise on falling volume cannot predict what comes next.' }
             }
           ]
         }

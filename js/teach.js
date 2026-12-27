@@ -78,6 +78,13 @@
     var inputs = root.querySelectorAll('.checklist input');
     var n = 0;
     for (var i = 0; i < inputs.length; i++) if (inputs[i].checked) n++;
+    var pending = root.querySelector('.pending-checks');
+    if (pending) {
+      pending.hidden = !quizDone(root) || n === inputs.length;
+      pending.textContent = document.documentElement.lang.indexOf('en') === 0
+        ? 'Quiz passed. Finish remaining checks (' + (inputs.length - n) + ') →'
+        : '情景题已通过，还需完成 ' + (inputs.length - n) + ' 项自检 →';
+    }
     var tpl = status.getAttribute('data-tpl') || '';
     var quiz = root.querySelector('.quiz');
     var quizWord = quiz && quiz.getAttribute('data-verified') === 'true' ? (status.getAttribute('data-yes') || '') : (status.getAttribute('data-no') || '');
@@ -86,6 +93,22 @@
 
   function mount(root, chapterId, index, onPass) {
     if (!root) return;
+    var list = root.querySelector('.checklist');
+    var quizBox = root.querySelector('.quiz');
+    if (list && quizBox && !root.querySelector('.pending-checks')) {
+      var jump = document.createElement('button');
+      jump.type = 'button';
+      jump.className = 'navbtn pending-checks';
+      jump.hidden = true;
+      jump.addEventListener('click', function () {
+        var tabs = root.closest('.lb-root').querySelectorAll('.role-tab');
+        if (tabs.length) tabs[tabs.length - 1].click();
+        list.scrollIntoView({block:'center'});
+        var first = list.querySelector('input:not(:checked)');
+        if (first) first.focus({preventScroll:true});
+      });
+      quizBox.append(jump);
+    }
     paintStatus(root);
     root.querySelectorAll('.checklist input').forEach(function (input) {
       input.addEventListener('change', function () {

@@ -1485,7 +1485,17 @@
     document.title = api.t('title.ch', { id: lessonNumber, title: L(lesson.title, lang) });
     var done = api.isDone('star-' + chapterId + '-' + lessonId);
     var lab = lesson.lab || {};
-    var labHref = '#/lab?symbol=' + encodeURIComponent(lab.symbol || 'BTCUSDT') + '&interval=' + encodeURIComponent(lab.interval || '4h') + '&studies=' + encodeURIComponent(lab.studies || 'none');
+    var lessonKey = chapterId + '/' + lessonId;
+    var indicators = { '02/01': 'ema20,ema50', '02/02': 'macd', '02/07': 'smc' };
+    var studies = indicators[lessonKey] || lab.studies || 'none';
+    var interval = lessonKey === '01/04' ? '1d' : lessonKey === '02/01' ? '1h' : lab.interval || '4h';
+    var labHref = '#/lab?symbol=' + encodeURIComponent(lab.symbol || 'BTCUSDT') + '&interval=' + encodeURIComponent(interval) + '&studies=' + encodeURIComponent(studies);
+    var localPractice = chapterId !== '01' && lessonKey !== '02/07' && lessonKey !== '03/01';
+    var practiceLinks = localPractice ? '<button type="button" class="star-go" data-return-chart>' +
+      (lang === 'en' ? 'Back to this exercise ↑' : '回到本节练习 ↑') + '</button> ' : '';
+    if (!localPractice || indicators[lessonKey]) {
+      practiceLinks += '<a class="star-go" href="' + labHref + '">' + api.t('star.practiceGo') + '</a>';
+    }
     var next = null;
     var prev = null;
     chapter.lessons.forEach(function (item, index) {
@@ -1519,7 +1529,7 @@
           }).join('') +
           '</div><button type="button" class="star-submit" data-quiz-retry="' + qi + '" hidden>' + api.t('star.quizRetry') + '</button><p class="star-feedback" data-quiz-feedback="' + qi + '" role="status"></p></div>';
       }).join('') + '</section>' +
-      (lesson.worked ? '' : '<section class="star-lab"><h3>' + api.t('star.verify') + '</h3><p>' + api.esc(L(lesson.practice, lang)) + '</p><a class="star-go" href="' + labHref + '">' + api.t('star.practiceGo') + '</a></section>') +
+      (lesson.worked ? '' : '<section class="star-lab"><h3>' + (localPractice ? (lang === 'en' ? 'Practice in this lesson' : '本节练习') : api.t('star.verify')) + '</h3><p>' + api.esc(L(lesson.practice, lang)) + '</p>' + practiceLinks + '</section>') +
       '<div class="reading-footer">' +
       (prev && prev.status === 'live' ? '<a class="navbtn" href="#/star/' + chapterId + '/' + prev.id + '">' + api.t('star.prev') + '</a>' : '') +
       '<a class="navbtn" href="#/star/' + chapterId + '">' + api.t('star.back') + '</a>' +
@@ -1529,6 +1539,12 @@
     var updateProgress = window.LESSON_BLOCKS.advancedReader(main, api, chapter, chapterId, lesson);
     if (lesson.converter) window.EventTime.mount(main.querySelector('#event-time'), lang);
     var chartHost = document.getElementById('star-chart');
+    var backToChart = main.querySelector('[data-return-chart]');
+    if (backToChart) backToChart.addEventListener('click', function () {
+      chartHost.tabIndex = -1;
+      chartHost.focus({ preventScroll: true });
+      chartHost.scrollIntoView({ block: 'start' });
+    });
     if (chartHost && lesson.chart === 'a1') mountChart(chartHost, lang, api.t);
     else if (chartHost && lesson.chart === 'a2') mountTimeframes(chartHost, lang, api.t);
     else if (chartHost && lesson.chart === 'a3') mountSwings(chartHost, lang, api.t);

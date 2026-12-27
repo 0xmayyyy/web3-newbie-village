@@ -3099,19 +3099,16 @@ function applyLabEntry() {
   }
   const interval = params.get('interval') || '';
   if (Object.prototype.hasOwnProperty.call(TF_LIMITS, interval)) state.tf = interval;
-  if ((params.get('studies') || '').toLowerCase() === 'none') {
-    Object.keys(VILLAGE_DEFAULT_STUDIES).forEach((key) => { villageStudies[key] = false; });
+  const requested = (params.get('studies') || '').toLowerCase().split(',');
+  const keys = Object.keys(VILLAGE_DEFAULT_STUDIES);
+  if (requested.includes('none') || requested.some(key => keys.includes(key))) {
+    keys.forEach(key => { villageStudies[key] = requested.includes(key); });
   }
 }
 
 async function boot() {
   if (!labAlive) return;
   if (typeof tagNews === "function") tagNews();
-  applyLabEntry();
-  updateCoinChrome();
-  document.querySelectorAll('.tf-btn').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.tf === state.tf);
-  });
   if ($("clock")) $("clock").textContent = clockText();
   if (!clockTimer) {
     clockTimer = setInterval(() => {
@@ -3395,6 +3392,12 @@ function initLabFullscreen(){
           toggle.setAttribute('aria-expanded',String(shown));
         });
       }
+      applyLabEntry();
+      updateCoinChrome();
+      document.querySelectorAll('.tf-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tf === state.tf);
+      });
+      syncVillageStudies();
       ensureLabFonts();
       ensureChartsLib().then(function () {
         if (!labAlive) return;

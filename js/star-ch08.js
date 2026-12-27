@@ -5,43 +5,43 @@
     lessons: [
       lesson({
         id: '01', title: bi('FOMO：怕错过时先看计划', 'FOMO: when you fear missing out, look at the plan first'),
-        scene: bi('价格很快从 100 到了 120。现在去追，通常买在哪？', 'Price went quickly from 100 to 120. If you chase now, where are you usually buying?'),
-        one: bi('直线拉升时去追，常常买在这一段的后部，后面可以再冲，也常常先回一截。', 'When you chase a straight rise you often buy the late part of that stretch, it can push again afterward, and it often pulls back a notch first.'),
-        explain: bi('怕错过而想马上买，就是 FOMO。\n先看自己的计划条件满不满足，不看别人已经赚了多少。\n晚到的追价，常见是连续几根大阳线、资金费率很高、未平仓量冲上去、成交量突然放大。\n教学模拟：价格已经很快走出 100、105、112、120。\n这只说明已经涨过，不说明 120 自动满足你的条件。', 'Wanting to buy at once because you fear missing out is FOMO.\nFirst see whether your own plan condition is met, not how much someone else already made.\nA late chase often shows up as several big green candles in a row, a very high funding rate, an open-interest spike, and a sudden jump in volume.\nTeaching simulation: price has already gone quickly through 100, 105, 112, 120.\nThat only says it already rose, and it does not say 120 automatically meets your condition.'),
+        scene: bi("价格很快从 100 涨到 120。你的进场条件满足了吗？", "Price moved quickly from 100 to 120. Are your entry conditions met?"),
+        one: bi("看到别人盈利，先对照自己写下的条件。涨得快不能说明下一步方向，也无法判断你是否错过机会。", "When others report gains, return to your own conditions. A fast rise cannot establish the next direction or prove you missed an opportunity."),
+        explain: bi("FOMO 是担心错过机会而急着行动。价格从 100 经 105、112 到 120，说明过去涨了 20%。即使此时成交量、资金费率和未平仓量都很高，也需要单独核对计划条件。", "FOMO is the urge to act for fear of missing out. A move from 100 through 105 and 112 to 120 is a 20% gain. Even high volume, funding and open interest cannot replace checking your plan."),
         topic: {
-          title: bi('这种心态出现时，价格往往在哪里', 'When this mood shows up, where price often is'),
-          body: bi('连续几根大阳线再去追，常常买在这一段的后部。\n资金费率已经很高，多头拥挤，再追常常是接在后面。\n未平仓量冲上去、成交量突然放大，说明这一下人很多，不是刚开始。\n后面常见的是先回一截或横住，而不是立刻再走一根一样陡的线。\n群里都在喊再不买就没了时，往往已经不早了。\n计划若要求回撤或确认，120 可以只是看着，不做。\n强趋势可以继续到 125、130，不追也会错过后面一截。', 'Chasing after several big green candles in a row often buys the late part of that stretch.\nWhen funding is already very high and longs are crowded, another chase often arrives late.\nAn open-interest spike plus a sudden jump in volume means this move already has a crowd, and it is not the start.\nWhat is common next is a pullback first or a chop, not another line just as steep right away.\nWhen the group is shouting that it will be gone if you do not buy, it is often already late.\nIf the plan asks for a pullback or a confirmation, 120 can be something you only watch, and do not trade.\nA strong trend can continue to 125 or 130, and not chasing can also miss a later stretch.')
+          title: bi("成交量和未平仓量能说明什么？", "What can volume and open interest tell us?"),
+          body: bi("未平仓量上升，表示按同一合约张数统计的未结清合约增加。成交量放大，表示这段时间交易更活跃。\n这些数据无法告诉你有多少独立参与者，也不能说明趋势处于哪一段。计划若要求回撤或确认，价格到 120 仍未满足条件时，可以继续观察。", "Rising open interest in contracts means more outstanding contracts. Higher volume means more trading activity. Neither identifies the number of people or the stage of a trend. If the plan requires a pullback, reaching 120 alone is insufficient.")
         },
         example: bi('教学模拟：聊天里说再不买就没了，这是情绪。\n后面可以继续到 125、130，也可以跌到 110、95。\n两条都可能，所以不交易也可以是按计划留下的结果。', 'Teaching simulation: a chat line that says it will be gone if you do not buy is emotion.\nAfterward it can continue to 125 or 130, and it can also fall to 110 or 95.\nBoth are possible, so no trade can also be the result left by following the plan.'),
         pitfalls: [
           bi('用别人的盈利代替自己的条件', 'Replacing your own conditions with someone else’s profit'),
           bi('费率很高还当成趋势刚开始', 'Treating a very high funding rate as the start of the trend')
         ],
-        practice: bi('看到连续大阳线时，顺手看资金费率、未平仓量和成交量是不是一起冲。', 'When you see several big green candles in a row, check whether funding, open interest, and volume are spiking together.'),
+        practice: bi("对照图上 100 到 120 的走势，写下已经发生的变化，再写一条还不能确定的判断。", "Review the move from 100 to 120. Write down one observation and one unresolved question."),
         check: {
-          ask: bi('连续几根大阳线，资金费率很高，未平仓量和成交量一起冲，这时去追更常见的是？', 'Several big green candles in a row, funding is very high, and open interest and volume spike together, and if you chase now, what is more common?'),
+          ask: bi("成交量和未平仓合约张数都上升，能确认什么？", "Volume and open contracts both increased. What is known?"),
           options: [
             opt('A', '费率高说明多头还能续，通常要追', 'High funding means longs can continue, so you usually chase'),
             opt('B', '未平仓量一冲，越早越安全', 'Once open interest spikes, earlier is safer'),
             opt('C', '放量上涨就是趋势刚开始', 'A volume jump means the trend is just starting'),
-            opt('D', '常常买在这一段的后部', 'You often buy the late part of this stretch')
+            opt('D', '成交更活跃，未结清合约增加', 'More volume and more outstanding contracts')
           ],
           answer: 'D',
-          note: bi('大阳线、高费率、持仓和成交量一起冲的时候，追常常买在后部。', 'When big green candles, high funding, open interest, and volume spike together, a chase often buys the late part.'),
-          miss: bi('大阳线、高费率、持仓和成交量一起冲的时候，追常常买在后部。', 'When big green candles, high funding, open interest, and volume spike together, a chase often buys the late part.')
+          note: bi("两项数据无法直接说明参与人数或行情阶段。", "Neither identifies participant counts or the stage of a trend."),
+          miss: bi("两项数据无法直接说明参与人数或行情阶段。", "Neither identifies participant counts or the stage of a trend.")
         },
         quizzes: [
-          quiz('计划要求等回撤，价格停在 120 没有回，该怎么做？', 'The plan asks you to wait for a pullback, and price is sitting at 120 with no pullback, what should you do?', [
-            opt('A', '不做，120 还没满足计划', 'Do not trade, because 120 has not met the plan'),
-            opt('B', '成交量一大就改成立刻追', 'If volume jumps you switch to chasing at once'),
-            opt('C', '群里喊得越大越接近条件', 'The louder the group, the closer it is to the condition'),
-            opt('D', '费率不高就可以把 120 当回撤', 'If funding is not high you can treat 120 as the pullback')
-          ], 'A', {
-            A: ['没有回撤，120 还没满足计划，就不做。', 'With no pullback, 120 has not met the plan, so you do not trade.'],
-            B: ['成交量放大常常是晚，不是把计划改成追。', 'A volume jump is often late, not a reason to rewrite the plan into a chase.'],
-            C: ['喊得更大通常更晚，不是条件。', 'Louder shouting is usually later, not the condition.'],
-            D: ['回撤不是用费率低来代替的。', 'A pullback is not replaced by low funding.']
-          }),
+          quiz("计划要求等回撤，价格停在 120 没有回落。哪项符合原计划？", "Your plan requires a pullback. Price stops at 120 without falling. Which follows the plan?", [opt('A', "等待回撤", "Wait for a pullback"), opt('B', "立即追入", "Chase now"), opt('C', "只看群聊", "Only read the chat"), opt('D', "把 120 当成回撤", "Count 120 as a pullback")], 'A', {A: ["上涨到 120 后尚未出现计划所要求的回撤。", "The required pullback has not occurred."], B: ["再看题设。「立即追入」不符合条件。上涨到 120 后尚未出现计划所要求的回撤。", "Recheck “Chase now”. The required pullback has not occurred."], C: ["再看题设。「只看群聊」不符合条件。上涨到 120 后尚未出现计划所要求的回撤。", "Recheck “Only read the chat”. The required pullback has not occurred."], D: ["再看题设。「把 120 当成回撤」不符合条件。上涨到 120 后尚未出现计划所要求的回撤。", "Recheck “Count 120 as a pullback”. The required pullback has not occurred."]}),
+
+
+
+
+
+
+
+
+
+
           quiz('很直的上涨后面继续到 130，这说明什么？', 'A very straight rise continues to 130, what does that say?', [
             opt('A', '到 130 说明当时的计划条件已经满足', 'Reaching 130 means the plan condition was already met'),
             opt('B', '强趋势可以继续，回落不是必来的', 'A strong trend can continue, and a pullback is not guaranteed'),
@@ -53,17 +53,17 @@
             C: ['继续涨不把 120 改成计划里的起涨点。', 'Continuing up does not turn 120 into the start in the plan.'],
             D: ['继续涨不能说明费率不高。', 'Continuing up does not mean funding is not high.']
           }),
-          quiz('群里都在喊再不买就没了，价格已经走出 100 到 120，这时更常见的位置是？', 'The group is all shouting that it will be gone if you do not buy, and price has already gone from 100 to 120, where are you more often standing?', [
-            opt('A', '喊得越齐，通常越接近刚开始', 'The more the group agrees, the closer it usually is to the start'),
-            opt('B', '群里一齐喊，就是计划里的条件', 'The group shouting together is the condition in the plan'),
-            opt('C', '往往已经不早，可以只看着不做', 'It is often already late, and you can only watch and not trade'),
-            opt('D', '到了 120 就必须把这一笔补上', 'Once it is at 120 you have to add this trade')
-          ], 'C', {
-            A: ['喊得越齐常常越晚，不是刚开始。', 'The more the group agrees, the later it often is, and it is not the start.'],
-            B: ['别人的喊声不是你计划里的条件。', 'Other people’s shouting is not the condition in your plan.'],
-            C: ['群里都在喊再不买就没了，往往已经不早，120 可以只看着。', 'When the group is shouting that it will be gone if you do not buy, it is often already late, and 120 can be something you only watch.'],
-            D: ['走出 100 到 120，不是必须补上这一笔。', 'Having gone from 100 to 120 is not a requirement to add this trade.']
-          })
+          quiz("群里都在喊买入，能由此判断行情走到哪一段吗？", "Can repeated calls to buy in a chat establish the trend stage?", [opt('A', "肯定是起点", "Definitely the start"), opt('B', "肯定已见顶", "Definitely the top"), opt('C', "不能，群聊只反映部分人的情绪", "No, they reflect some participants’ sentiment"), opt('D', "一定处于中段", "Always the middle")], 'C', {A: ["再看题设。「肯定是起点」不符合条件。要区分情绪、可验证数据与预先设定的条件。", "Recheck “Definitely the start”. Separate sentiment, verifiable data and predefined conditions."], B: ["再看题设。「肯定已见顶」不符合条件。要区分情绪、可验证数据与预先设定的条件。", "Recheck “Definitely the top”. Separate sentiment, verifiable data and predefined conditions."], C: ["要区分情绪、可验证数据与预先设定的条件。", "Separate sentiment, verifiable data and predefined conditions."], D: ["再看题设。「一定处于中段」不符合条件。要区分情绪、可验证数据与预先设定的条件。", "Recheck “Always the middle”. Separate sentiment, verifiable data and predefined conditions."]})
+
+
+
+
+
+
+
+
+
+
         ],
         study: { kind: 'levels', closes: [100, 105, 112, 120], levels: [{ price: 120, label: '120' }], caption: bi('已发生：100 → 105 → 112 → 120。后面分支未展示。', 'Already printed: 100 → 105 → 112 → 120. Later branches are not shown.'), start: 4 }
       }),
@@ -141,7 +141,7 @@
         explain: bi('每笔记成四格：按计划赚、按计划亏、违规赚、违规亏。\n赚钱只说明结果，不说明这次守没守规矩。\n教学模拟的十笔里，赢 5 笔亏 5 笔，有 4 笔没按计划。\n这 50% 不是以后的胜率。\n违规却赚了，先标成没守规矩。', 'Put each trade in one of four cells: followed the plan and made money, followed the plan and lost, broke the rule and made money, broke the rule and lost.\nMaking money only describes the outcome, and it does not say whether this trade kept the rule.\nIn the ten-trade teaching set, 5 wins and 5 losses, and 4 did not follow the plan.\nThat 50% is not the future win rate.\nA win that broke the rule is marked as a broken rule first.'),
         topic: {
           title: bi('复盘时，先标没守规矩，再看有没有可学的', 'In a review, mark the broken rule first, then see if anything is worth learning'),
-          body: bi('违规却赚钱，先标成没守规矩。\n只因为赚了就放过，后面常常再犯一次。\n恐慌把仓位砸在一段急跌的低点附近，价格常常先反弹一截。\n怕错过追在一段急涨的高点，价格常常先回一截。\n按计划做了但亏了，做法可以是对的，不要为了翻本改做法。\n恐慌的低点也可以继续跌，追高的位置也可以再涨。\n十笔样本只能看你自己的毛病，不能写成以后也会五五开。', 'A win that broke the rule is marked as a broken rule first.\nLetting it pass only because it made money often leads to doing it again.\nPanic selling near the low of a fast drop is often followed by a bounce first.\nChasing the high of a fast rise from fear of missing out is often followed by a pullback first.\nA loss that followed the plan can still be the right way to do it, so do not change the way to win the money back.\nThe panic low can also keep falling, and the chase high can also keep rising.\nTen trades can only show your own weaknesses, and they cannot be written as a future that also splits half and half.')
+          body: bi("先看当时是否满足预先写下的条件，再单独记录结果。未经计划的冲动操作即使赚钱，仍要标为偏离计划。严格按计划也可能亏损。\n不要用之后才知道的高点或低点评价当时的决定。十笔记录可以用来查找偏差，不能确定下一笔的结果。", "Check the prewritten conditions using information available at the time. Record the outcome separately. An unplanned gain still departs from the plan, and a planned trade can lose. Avoid hindsight about highs or lows. Ten records cannot predict the next outcome.")
         },
         example: bi('教学模拟：十笔合计赚 50，胜率 50%，其中 4 笔没按计划。\n没按计划却赚钱的那几笔，先标成没守规矩。\n标完再看这笔，而不是因为赚了就放过。', 'Teaching simulation: ten trades made 50 in total, the win rate is 50%, and 4 did not follow the plan.\nThe ones that made money without following the plan are marked as a broken rule first.\nAfter the mark, look at this trade again, instead of letting it pass because it made money.'),
         pitfalls: [
@@ -162,17 +162,17 @@
           miss: bi('违规却赚了，先标成没守规矩。', 'A win that broke the rule is marked as a broken rule first.')
         },
         quizzes: [
-          quiz('一段急跌里，恐慌把仓位砸在低点附近，后面更常见的是？', 'In a fast drop, panic sells the position near the low, what is more common next?', [
-            opt('A', '砸在低点通常还会再跌一截', 'A sale at the low usually drops another notch'),
-            opt('B', '这算按计划，因为躲开了更低', 'This counts as following the plan, because it avoided a lower price'),
-            opt('C', '低点附近的卖出通常是这一轮的底', 'A sale near the low is usually the bottom of this cycle'),
-            opt('D', '常常先反弹一截，也可以继续跌', 'It often bounces a notch first, and it can also keep falling')
-          ], 'D', {
-            A: ['砸在低点附近，后面常常先反弹，不是通常再跌一截。', 'A sale near the low is often followed by a bounce first, not usually another drop.'],
-            B: ['恐慌卖出不是按计划。', 'Panic selling is not following the plan.'],
-            C: ['先反弹不是这一轮的底已经确认。', 'A bounce first is not a confirmed bottom for this cycle.'],
-            D: ['恐慌砸在急跌低点附近，后面常常先反弹一截，低点也可以继续跌。', 'Panic selling near the low of a fast drop is often followed by a bounce first, and the low can also keep falling.']
-          }),
+          quiz("计划要求等收盘确认。小安盘中因恐慌提前退出，后来价格继续下跌。复盘时怎么记？", "The plan required a closing confirmation. An exited early in panic. Price then fell further. How should execution be logged?", [opt('A', "按计划盈利", "Planned profit"), opt('B', "下跌证明守了规则", "The drop proves compliance"), opt('C', "无法记录执行情况", "Impossible to classify"), opt('D', "提前退出，偏离计划", "Early exit outside the plan")], 'D', {A: ["再看题设。「按计划盈利」不符合条件。后续价格不能改变当时提前退出的事实。执行与盈亏要分开记。", "Recheck “Planned profit”. Later prices cannot change an early exit. Log process and outcome separately."], B: ["再看题设。「下跌证明守了规则」不符合条件。后续价格不能改变当时提前退出的事实。执行与盈亏要分开记。", "Recheck “The drop proves compliance”. Later prices cannot change an early exit. Log process and outcome separately."], C: ["再看题设。「无法记录执行情况」不符合条件。后续价格不能改变当时提前退出的事实。执行与盈亏要分开记。", "Recheck “Impossible to classify”. Later prices cannot change an early exit. Log process and outcome separately."], D: ["后续价格不能改变当时提前退出的事实。执行与盈亏要分开记。", "Later prices cannot change an early exit. Log process and outcome separately."]}),
+
+
+
+
+
+
+
+
+
+
           quiz('按计划做了但亏了，该怎么看？', 'You followed the plan and lost, how should you read it?', [
             opt('A', '亏了就说明计划该改', 'A loss means the plan should be changed'),
             opt('B', '做法可以是对的，不要为了翻本改做法', 'The way can still be right, so do not change it to win the money back'),

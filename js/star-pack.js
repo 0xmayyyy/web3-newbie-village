@@ -48,7 +48,7 @@
       quizzes: [
         question(concept[0], [concept[1], concept[4]],
           [concept[2], row.conceptHints[0]], [concept[3], row.conceptHints[1]], (seed + 1) % 3),
-        question(bi('要核实第 1 题的情况，优先查什么？', 'Which source would help verify the facts in question 1?'),
+        question(row.sourceQuestion || bi('要核实第 1 题的情况，优先查什么？', 'Which source would help verify the facts in question 1?'),
           [row.source, row.sourceWhy],
           row.sourceChecks[0], row.sourceChecks[1], (seed * 2 + 1) % 3),
         question(bi('只看第 1 题的记录，哪句话还没有证据支持？', 'Which claim is unsupported by the facts in question 1?'),

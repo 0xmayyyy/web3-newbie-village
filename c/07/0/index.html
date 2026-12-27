@@ -7,7 +7,7 @@
 <!-- w3nv-course-entry -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>12-01｜杠杆和合约 - Web3 新手村</title>
-<meta name="description" content="杠杆把赚和亏一起放大，新手先别碰。 杠杆交易通过借款或保证金机制扩大风险敞口。 收益和亏损都会放大，还有借贷成本与强平风险。 合约交易是交易衍生品敞口，不一定持有对应现货资产。 永续合约没有传统的固定到期日，常用资金费率等机制帮助其价格接近参考价格。 换你判断 相同名义仓位从 1 倍改成 10…" data-desc-zh="杠杆把赚和亏一起放大，新手先别碰。 杠杆交易通过借款或保证金机制扩大风险敞口。 收益和亏损都会放大，还有借贷成本与强平风险。 合约交易是交易衍生品敞口，不一定持有对应现货资产。 永续合约没有传统的固定到期日，常用资金费率等机制帮助其价格接近参考价格。 换你判断 相同名义仓位从 1 倍改成 10…" data-desc-en="Leverage magnifies both gains and losses, so beginners should leave it alone at first. Leveraged trading widens the risk through borrowing or margin. Both…">
+<meta name="description" content="同样的本金开更大的仓位，盈亏都会放大。仓位不变时，调整杠杆改变的是所需保证金和按它计算的收益率。 杠杆交易通过借款或保证金机制扩大风险敞口。 例如，名义价值同为 1,000 USDT 的线性多单，价格跌 1%，忽略费用与强平，1 倍和 10 倍都亏 10 USDT。初始保证金分别为 1,000 和 100…" data-desc-zh="同样的本金开更大的仓位，盈亏都会放大。仓位不变时，调整杠杆改变的是所需保证金和按它计算的收益率。 杠杆交易通过借款或保证金机制扩大风险敞口。 例如，名义价值同为 1,000 USDT 的线性多单，价格跌 1%，忽略费用与强平，1 倍和 10 倍都亏 10 USDT。初始保证金分别为 1,000 和 100…" data-desc-en="Taking a larger position with the same capital magnifies gains and losses. At fixed exposure, leverage changes initial margin and the return on it. Leveraged…">
 <meta name="theme-color" content="#fff8ef">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -41,11 +41,11 @@
 <link rel="stylesheet" href="css/reading.css?v=20261215090002">
 <link rel="stylesheet" href="css/night.css?v=20261220020000">
 <link rel="stylesheet" href="css/course-theme.css?v=2026122004">
-<link rel="stylesheet" href="css/academy.css?v=2026122704">
+<link rel="stylesheet" href="css/academy.css?v=2026122706">
 <meta property="og:image" content="https://0xmay.space/assets/hero/hero-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="12-01｜杠杆和合约 - Web3 新手村">
-<meta property="og:description" content="杠杆把赚和亏一起放大，新手先别碰。 杠杆交易通过借款或保证金机制扩大风险敞口。 收益和亏损都会放大，还有借贷成本与强平风险。 合约交易是交易衍生品敞口，不一定持有对应现货资产。 永续合约没有传统的固定到期日，常用资金费率等机制帮助其价格接近参考价格。 换你判断 相同名义仓位从 1 倍改成 10…">
+<meta property="og:description" content="同样的本金开更大的仓位，盈亏都会放大。仓位不变时，调整杠杆改变的是所需保证金和按它计算的收益率。 杠杆交易通过借款或保证金机制扩大风险敞口。 例如，名义价值同为 1,000 USDT 的线性多单，价格跌 1%，忽略费用与强平，1 倍和 10 倍都亏 10 USDT。初始保证金分别为 1,000 和 100…">
 <meta property="og:url" content="https://0xmay.space/c/07/0/">
 </head>
 <body>
@@ -85,40 +85,40 @@
 <footer class="footer" id="footer"></footer>
 <noscript><p style="padding:1rem">本站需要启用 JavaScript 才能显示目录与章节内容。 This site needs JavaScript to show the contents and chapters.</p></noscript>
 <script src="js/config.js?v=20261107660000"></script>
-<script src="js/data.js?v=20261215150100"></script>
-<script type="application/x-lazy" data-group="en" data-src="js/data-en.js?v=20261215150100"></script>
-<script src="js/i18n.js?v=2026122701"></script>
+<script src="js/data.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="en" data-src="js/data-en.js?v=2026122706"></script>
+<script src="js/i18n.js?v=2026122706"></script>
 <script src="js/punycode.js?v=2026122701"></script>
-<script src="js/teach.js?v=2026122701"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/data-advanced.js?v=2026122704"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-math.js?v=20261110900000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-study.js?v=20261215010000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-pack.js?v=20261215150100"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch02.js?v=20261215010000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch03.js?v=20261215010000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch04.js?v=20261215060101"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch05.js?v=20261215060101"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch06.js?v=20261215060101"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch07.js?v=20261215060101"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-ch08.js?v=20261124750000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-chapters-bind.js?v=20261215150100"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-a2-data.js?v=20261110310000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-a3-data.js?v=20261110340000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-a4-data.js?v=20261110350000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-a5-data.js?v=20261110360000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/star-a6-data.js?v=20261110370000"></script>
+<script src="js/teach.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/data-advanced.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-math.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-study.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-pack.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch02.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch03.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch04.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch05.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch06.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch07.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-ch08.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-chapters-bind.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-a2-data.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-a3-data.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-a4-data.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-a5-data.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/star-a6-data.js?v=2026122706"></script>
 <script type="application/x-lazy" data-group="star" data-src="js/event-time.js?v=20261215053100"></script>
 <script src="js/course-order.js?v=20261215135000"></script>
-<script type="application/x-lazy" data-group="star" data-src="js/advanced.js?v=2026122704"></script>
-<script type="application/x-lazy" data-group="lab" data-src="js/lab.js?v=2026122702"></script>
+<script type="application/x-lazy" data-group="star" data-src="js/advanced.js?v=2026122706"></script>
+<script type="application/x-lazy" data-group="lab" data-src="js/lab.js?v=2026122706"></script>
 <script type="application/x-lazy" data-group="lab" data-src="js/lab-draw-math.js?v=20261110580000"></script>
 <script type="application/x-lazy" data-group="lab" data-src="js/lab-draw.js?v=2026122702"></script>
 <script src="js/lesson-art.js?v=20261215090002"></script>
 <script src="js/lesson-blocks.js?v=2026122704"></script>
-<script src="js/practice.js?v=20261215051000"></script>
-<script src="js/lesson-index.js?v=2026122701"></script>
+<script src="js/practice.js?v=2026122706"></script>
+<script src="js/lesson-index.js?v=2026122706"></script>
 <script src="js/academy.js?v=2026122701"></script>
-<script src="js/app.js?v=2026122704"></script>
+<script src="js/app.js?v=2026122706"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "12f50d684faf4e4287f9cb7f1a503e34"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
