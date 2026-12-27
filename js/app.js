@@ -1354,6 +1354,31 @@
       '<span class="listen-live" id="listen-live" hidden><button type="button" class="listen-pill listen-stop" id="listen-stop">' + esc(t('reader.listen.stop')) + '</button>' +
       '<label class="listen-speed"><span>' + esc(t('reader.listen.speed')) + '</span><select id="listen-rate" aria-label="' + esc(t('reader.listen.speed')) + '">' + options + '</select></label></span></div>';
   }
+  // Standalone converter shares the tool index but keeps its original public URL.
+  function renderToolsFrame(c, pos, article) {
+    var pages = c.sections.map(function (section, i) {
+      return {title: section.title, href: '#/c/14/' + i};
+    }).concat({title: t('nav.puny'), href: '#/punycode'});
+    var links = pages.map(function (page, i) {
+      return '<li><a class="toc-btn' + (i === pos ? ' active' : '') + '" href="' + page.href + '"' +
+        (i === pos ? ' aria-current="page"' : '') + '><span class="idx">' + String(i + 1).padStart(2, '0') +
+        '</span><span>' + esc(page.title) + '</span></a></li>';
+    }).join('');
+    main.innerHTML = '<div class="course-reader star-page tools-reader">' + lessonCrumb(null, null, c) +
+      '<div class="tools-shell"><button type="button" class="tools-toc-open" id="tools-toc-open" aria-expanded="false" aria-controls="tools-toc">' +
+      esc(Academy.say('全部工具分类','All tool categories')) + ' ▾　' + (pos + 1) + ' / ' + pages.length +
+      '</button><div class="tools-scrim" id="tools-scrim" hidden></div><aside class="tools-toc" id="tools-toc"><p class="tools-toc-label">' +
+      esc(c.title) + '</p><ol>' + links + '</ol></aside><div class="tools-main">' + article + '</div></div></div>';
+    var tocBtn = $('#tools-toc-open'), toc = $('#tools-toc'), scrim = $('#tools-scrim');
+    function setToolsToc(on) {
+      if (toc) toc.classList.toggle('is-open', on);
+      if (scrim) scrim.hidden = !on;
+      if (tocBtn) tocBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    if (tocBtn) tocBtn.addEventListener('click', function () { setToolsToc(!toc.classList.contains('is-open')); });
+    if (scrim) scrim.addEventListener('click', function () { setToolsToc(false); });
+    toc.addEventListener('click', function (e) { if (e.target.closest('a')) setToolsToc(false); });
+  }
   function renderChapter(id, sec, keep) {
     stopLessonSpeech();
     var c = chap(id); if (!c) return renderHome();
@@ -1361,6 +1386,7 @@
     var planetIndex = slot.planet;
     var planet = planetIndex >= 0 ? PLANETS[planetIndex] : null;
     var visible = visibleSections(slot);
+    var pageCount = visible.length + (id === '14' ? 1 : 0);
     var pos = 0;
     if (sec != null) {
       var foundSec = false;
@@ -1424,23 +1450,15 @@
       });
     } else {
       var article =
-        '<article class="reading"><div class="meta"><span>LESSON ' + ('0' + (pos + 1)).slice(-2) + '</span><span>' + (pos + 1) + ' / ' + visible.length + '</span></div>' +
+        '<article class="reading"><div class="meta"><span>LESSON ' + ('0' + (pos + 1)).slice(-2) + '</span><span>' + (pos + 1) + ' / ' + pageCount + '</span></div>' +
         listenBarHtml() +
         '<h2>' + esc(cur.s.title) + '</h2>' + (highlight && !(id === '16' && cur.i >= 9) ? '<div class="summary">' + esc(highlight) + '</div>' : '') +
         '<div class="prose" id="reader-prose"' + (c.id === '01' || c.id === '02' || c.id === '13' ? ' data-keep-sentences="1"' : '') + '>' + cur.s.html + '</div>' +
         '<div class="reading-footer"><button type="button" class="navbtn" id="reader-prev"' + (pos === 0 && slotIndex <= 0 ? ' disabled' : '') + '>' + esc(t('reader.prev')) + '</button>' +
         '<button type="button" class="done-link" id="done-btn" aria-pressed="' + isDone(c.id) + '">' + esc(isDone(c.id) ? t('ch.done') : t('ch.done.set')) + '</button>' +
-        '<button type="button" class="navbtn primary" id="reader-next"' + (pos === visible.length - 1 && slotIndex === slots.length - 1 ? ' disabled' : '') + '>' + esc(t('reader.next')) + '</button></div></article>';
-      var toolsNav = '';
-      if (id === '14') {
-        toolsNav = '<div class="tools-shell"><button type="button" class="tools-toc-open" id="tools-toc-open" aria-expanded="false" aria-controls="tools-toc">' + esc(Academy.say('全部工具分类','All tool categories')) + ' ▾　' + (pos+1) + ' / ' + visible.length + '</button><div class="tools-scrim" id="tools-scrim" hidden></div><aside class="tools-toc" id="tools-toc"><p class="tools-toc-label">' + esc(c.title) + '</p><ol>' + visible.map(function (item, n) {
-          return '<li><button type="button" class="toc-btn' + (item.i === cur.i ? ' active' : '') + '" data-sec="' + item.i + '"><span class="idx">' + ('0' + (n + 1)).slice(-2) + '</span><span>' + esc(item.s.title) + '</span></button></li>';
-        }).join('') + '</ol></aside><div class="tools-main">' +
-          '<a class="puny-tool" href="#/punycode"><strong>' + esc(t('nav.puny')) + '</strong><span>' +
-          esc(Academy.say('查看域名的 Unicode 和 Punycode 写法，检查易混字符。','Compare Unicode and Punycode domains and check for lookalike characters.')) +
-          '</span><b aria-hidden="true">→</b></a>' + article + '</div></div>';
-      }
-      main.innerHTML = '<div class="course-reader star-page' + (id === '14' ? ' tools-reader' : '') + '">' + lessonCrumb(planet, slot, c) + (toolsNav || article) + '</div>';
+        '<button type="button" class="navbtn primary" id="reader-next"' + (pos === pageCount - 1 && slotIndex === slots.length - 1 ? ' disabled' : '') + '>' + esc(t('reader.next')) + '</button></div></article>';
+      if (id === '14') renderToolsFrame(c, pos, article);
+      else main.innerHTML = '<div class="course-reader star-page">' + lessonCrumb(planet, slot, c) + article + '</div>';
     }
     var prose = $('#reader-prose');
     if (!blockLesson && highlight && prose) {
@@ -1476,16 +1494,6 @@
         goHash(id, si);
       });
     });
-    if (id === '14') {
-      var tocBtn = $('#tools-toc-open'), toc = $('#tools-toc'), scrim = $('#tools-scrim');
-      function setToolsToc(on) {
-        if (toc) toc.classList.toggle('is-open', on);
-        if (scrim) scrim.hidden = !on;
-        if (tocBtn) tocBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
-      }
-      if (tocBtn) tocBtn.addEventListener('click', function () { setToolsToc(!toc.classList.contains('is-open')); });
-      if (scrim) scrim.addEventListener('click', function () { setToolsToc(false); });
-    }
     var select = $('#section-select');
     if (select) {
       Array.prototype.forEach.call(select.options, function (opt) {
@@ -1498,6 +1506,7 @@
     }
     function step(dir) {
       var nextPos = pos + dir;
+      if (id === '14' && nextPos === visible.length) { location.hash = '#/punycode'; return; }
       if (nextPos >= 0 && nextPos < visible.length) { goHash(id, visible[nextPos].i); return; }
       var at = slotIndex + dir;
       if (at < 0 || at >= slots.length) return;
@@ -2116,7 +2125,8 @@
   }
   function renderPuny() {
     document.title = t('puny.title');
-    main.innerHTML = '<div class="puny-page"><nav class="crumbs" aria-label="' + esc(t('crumb.where')) + '"><a href="#/">' + esc(t('crumb.home')) + '</a> › <span>' + esc(t('puny.crumb')) + '</span></nav>' +
+    var tools = chap('14');
+    var article = '<div class="puny-page">' +
       '<h1>' + esc(t('puny.h')) + '</h1>' +
       '<p class="lead">' + esc(t('puny.lead')) + '</p>' +
       '<div class="widget puny">' +
@@ -2140,6 +2150,7 @@
       '<p class="puny-tip">' + esc(t('puny.tip')) + '</p>' +
       '<span id="puny-raw" hidden></span>' +
       '<p class="copied" id="puny-copied" role="status" aria-live="polite"></p></div>' + punyChart() + '</div>';
+    renderToolsFrame(tools, tools.sections.length, article);
     var input = $('#puny-in'), dir = $('#puny-dir'), warn = $('#puny-warn'), userNote = $('#puny-user'), out = $('#puny-out');
     var rawEl = $('#puny-raw'), uniEl = $('#puny-uni'), noteEl = $('#puny-odd-note'), hostEl = $('#puny-host'), urlEl = $('#puny-url'), urlRow = $('#puny-url-row'), copied = $('#puny-copied');
     var exLatin = $('#puny-ex-latin'), exCyr = $('#puny-ex-cyr');
@@ -2351,7 +2362,7 @@
     document.body.classList.toggle('is-star', !!star);
     document.body.classList.toggle('is-lab', lab);
     if (!lab && window.Lab && Lab.mounted) Lab.unmount();
-    document.body.classList.toggle('is-reader', !!m || !!planetRoute);
+    document.body.classList.toggle('is-reader', !!m || !!planetRoute || py);
     if (window.TEACH) TEACH.syncStarfield(!!m || !!star || !!planetRoute);
     if (py) { renderPuny(); if (!keep) window.scrollTo(0, 0); }
     else if (lab) {

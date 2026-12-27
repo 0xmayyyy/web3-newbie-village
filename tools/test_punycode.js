@@ -182,7 +182,12 @@ check('源码不把输入送走，也不 innerHTML 用户内容', function () {
   eq(/\.outerHTML|document\.write|eval\s*\(/.test(body), false);
   eq(/fetch\s*\(|XMLHttpRequest|sendBeacon/.test(body), false);
   eq(body.indexOf('textContent') > 0, true);
-  eq((body.match(/innerHTML/g) || []).length, 1);
+  // Only the shared static tools frame writes markup. Conversion results stay text-only.
+  var frame = app.slice(app.indexOf('function renderToolsFrame'), app.indexOf('function renderChapter('));
+  eq((frame.match(/innerHTML/g) || []).length, 1);
+  eq(/fetch\s*\(|XMLHttpRequest|sendBeacon|\.value\b/.test(frame), false);
+  eq((body.match(/renderToolsFrame\(/g) || []).length, 1);
+  eq((body.match(/innerHTML/g) || []).length, 0);
 });
 
 console.log(failed ? '\n' + failed + ' failed' : '\nall passed');
