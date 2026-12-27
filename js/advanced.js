@@ -141,29 +141,29 @@
       var yC = yOf(candle.c, candle);
       var bodyY = Math.min(yO, yC);
       var bodyH = Math.max(2, Math.abs(yC - yO));
-      var color = r.up ? '#1f8a4d' : '#d4534e';
+      var color = r.up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
       var svgBits = '';
       if (mode === 'path') {
         var path = PATHS[pathKey];
         var pts = path.map(function (price, i) {
           return (36 + i * 52) + ',' + yOf(price, candle);
         }).join(' ');
-        svgBits += '<polyline points="' + pts + '" fill="none" stroke="#e6c79e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>';
+        svgBits += '<polyline points="' + pts + '" fill="none" stroke="var(--chart-gold,#e6c79e)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>';
         path.forEach(function (price, i) {
           var x = 36 + i * 52;
           var y = yOf(price, candle);
-          svgBits += '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="#f5efff"></circle>';
-          svgBits += '<text x="' + x + '" y="' + (y - 12) + '" text-anchor="middle" fill="#d4bc9e" font-size="11">' + price + '</text>';
+          svgBits += '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="var(--copy,#f5efff)"></circle>';
+          svgBits += '<text x="' + x + '" y="' + (y - 12) + '" text-anchor="middle" fill="var(--secondary,#d4bc9e)" font-size="11">' + price + '</text>';
         });
       }
       var cx = mode === 'path' ? 268 : 168;
       svgBits += '<line x1="' + cx + '" y1="' + yH + '" x2="' + cx + '" y2="' + yL + '" stroke="' + color + '" stroke-width="2"></line>';
-      svgBits += '<rect data-part="body" x="' + (cx - 18) + '" y="' + bodyY + '" width="36" height="' + bodyH + '" rx="2" fill="' + color + '"' + (selected === 'body' ? ' stroke="#e6c79e" stroke-width="3"' : '') + '></rect>';
+      svgBits += '<rect data-part="body" x="' + (cx - 18) + '" y="' + bodyY + '" width="36" height="' + bodyH + '" rx="2" fill="' + color + '"' + (selected === 'body' ? ' stroke="var(--chart-gold,#e6c79e)" stroke-width="3"' : '') + '></rect>';
       if (mode !== 'path') {
-        svgBits += '<text x="' + (cx + 28) + '" y="' + (yH + 4) + '" fill="#f5efff" font-size="12">' + t('star.chart.h') + ' ' + candle.h + '</text>';
-        svgBits += '<text x="' + (cx + 28) + '" y="' + (yL + 4) + '" fill="#f5efff" font-size="12">' + t('star.chart.l') + ' ' + candle.l + '</text>';
-        svgBits += '<text x="16" y="' + (yO + 4) + '" fill="#e6c79e" font-size="12">' + t('star.chart.o') + ' ' + candle.o + '</text>';
-        svgBits += '<text x="16" y="' + (yC + 4) + '" fill="#e6c79e" font-size="12">' + t('star.chart.c') + ' ' + candle.c + '</text>';
+        svgBits += '<text x="' + (cx + 28) + '" y="' + (yH + 4) + '" fill="var(--copy,#f5efff)" font-size="12">' + t('star.chart.h') + ' ' + candle.h + '</text>';
+        svgBits += '<text x="' + (cx + 28) + '" y="' + (yL + 4) + '" fill="var(--copy,#f5efff)" font-size="12">' + t('star.chart.l') + ' ' + candle.l + '</text>';
+        svgBits += '<text x="16" y="' + (yO + 4) + '" fill="var(--chart-gold,#e6c79e)" font-size="12">' + t('star.chart.o') + ' ' + candle.o + '</text>';
+        svgBits += '<text x="16" y="' + (yC + 4) + '" fill="var(--chart-gold,#e6c79e)" font-size="12">' + t('star.chart.c') + ' ' + candle.c + '</text>';
       }
       svg.innerHTML = svgBits;
       setNote(live, partText(candle) + (mode === 'path' && selected === 'all' ? ' ' + t('star.chart.order') : ''));
@@ -340,12 +340,12 @@
       for (var g = 0; g < 4; g++) {
         var price = minP + (maxP - minP) * (g / 3);
         var gy = yPrice(price);
-        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (padL + plot) + '" y2="' + gy + '" stroke="rgba(230,199,158,.2)"></line>');
-        bits.push('<text x="' + (padL + plot + 6) + '" y="' + (gy + 4) + '" fill="#d4bc9e" font-size="11">' + px(price) + '</text>');
+        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (padL + plot) + '" y2="' + gy + '" stroke="var(--edge)"></line>');
+        bits.push('<text x="' + (padL + plot + 6) + '" y="' + (gy + 4) + '" fill="var(--secondary,#d4bc9e)" font-size="11">' + px(price) + '</text>');
       }
       function candle(bar, i, x, wide, badge) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
         var xc = x + wide / 2;
         var yH = yPrice(bar.h);
         var yL = yPrice(bar.l);
@@ -360,13 +360,13 @@
         bits.push('<g data-i="' + i + '" tabindex="' + tab + '" role="button" aria-label="' + label + '">');
         bits.push('<rect x="' + x + '" y="' + padT + '" width="' + wide + '" height="' + priceH + '" fill="transparent"></rect>');
         bits.push('<line x1="' + xc + '" y1="' + yH + '" x2="' + xc + '" y2="' + yL + '" stroke="' + color + '" stroke-width="' + (on ? 2.4 : 1.4) + '"></line>');
-        bits.push('<rect x="' + (xc - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + bh + '" fill="' + color + '"' + (on ? ' stroke="#e6c79e" stroke-width="2"' : '') + '></rect>');
-        if (badge) bits.push('<text x="' + xc + '" y="' + Math.max(12, yH - 4) + '" text-anchor="middle" fill="#e6c79e" font-size="11">' + badge + '</text>');
+        bits.push('<rect x="' + (xc - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + bh + '" fill="' + color + '"' + (on ? ' stroke="var(--chart-gold,#e6c79e)" stroke-width="2"' : '') + '></rect>');
+        if (badge) bits.push('<text x="' + xc + '" y="' + Math.max(12, yH - 4) + '" text-anchor="middle" fill="var(--chart-gold,#e6c79e)" font-size="11">' + badge + '</text>');
         if (!opts.child && volH && i !== 'r') {
           bits.push('<rect x="' + (xc - bw / 2) + '" y="' + yVol(bar.v) + '" width="' + bw + '" height="' + (volTop + volH - yVol(bar.v)) + '" fill="' + color + '" opacity="0.85"></rect>');
         }
         var labelEvery = bars.length > 40 ? 24 : (bars.length > 14 ? 2 : 1);
-        if (i % labelEvery === 0) bits.push('<text x="' + xc + '" y="' + (svgH - 4) + '" text-anchor="middle" fill="#b7aac8" font-size="10">' + clock(bar.start) + '</text>');
+        if (i % labelEvery === 0) bits.push('<text x="' + xc + '" y="' + (svgH - 4) + '" text-anchor="middle" fill="var(--secondary,#b7aac8)" font-size="10">' + clock(bar.start) + '</text>');
         bits.push('</g>');
       }
       bars.forEach(function (bar, i) {
@@ -386,7 +386,7 @@
         bits.push('</g>');
       }
       if (!opts.child && volH) {
-        bits.push('<text x="' + padL + '" y="' + (volTop + 12) + '" fill="#b7aac8" font-size="10">' + t('star.a2.vol') + '</text>');
+        bits.push('<text x="' + padL + '" y="' + (volTop + 12) + '" fill="var(--secondary,#b7aac8)" font-size="10">' + t('star.a2.vol') + '</text>');
       }
       var widthAttr = svgW < hostW - 1 ? '100%' : svgW + 'px';
       return '<svg class="a2-svg" viewBox="0 0 ' + svgW + ' ' + svgH + '" style="width:' + widthAttr + '" role="img">' + bits.join('') + '</svg>';
@@ -589,15 +589,15 @@
       for (var g = 0; g < 4; g++) {
         var price = minP + (maxP - minP) * (g / 3);
         var gy = yPrice(price);
-        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (padL + plot) + '" y2="' + gy + '" stroke="rgba(230,199,158,.2)"></line>');
-        bits.push('<text x="' + (padL + plot + 4) + '" y="' + (gy + 4) + '" fill="#d4bc9e" font-size="11">' + px(price) + '</text>');
+        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (padL + plot) + '" y2="' + gy + '" stroke="var(--edge)"></line>');
+        bits.push('<text x="' + (padL + plot + 4) + '" y="' + (gy + 4) + '" fill="var(--secondary,#d4bc9e)" font-size="11">' + px(price) + '</text>');
       }
       var byIndex = {};
       pivots.forEach(function (point) { byIndex[point.i] = point; });
       dashes.forEach(function (point) { if (!byIndex[point.i]) byIndex[point.i] = point; });
       bars.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(3, slot * 0.62);
@@ -609,19 +609,19 @@
         bits.push('<g data-i="' + i + '" tabindex="-1" role="button" aria-label="' + when(bar.start) + '">');
         bits.push('<rect x="' + x + '" y="' + padT + '" width="' + slot + '" height="' + priceH + '" fill="transparent"></rect>');
         bits.push('<line x1="' + xc + '" y1="' + yH + '" x2="' + xc + '" y2="' + yL + '" stroke="' + color + '" stroke-width="' + (on ? 2.2 : 1.3) + '"></line>');
-        bits.push('<rect x="' + (xc - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + bh + '" fill="' + color + '"' + (on ? ' stroke="#e6c79e" stroke-width="2"' : '') + '></rect>');
+        bits.push('<rect x="' + (xc - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + bh + '" fill="' + color + '"' + (on ? ' stroke="var(--chart-gold,#e6c79e)" stroke-width="2"' : '') + '></rect>');
         var yv = volTop + volH - (bar.v / maxV) * (volH - 4);
         bits.push('<rect x="' + (xc - bw / 2) + '" y="' + yv + '" width="' + bw + '" height="' + (volTop + volH - yv) + '" fill="' + color + '" opacity="0.85"></rect>');
-        if (i % 4 === 0) bits.push('<text x="' + xc + '" y="' + (svgH - 4) + '" text-anchor="middle" fill="#b7aac8" font-size="10">' + when(bar.start) + '</text>');
+        if (i % 4 === 0) bits.push('<text x="' + xc + '" y="' + (svgH - 4) + '" text-anchor="middle" fill="var(--secondary,#b7aac8)" font-size="10">' + when(bar.start) + '</text>');
         var mark = byIndex[i];
         if (mark) {
           var yy = mark.k === 'H' ? yH - 8 : yL + 12;
           var label = mark.dash ? t('star.a3.dash') : window.STAR_A3.tag(pivots, mark);
-          bits.push('<text x="' + xc + '" y="' + yy + '" text-anchor="middle" fill="#e6c79e" font-size="11"' + (mark.dash ? ' stroke="#e6c79e" stroke-width="0.4" stroke-dasharray="2 2"' : '') + '>' + label + '</text>');
+          bits.push('<text x="' + xc + '" y="' + yy + '" text-anchor="middle" fill="var(--chart-gold,#e6c79e)" font-size="11"' + (mark.dash ? ' stroke="var(--chart-gold,#e6c79e)" stroke-width="0.4" stroke-dasharray="2 2"' : '') + '>' + label + '</text>');
         }
         bits.push('</g>');
       });
-      bits.push('<text x="' + padL + '" y="' + (volTop + 11) + '" fill="#b7aac8" font-size="10">' + t('star.a2.vol') + '</text>');
+      bits.push('<text x="' + padL + '" y="' + (volTop + 11) + '" fill="var(--secondary,#b7aac8)" font-size="10">' + t('star.a2.vol') + '</text>');
       var widthAttr = svgW < hostW - 1 ? '100%' : svgW + 'px';
       scroll.innerHTML = '<svg class="a2-svg" viewBox="0 0 ' + svgW + ' ' + svgH + '" style="width:' + widthAttr + '" role="img">' + bits.join('') + '</svg>';
       var bar = bars[focus] || bars[bars.length - 1];
@@ -803,8 +803,8 @@
       for (var g = 0; g < 4; g++) {
         var price = minP + (maxP - minP) * (g / 3);
         var gy = yPrice(price);
-        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (padL + plot) + '" y2="' + gy + '" stroke="rgba(230,199,158,.2)"></line>');
-        bits.push('<text x="' + (padL + plot + 4) + '" y="' + (gy + 4) + '" fill="#d4bc9e" font-size="11">' + px(price) + '</text>');
+        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (padL + plot) + '" y2="' + gy + '" stroke="var(--edge)"></line>');
+        bits.push('<text x="' + (padL + plot + 4) + '" y="' + (gy + 4) + '" fill="var(--secondary,#d4bc9e)" font-size="11">' + px(price) + '</text>');
       }
       function band(ref, cls) {
         var y1 = yPrice(ref.hi);
@@ -819,7 +819,7 @@
       band(mine, 'a4-user');
       bars.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(4, slot * 0.58);
@@ -829,7 +829,7 @@
         bits.push('<rect x="' + x + '" y="' + padT + '" width="' + slot + '" height="' + priceH + '" fill="transparent"></rect>');
         bits.push('<line x1="' + xc + '" y1="' + yPrice(bar.h) + '" x2="' + xc + '" y2="' + yPrice(bar.l) + '" stroke="' + color + '" stroke-width="1.4"></line>');
         bits.push('<rect x="' + (xc - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + bh + '" fill="' + color + '"></rect>');
-        bits.push('<text x="' + xc + '" y="' + (svgH - 4) + '" text-anchor="middle" fill="#b7aac8" font-size="10">' + (i + 1) + '</text>');
+        bits.push('<text x="' + xc + '" y="' + (svgH - 4) + '" text-anchor="middle" fill="var(--secondary,#b7aac8)" font-size="10">' + (i + 1) + '</text>');
         bits.push('</g>');
       });
       var topY = yPrice(Math.max(edgeA, edgeB));
@@ -1065,7 +1065,7 @@
       var marks = { 2: '①', 6: '②', 7: '③' };
       all.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(4, slot * 0.55);
@@ -1075,8 +1075,8 @@
         bits.push('<rect x="' + (xc - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + bh + '" fill="' + color + '"></rect>');
         if (marks[i]) bits.push('<text class="a4-mark" x="' + xc + '" y="' + (y(bar.h) - 6) + '" text-anchor="middle">' + marks[i] + '</text>');
       });
-      bits.push('<text x="' + (padL + plot + 4) + '" y="' + (y(102) + 4) + '" fill="#d4bc9e" font-size="11">102</text>');
-      bits.push('<text x="' + (padL + plot + 4) + '" y="' + (y(98) + 4) + '" fill="#d4bc9e" font-size="11">98</text>');
+      bits.push('<text x="' + (padL + plot + 4) + '" y="' + (y(102) + 4) + '" fill="var(--secondary,#d4bc9e)" font-size="11">102</text>');
+      bits.push('<text x="' + (padL + plot + 4) + '" y="' + (y(98) + 4) + '" fill="var(--secondary,#d4bc9e)" font-size="11">98</text>');
       host.innerHTML = '<svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-hidden="true">' + bits.join('') + '</svg>';
     }
     root.addEventListener('click', function (event) {
@@ -1225,15 +1225,15 @@
       var bits = [];
       [100, 105, 110, 111, 116].forEach(function (price) {
         var gy = yPrice(price);
-        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (padL + plot) + '" y2="' + gy + '" stroke="' + (price === 111 ? 'rgba(230,199,158,.7)' : 'rgba(230,199,158,.2)') + '"></line>');
-        bits.push('<text x="' + (padL + plot + 4) + '" y="' + (gy + 4) + '" fill="#d4bc9e" font-size="11">' + price + '</text>');
+        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (padL + plot) + '" y2="' + gy + '" stroke="' + (price === 111 ? 'rgba(230,199,158,.7)' : 'var(--edge)') + '"></line>');
+        bits.push('<text x="' + (padL + plot + 4) + '" y="' + (gy + 4) + '" fill="var(--secondary,#d4bc9e)" font-size="11">' + price + '</text>');
       });
       var yTop = yPrice(110);
       var yBot = yPrice(100);
-      bits.push('<rect x="' + padL + '" y="' + yTop + '" width="' + plot + '" height="' + (yBot - yTop) + '" fill="rgba(230,199,158,.16)"></rect>');
+      bits.push('<rect x="' + padL + '" y="' + yTop + '" width="' + plot + '" height="' + (yBot - yTop) + '" fill="var(--chart-gold)" fill-opacity=".14"></rect>');
       view.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(5, slot * 0.56);
@@ -1242,20 +1242,20 @@
         bits.push('<g data-i="' + i + '" role="button" tabindex="-1" aria-label="' + (i + 1) + '">');
         bits.push('<rect x="' + x + '" y="' + padT + '" width="' + slot + '" height="' + priceH + '" fill="transparent"></rect>');
         bits.push('<line x1="' + xc + '" y1="' + yPrice(bar.h) + '" x2="' + xc + '" y2="' + yPrice(bar.l) + '" stroke="' + color + '" stroke-width="1.4"></line>');
-        bits.push('<rect x="' + (xc - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + bh + '" fill="' + color + '"' + (focus === i ? ' stroke="#e6c79e" stroke-width="2"' : '') + '></rect>');
+        bits.push('<rect x="' + (xc - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + bh + '" fill="' + color + '"' + (focus === i ? ' stroke="var(--chart-gold,#e6c79e)" stroke-width="2"' : '') + '></rect>');
         var yv = volTop + volH - (bar.v / maxV) * (volH - 4);
         bits.push('<rect x="' + (xc - bw / 2) + '" y="' + yv + '" width="' + bw + '" height="' + (volTop + volH - yv) + '" fill="' + color + '" opacity="0.85"></rect>');
-        bits.push('<text x="' + xc + '" y="' + (svgH - 4) + '" text-anchor="middle" fill="#b7aac8" font-size="10">' + (i + 1) + '</text>');
+        bits.push('<text x="' + xc + '" y="' + (svgH - 4) + '" text-anchor="middle" fill="var(--secondary,#b7aac8)" font-size="10">' + (i + 1) + '</text>');
         bits.push('</g>');
       });
-      bits.push('<text x="' + padL + '" y="' + (volTop + 11) + '" fill="#b7aac8" font-size="10">' + t('star.a2.vol') + '</text>');
+      bits.push('<text x="' + padL + '" y="' + (volTop + 11) + '" fill="var(--secondary,#b7aac8)" font-size="10">' + t('star.a2.vol') + '</text>');
       var zoneName = t('star.a5.zone');
       var zoneW = Math.max(58, 18 + zoneName.length * (lang === 'en' ? 8 : 14));
       var zx = padL + 8;
       var zy = (yTop + yBot) / 2;
       bits.push('<g pointer-events="none">');
-      bits.push('<rect x="' + zx + '" y="' + (zy - 12) + '" width="' + zoneW + '" height="24" rx="7" fill="#1b1428" stroke="#e6c79e"></rect>');
-      bits.push('<text x="' + (zx + zoneW / 2) + '" y="' + (zy + 5) + '" text-anchor="middle" fill="#f0d59a" font-size="13" font-weight="700">' + noteEsc(zoneName) + '</text>');
+      bits.push('<rect x="' + zx + '" y="' + (zy - 12) + '" width="' + zoneW + '" height="24" rx="7" fill="var(--paper,#1b1428)" stroke="var(--chart-gold,#e6c79e)"></rect>');
+      bits.push('<text x="' + (zx + zoneW / 2) + '" y="' + (zy + 5) + '" text-anchor="middle" fill="var(--chart-gold,#f0d59a)" font-size="13" font-weight="700">' + noteEsc(zoneName) + '</text>');
       bits.push('</g>');
       var widthAttr = svgW < hostW - 1 ? '100%' : svgW + 'px';
       scroll.innerHTML = '<svg class="a2-svg" viewBox="0 0 ' + svgW + ' ' + svgH + '" style="width:' + widthAttr + '" role="img">' + bits.join('') + '</svg>';
@@ -1345,16 +1345,16 @@
       var bits = [];
       [100, 105, 110, 115].forEach(function (price) {
         var gy = yPrice(price);
-        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (padL + plot) + '" y2="' + gy + '" stroke="rgba(230,199,158,.2)"></line>');
-        bits.push('<text x="' + (padL + plot + 4) + '" y="' + (gy + 4) + '" fill="#d4bc9e" font-size="11">' + price + '</text>');
+        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (padL + plot) + '" y2="' + gy + '" stroke="var(--edge)"></line>');
+        bits.push('<text x="' + (padL + plot + 4) + '" y="' + (gy + 4) + '" fill="var(--secondary,#d4bc9e)" font-size="11">' + price + '</text>');
       });
       [80, 140, 210].forEach(function (vol) {
         var gy = volTop + volH - (vol / maxV) * (volH - 8);
-        bits.push('<text x="' + (padL + plot + 4) + '" y="' + (gy + 4) + '" fill="#b7aac8" font-size="11">' + vol + '</text>');
+        bits.push('<text x="' + (padL + plot + 4) + '" y="' + (gy + 4) + '" fill="var(--secondary,#b7aac8)" font-size="11">' + vol + '</text>');
       });
       bars.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
         var dim = quad && tagOf(i) !== quad;
         var x = padL + i * slot;
         var xc = x + slot / 2;
@@ -1365,13 +1365,13 @@
         bits.push('<g data-i="' + i + '" role="button" tabindex="-1" opacity="' + (dim ? '0.28' : '1') + '" aria-label="' + (i + 1) + '">');
         bits.push('<rect x="' + x + '" y="' + padT + '" width="' + slot + '" height="' + (priceH + 10 + volH) + '" fill="transparent"></rect>');
         bits.push('<line x1="' + xc + '" y1="' + yPrice(bar.h) + '" x2="' + xc + '" y2="' + yPrice(bar.l) + '" stroke="' + color + '" stroke-width="1.6"></line>');
-        bits.push('<rect x="' + (xc - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + bh + '" fill="' + color + '"' + (on ? ' stroke="#e6c79e" stroke-width="2.5"' : '') + '></rect>');
+        bits.push('<rect x="' + (xc - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + bh + '" fill="' + color + '"' + (on ? ' stroke="var(--chart-gold,#e6c79e)" stroke-width="2.5"' : '') + '></rect>');
         var yv = volTop + volH - (bar.v / maxV) * (volH - 8);
-        bits.push('<rect x="' + (xc - bw / 2) + '" y="' + yv + '" width="' + bw + '" height="' + Math.max(2, volTop + volH - yv) + '" fill="' + color + '"' + (on ? ' stroke="#e6c79e" stroke-width="2.5"' : '') + '></rect>');
-        bits.push('<text x="' + xc + '" y="' + (svgH - 4) + '" text-anchor="middle" fill="#b7aac8" font-size="10">' + (i + 1) + '</text>');
+        bits.push('<rect x="' + (xc - bw / 2) + '" y="' + yv + '" width="' + bw + '" height="' + Math.max(2, volTop + volH - yv) + '" fill="' + color + '"' + (on ? ' stroke="var(--chart-gold,#e6c79e)" stroke-width="2.5"' : '') + '></rect>');
+        bits.push('<text x="' + xc + '" y="' + (svgH - 4) + '" text-anchor="middle" fill="var(--secondary,#b7aac8)" font-size="10">' + (i + 1) + '</text>');
         bits.push('</g>');
       });
-      bits.push('<text x="' + padL + '" y="' + (volTop + 12) + '" fill="#b7aac8" font-size="10">' + t('star.a6.unit') + '</text>');
+      bits.push('<text x="' + padL + '" y="' + (volTop + 12) + '" fill="var(--secondary,#b7aac8)" font-size="10">' + t('star.a6.unit') + '</text>');
       var widthAttr = svgW < hostW - 1 ? '100%' : svgW + 'px';
       scroll.innerHTML = '<svg class="a2-svg" viewBox="0 0 ' + svgW + ' ' + svgH + '" style="width:' + widthAttr + '" role="img">' + bits.join('') + '</svg>';
       var bar = bars[focus];
@@ -1446,7 +1446,7 @@
     var data = pack();
     var lang = api.lang;
     document.title = api.t('star.docTitle', { title: api.t('atlas.advanced.name') });
-    main.innerHTML = '<div class="course-reader star-hub" style="--accent:#a28bf0;--planet-halo:#a28bf0;--planet-soft:rgba(162,139,240,.28)"><div class="shell">' +
+    main.innerHTML = '<div class="course-reader star-hub" style="--accent:var(--chart-violet,#a28bf0);--planet-halo:var(--chart-violet,#a28bf0);--planet-soft:rgba(162,139,240,.28)"><div class="shell">' +
       '<section class="hero"><div><div class="eyebrow">' + api.esc(api.t('reader.explore', { n: '07' })) + '</div><h1>' + api.t('atlas.advanced.name') + '</h1><p>' + api.esc(L(data.tagline, lang)) + '</p></div>' +
       '<div class="hero-planet" aria-hidden="true"><img alt="" draggable="false" src="assets/planets/night/orb6.webp"></div></section>' +
       '<ul class="star-modules">' +

@@ -10,7 +10,7 @@
         title: bi('EMA：均线为什么追着价格跑', 'EMA: why the average chases price'),
         scene: bi('价格刚跌下来，均线会不会马上跳到最新价？', 'Price just fell. Does the average jump to the latest price right away?'),
         one: bi('EMA 更重视最近的收盘，所以会跟着价格走，但不会在一根大阴线时瞬间跳下去。', 'An EMA weights recent closes more, so it follows price, but it does not jump down on one large red candle.'),
-        explain: bi("黄实线是 EMA20，蓝虚线是 EMA50，与 K 线共用价格轴。\n20 和 50 是平滑周期。在 1 小时图里，每根 K 线对应 1 小时。\n本图先取前 N 根收盘价的简单平均作为初值，数据不足时留空。此后用 α = 2 ÷ (N + 1) 递推。EMA20 的新值等于本根收盘价 × 2/21 加上前一期 EMA × 19/21。\n较早的价格影响逐渐变小，超过 20 根也可能有影响。EMA50 通常变化更慢。\n本课把收盘与快线的距离不超过快线的 0.3% 定为靠近。逐根播放，观察价格与均线的变化。", "Yellow is EMA20 and blue is EMA50 on the price axis. The numbers are smoothing periods. Each bar here spans one hour.\nStart with the average of N closes. Leave earlier values blank. Then use α = 2 / (N + 1). EMA20 weights the new close by 2/21 and the previous EMA by 19/21. Older prices fade gradually, even beyond 20 bars. EMA50 usually moves more slowly.\nHere a close within 0.3% of the fast line counts as near. Reveal bars to compare price and the average."),
+        explain: bi("金色实线是 EMA20，蓝虚线是 EMA50，与 K 线共用价格轴。\n20 和 50 是平滑周期。在 1 小时图里，每根 K 线对应 1 小时。\n本图先取前 N 根收盘价的简单平均作为初值，数据不足时留空。此后用 α = 2 ÷ (N + 1) 递推。EMA20 的新值等于本根收盘价 × 2/21 加上前一期 EMA × 19/21。\n较早的价格影响逐渐变小，超过 20 根也可能有影响。EMA50 通常变化更慢。\n本课把收盘与快线的距离不超过快线的 0.3% 定为靠近。逐根播放，观察价格与均线的变化。", "Solid gold is EMA20 and dashed blue is EMA50 on the price axis. The numbers are smoothing periods. Each bar here spans one hour.\nStart with the average of N closes. Leave earlier values blank. Then use α = 2 / (N + 1). EMA20 weights the new close by 2/21 and the previous EMA by 19/21. Older prices fade gradually, even beyond 20 bars. EMA50 usually moves more slowly.\nHere a close within 0.3% of the fast line counts as near. Reveal bars to compare price and the average."),
         example: bi('教学模拟：主图有 90 根以上的 1 小时 K 线，前面另有一段预热。\n趋势里，价格大多在两条向上的均线上方。\n其中一根收盘贴近快线。\n贴近还不是确认反弹。\n横盘里，快线和慢线会交叉不止一次。\n交叉也不等于后面一定涨。', 'Teaching simulation: the main chart has more than 90 one-hour candles, plus a warmup before them.\nIn the trend, price spends most of the time above two rising averages.\nOne close sits near the fast line.\nBeing near it is not a confirmed bounce.\nIn the sideways scene, the fast and slow lines cross more than once.\nA cross still does not mean the next move must rise.'),
         pitfalls: [
           bi('把均线当成下一根的预测价', 'Treating the average as the predicted price of the next bar'),
@@ -35,7 +35,7 @@
         title: bi('MACD：柱子变短不等于马上跌', 'MACD: a shorter bar does not mean price falls now'),
         scene: bi('柱子变短的时候，价格是不是一定马上跌？', 'When the bars get shorter, must price fall right away?'),
         one: bi('快线从下往上穿过慢线叫金叉，反过来叫死叉，柱子变短也不等于价格马上跌。', 'The fast line crossing up through the slow line is a golden cross, the other way is a death cross, and shorter bars still do not mean price falls at once.'),
-        explain: bi("上图为收盘价格走势。下图黄线 DIF 是短期与长期 EMA 的差，蓝线是 DIF 的信号线。\n黄线向上穿过蓝线叫金叉，向下穿过叫死叉。\n本图柱值为 DIF 减信号线。零轴上方的绿柱变长，说明正差扩大。零轴下方的红柱变长，说明负差扩大。柱子缩短时两线靠近。\n即使本根收盘价走低，正差仍可能扩大。不要单凭柱形判断买卖。", "The upper chart shows price. Below, yellow DIF is the short EMA minus the long EMA. Blue is the signal line, a smoothed DIF.\nAn upward cross is a golden cross and a downward one a death cross. The histogram shows DIF minus signal. Longer positive bars mean a wider positive gap. Longer negative bars mean a wider negative gap. Shorter bars mean convergence. A lower close can accompany a widening positive gap."),
+        explain: bi("上图为收盘价格走势。下图金色线 DIF 是短期与长期 EMA 的差，蓝线是 DIF 的信号线。\n金色线向上穿过蓝线叫金叉，向下穿过叫死叉。\n本图柱值为 DIF 减信号线。零轴上方的绿柱变长，说明正差扩大。零轴下方的红柱变长，说明负差扩大。柱子缩短时两线靠近。\n即使本根收盘价走低，正差仍可能扩大。不要单凭柱形判断买卖。", "The upper chart shows price. Below, gold DIF is the short EMA minus the long EMA. Blue is the signal line, a smoothed DIF.\nAn upward cross is a golden cross and a downward one a death cross. The histogram shows DIF minus signal. Longer positive bars mean a wider positive gap. Longer negative bars mean a wider negative gap. Shorter bars mean convergence. A lower close can accompany a widening positive gap."),
         topic: {
           title: bi('金叉和死叉', 'Golden cross and death cross'),
           body: bi('金叉，是快线从下往上穿过慢线。\n死叉，是快线从上往下穿过慢线。\n图上会标出这两个点。\n金叉不是必涨。\n死叉不是必跌。\n它们只说明两条线换了上下位置。', 'A golden cross is the fast line crossing up through the slow line.\nA death cross is the fast line crossing down through the slow line.\nThe chart marks these two spots.\nA golden cross is not a sure rise.\nA death cross is not a sure fall.\nThey only say the two lines swapped which one is on top.')
@@ -91,7 +91,7 @@
         title: bi('背离：价格和下面的线没走在一起', 'Divergence: price and the lower lines did not move together'),
         scene: bi('价格创新高、下面的线没创新高，是不是已经要跌了？', 'Price made a new high and the line below did not. Does that mean it is about to fall?'),
         one: bi('顶背离是价格高点更高、快线高点更低，它只说明这两段没走在一起，不保证马上跌。', 'Top divergence is a higher price high with a lower fast-line high, and it only says those two stretches did not move together, so it does not guarantee an immediate drop.'),
-        explain: bi('上面是价格 K 线。\n下面是 MACD。\n黄线是快线，看最近涨跌的速度。\n蓝线是慢线，是快线的平均。\n顶背离：后面的价格高点更高，快线的高点却更低。\n底背离：后面的价格低点更低，快线的低点却更高。\n图上会把这两个点连起来，并标上顶背离或底背离。\n这只是已经走出来的两段对不上。\n它不保证下一根就转向。\nRSI 等其他指标也会出现背离，看法一样：价格创新高或新低，指标却没跟上。', 'The top is the price candles.\nMACD is below.\nThe gold line is the fast line. It shows how fast price has been moving.\nThe blue line is the slow line, the average of the fast line.\nTop divergence: the later price high is higher, but the fast-line high is lower.\nBottom divergence: the later price low is lower, but the fast-line low is higher.\nThe chart connects those two points and labels top divergence or bottom divergence.\nThat only says two stretches that already happened did not match.\nIt does not guarantee the next candle turns.\nRSI and other indicators can diverge the same way: price makes a new high or a new low, and the indicator does not keep up.'),
+        explain: bi('上面是价格 K 线。\n下面是 MACD。\n金色线是快线，看最近涨跌的速度。\n蓝线是慢线，是快线的平均。\n顶背离：后面的价格高点更高，快线的高点却更低。\n底背离：后面的价格低点更低，快线的低点却更高。\n图上会把这两个点连起来，并标上顶背离或底背离。\n这只是已经走出来的两段对不上。\n它不保证下一根就转向。\nRSI 等其他指标也会出现背离，看法一样：价格创新高或新低，指标却没跟上。', 'The top is the price candles.\nMACD is below.\nThe gold line is the fast line. It shows how fast price has been moving.\nThe blue line is the slow line, the average of the fast line.\nTop divergence: the later price high is higher, but the fast-line high is lower.\nBottom divergence: the later price low is lower, but the fast-line low is higher.\nThe chart connects those two points and labels top divergence or bottom divergence.\nThat only says two stretches that already happened did not match.\nIt does not guarantee the next candle turns.\nRSI and other indicators can diverge the same way: price makes a new high or a new low, and the indicator does not keep up.'),
         example: bi('教学模拟：价格做出更高的高点时，快线的高点更低。\n价格做出更低的低点时，快线的低点更高。\n反例里，标出顶背离之后价格还在继续涨。\n所以背离不是买卖按钮。', 'Teaching simulation: when price makes a higher high, the fast line makes a lower high.\nWhen price makes a lower low, the fast line makes a higher low.\nIn the counterexample, price keeps rising after the top divergence is marked.\nSo divergence is not a buy or sell button.'),
         pitfalls: [
           bi('把背离当成马上要转向', 'Treating divergence as an immediate turn'),
@@ -469,19 +469,19 @@
       function y(p) { return top + (max - p) / (max - min) * priceH; }
       var slot = (w - padL - padR) / Math.max(draw.length, 1);
       var bits = ['<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + (zh ? '模拟BTC蜡烛与两条EMA' : 'Simulated BTC candles and two EMAs') + '">'];
-      bits.push('<rect width="' + w + '" height="' + h + '" fill="#120e21"></rect>');
+      bits.push('<rect width="' + w + '" height="' + h + '" fill="var(--paper,#120e21)"></rect>');
       var g;
       for (g = 0; g < 4; g++) {
         var price = min + (max - min) * g / 3;
         var gy = y(price);
-        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="rgba(230,199,158,.18)"></line>');
-        bits.push('<text x="' + (w - 8) + '" y="' + (gy + 4) + '" text-anchor="end" fill="#d4bc9e" font-size="13">' + fmt(price, 0) + '</text>');
+        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="var(--edge)"></line>');
+        bits.push('<text x="' + (w - 8) + '" y="' + (gy + 4) + '" text-anchor="end" fill="var(--secondary,#d4bc9e)" font-size="13">' + fmt(price, 0) + '</text>');
       }
       var volMax = 1;
       draw.forEach(function (bar) { if (bar.v > volMax) volMax = bar.v; });
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(2.4, slot * 0.58);
@@ -491,12 +491,12 @@
         bits.push('<rect x="' + (xc - bw / 2) + '" y="' + bodyTop + '" width="' + bw + '" height="' + bh + '" fill="' + color + '"></rect>');
         var vh = Math.max(1, bar.v / volMax * 78);
         bits.push('<rect x="' + (xc - bw / 2) + '" y="' + (418 - vh) + '" width="' + bw + '" height="' + vh + '" fill="' + color + '" opacity="0.85"></rect>');
-        if (i % 16 === 0) bits.push('<text x="' + xc + '" y="434" fill="#b7aac8" font-size="12">' + (zh ? '第' + (i + 1) + '根' : '#' + (i + 1)) + '</text>');
+        if (i % 16 === 0) bits.push('<text x="' + xc + '" y="434" fill="var(--secondary,#b7aac8)" font-size="12">' + (zh ? '第' + (i + 1) + '根' : '#' + (i + 1)) + '</text>');
         var abs = from + i;
-        if (state.marks.indexOf(abs) >= 0) bits.push('<circle cx="' + xc + '" cy="' + y(bar.h) + '" r="5" fill="none" stroke="#f4cb82" stroke-width="2"></circle>');
-        if (!state.hideAnswer && state.showCross && roleAt(pack, abs).cross) bits.push('<polygon points="' + xc + ',' + (y(bar.l) + 12) + ' ' + (xc - 5) + ',' + (y(bar.l) + 22) + ' ' + (xc + 5) + ',' + (y(bar.l) + 22) + '" fill="#f0d59a"></polygon>');
-        if (!state.hideAnswer && state.showReact && roleAt(pack, abs).near) bits.push('<circle cx="' + xc + '" cy="' + y(bar.c) + '" r="4" fill="none" stroke="#ffffff" stroke-width="1.4"></circle>');
-        if (state.cursor === abs) bits.push('<line x1="' + xc + '" y1="' + top + '" x2="' + xc + '" y2="' + (top + priceH) + '" stroke="rgba(255,255,255,.45)" stroke-dasharray="3 3"></line>');
+        if (state.marks.indexOf(abs) >= 0) bits.push('<circle cx="' + xc + '" cy="' + y(bar.h) + '" r="5" fill="none" stroke="var(--chart-gold,#f4cb82)" stroke-width="2"></circle>');
+        if (!state.hideAnswer && state.showCross && roleAt(pack, abs).cross) bits.push('<polygon points="' + xc + ',' + (y(bar.l) + 12) + ' ' + (xc - 5) + ',' + (y(bar.l) + 22) + ' ' + (xc + 5) + ',' + (y(bar.l) + 22) + '" fill="var(--chart-gold,#f0d59a)"></polygon>');
+        if (!state.hideAnswer && state.showReact && roleAt(pack, abs).near) bits.push('<circle cx="' + xc + '" cy="' + y(bar.c) + '" r="4" fill="none" stroke="var(--copy,#ffffff)" stroke-width="1.4"></circle>');
+        if (state.cursor === abs) bits.push('<line x1="' + xc + '" y1="' + top + '" x2="' + xc + '" y2="' + (top + priceH) + '" stroke="var(--copy)" stroke-opacity=".55" stroke-dasharray="3 3"></line>');
       });
       function poly(series, color, dash) {
         var run = [];
@@ -511,10 +511,10 @@
         });
         flush();
       }
-      if (state.showFast) poly(pack.fast, '#f4cb82', false);
-      if (state.showSlow) poly(pack.slow, '#8eb4ff', true);
+      if (state.showFast) poly(pack.fast, 'var(--chart-gold,#f4cb82)', false);
+      if (state.showSlow) poly(pack.slow, 'var(--chart-blue,#8eb4ff)', true);
       if (state.showSlow && pack.slow.slice(from, from + draw.length).every(function (value) { return value == null; })) {
-        bits.push('<text x="' + (padL + 8) + '" y="' + (top + 28) + '" fill="#f0d59a" font-size="14">' + (zh ? '历史数据不足，无法计算 EMA' + state.slowN : 'Not enough history to calculate EMA' + state.slowN) + '</text>');
+        bits.push('<text x="' + (padL + 8) + '" y="' + (top + 28) + '" fill="var(--chart-gold,#f0d59a)" font-size="14">' + (zh ? '历史数据不足，无法计算 EMA' + state.slowN : 'Not enough history to calculate EMA' + state.slowN) + '</text>');
       }
       draw.forEach(function (bar, i) {
         var abs = from + i;
@@ -562,7 +562,7 @@
       root.innerHTML =
         '<div class="a1">' +
         '<p class="a1-flag">' + (zh ? '模拟行情·非实时' : 'Simulated tape · not live') + '</p>' +
-        '<p class="a1-checks"><label><input type="checkbox" data-check="fast"' + (state.showFast ? ' checked' : '') + '> ' + (zh ? 'EMA20（快线）黄色实线' : 'EMA20 (fast) gold solid line') + '</label> <label><input type="checkbox" data-check="slow"' + (state.showSlow ? ' checked' : '') + '> ' + (zh ? 'EMA50（慢线）蓝色虚线' : 'EMA50 (slow) blue dashed line') + '</label></p>' +
+        '<p class="a1-checks"><label><input type="checkbox" data-check="fast"' + (state.showFast ? ' checked' : '') + '> ' + (zh ? 'EMA20（快线）金色实线' : 'EMA20 (fast) gold solid line') + '</label> <label><input type="checkbox" data-check="slow"' + (state.showSlow ? ' checked' : '') + '> ' + (zh ? 'EMA50（慢线）蓝色虚线' : 'EMA50 (slow) blue dashed line') + '</label></p>' +
         '<p>' + (zh ? 'EMA20（快线）周期较短，通常更贴近近期价格。EMA50（慢线）周期较长，反应更慢。快线不是预测线，慢线也不是保证支撑。' : 'EMA20 (the fast line) uses fewer bars, so it usually stays closer to recent prices. EMA50 (the slow line) uses more bars, so it reacts more slowly. The fast line is not a forecast, and the slow line is not guaranteed support.') + '</p>' +
         '<div class="ema-scroll">' + bits.join('') + '</div>' +
         '<p>' + look + '</p>' +
@@ -1141,23 +1141,23 @@
       var macMax = Math.max.apply(null, macVals);
       function my(v) { return macTop + macH / 2 - (v / macMax) * (macH / 2 - 10); }
       var bits = ['<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + (zh ? '模拟BTC与MACD' : 'Simulated BTC and MACD') + '">'];
-      bits.push('<rect width="' + w + '" height="' + h + '" fill="#120e21"></rect>');
+      bits.push('<rect width="' + w + '" height="' + h + '" fill="var(--paper,#120e21)"></rect>');
       var g;
       for (g = 0; g < 4; g++) {
         var price = min + (max - min) * g / 3;
         var gy = y(price);
-        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="rgba(230,199,158,.16)"></line>');
-        bits.push('<text x="' + (w - 8) + '" y="' + (gy + 4) + '" text-anchor="end" fill="#d4bc9e" font-size="13">' + fmt(price) + '</text>');
+        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="var(--edge)"></line>');
+        bits.push('<text x="' + (w - 8) + '" y="' + (gy + 4) + '" text-anchor="end" fill="var(--secondary,#d4bc9e)" font-size="13">' + fmt(price) + '</text>');
       }
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(1.6, slot * 0.62);
         bits.push('<line x1="' + xc + '" y1="' + y(bar.h) + '" x2="' + xc + '" y2="' + y(bar.l) + '" stroke="' + color + '" stroke-width="1.1"></line>');
         bits.push('<rect x="' + (xc - bw / 2) + '" y="' + Math.min(y(bar.o), y(bar.c)) + '" width="' + bw + '" height="' + Math.max(1.2, Math.abs(y(bar.c) - y(bar.o))) + '" fill="' + color + '"></rect>');
-        if (i % 20 === 0) bits.push('<text x="' + xc + '" y="462" fill="#b7aac8" font-size="12">' + (zh ? '第' + (i + 1) + '根' : '#' + (i + 1)) + '</text>');
+        if (i % 20 === 0) bits.push('<text x="' + xc + '" y="462" fill="var(--secondary,#b7aac8)" font-size="12">' + (zh ? '第' + (i + 1) + '根' : '#' + (i + 1)) + '</text>');
       });
       function priceLine(series, color, dash) {
         var pts = [];
@@ -1167,17 +1167,17 @@
         });
         if (pts.length > 1) bits.push('<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2.2"' + (dash ? ' stroke-dasharray="7 4"' : '') + '></polyline>');
       }
-      if (state.showFast) priceLine(pack.macd.fast, '#f4cb82', false);
-      if (state.showSlow) priceLine(pack.macd.slow, '#8eb4ff', true);
-      bits.push('<line x1="' + padL + '" y1="' + my(0) + '" x2="' + (w - padR) + '" y2="' + my(0) + '" stroke="#f0d59a" stroke-dasharray="4 3"></line>');
-      bits.push('<text x="' + (w - 8) + '" y="' + (my(0) + 4) + '" text-anchor="end" fill="#f0d59a" font-size="13">0</text>');
+      if (state.showFast) priceLine(pack.macd.fast, 'var(--chart-gold,#f4cb82)', false);
+      if (state.showSlow) priceLine(pack.macd.slow, 'var(--chart-blue,#8eb4ff)', true);
+      bits.push('<line x1="' + padL + '" y1="' + my(0) + '" x2="' + (w - padR) + '" y2="' + my(0) + '" stroke="var(--chart-gold,#f0d59a)" stroke-dasharray="4 3"></line>');
+      bits.push('<text x="' + (w - 8) + '" y="' + (my(0) + 4) + '" text-anchor="end" fill="var(--chart-gold,#f0d59a)" font-size="13">0</text>');
       draw.forEach(function (bar, i) {
         var abs = from + i;
         var hist = pack.macd.hist[abs];
         if (!state.showHist || hist == null) return;
         var prev = abs > 0 ? pack.macd.hist[abs - 1] : null;
         var growing = prev == null || (hist >= 0 ? hist >= prev : hist <= prev);
-        var color = hist >= 0 ? (growing ? '#1f8a4d' : '#145c34') : (growing ? '#d4534e' : '#6e2c32');
+        var color = hist >= 0 ? (growing ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-up-soft,#145c34)') : (growing ? 'var(--chart-down,#d4534e)' : 'var(--chart-down-soft,#6e2c32)');
         var xc = padL + i * slot + slot / 2;
         var y1 = my(0);
         var y2 = my(hist);
@@ -1191,8 +1191,8 @@
         });
         if (pts.length > 1) bits.push('<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2.3"' + (dash ? ' stroke-dasharray="7 4"' : '') + '></polyline>');
       }
-      if (state.showDif) macdLine(pack.macd.dif, '#f4cb82', false);
-      if (state.showDea) macdLine(pack.macd.dea, '#8eb4ff', true);
+      if (state.showDif) macdLine(pack.macd.dif, 'var(--chart-gold,#f4cb82)', false);
+      if (state.showDea) macdLine(pack.macd.dea, 'var(--chart-blue,#8eb4ff)', true);
       draw.forEach(function (bar, i) {
         var abs = from + i;
         var kind = kindAt(pack, abs);
@@ -1203,9 +1203,9 @@
         var at = my((dif + dea) / 2);
         var bump = (i % 2) * 10;
         if (kind === 'gold') {
-          bits.push('<text data-cross="gold" x="' + xc + '" y="' + Math.min(macTop + macH - 2, at + 14 + bump) + '" text-anchor="middle" fill="#1f8a4d" font-size="11">' + (zh ? '金叉' : 'Gold') + '</text>');
+          bits.push('<text data-cross="gold" x="' + xc + '" y="' + Math.min(macTop + macH - 2, at + 14 + bump) + '" text-anchor="middle" fill="var(--chart-up,#1f8a4d)" font-size="11">' + (zh ? '金叉' : 'Gold') + '</text>');
         } else {
-          bits.push('<text data-cross="death" x="' + xc + '" y="' + Math.max(macTop + 11, at - 6 - bump) + '" text-anchor="middle" fill="#d4534e" font-size="11">' + (zh ? '死叉' : 'Death') + '</text>');
+          bits.push('<text data-cross="death" x="' + xc + '" y="' + Math.max(macTop + 11, at - 6 - bump) + '" text-anchor="middle" fill="var(--chart-down,#d4534e)" font-size="11">' + (zh ? '死叉' : 'Death') + '</text>');
         }
       });
       function link(points, pane) {
@@ -1218,7 +1218,7 @@
           var yy = pane === 'price' ? y(pack.bars[abs].h) : my((state.useHist ? pack.macd.hist[abs] : pack.macd.dif[abs]) || 0);
           return xc.toFixed(1) + ',' + yy.toFixed(1);
         }).filter(Boolean);
-        if (pts.length === 2) bits.push('<polyline points="' + pts.join(' ') + '" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="4 3"></polyline>');
+        if (pts.length === 2) bits.push('<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--copy,#ffffff)" stroke-width="1.6" stroke-dasharray="4 3"></polyline>');
       }
       link(state.pricePts, 'price');
       link(state.macdPts, 'macd');
@@ -1228,14 +1228,14 @@
           if (i < 0 || i >= draw.length) return;
           var xc = padL + i * slot + slot / 2;
           var yy = pane === 'price' ? y(pack.bars[abs].h) : my((state.useHist ? pack.macd.hist[abs] : pack.macd.dif[abs]) || 0);
-          bits.push('<circle cx="' + xc + '" cy="' + yy + '" r="5" fill="none" stroke="#ffffff" stroke-width="2"></circle>');
+          bits.push('<circle cx="' + xc + '" cy="' + yy + '" r="5" fill="none" stroke="var(--copy,#ffffff)" stroke-width="2"></circle>');
         });
       }
       dots(state.pricePts, 'price');
       dots(state.macdPts, 'macd');
       if (state.cursor != null && state.cursor >= from && state.cursor < pack.end) {
         var cx = padL + (state.cursor - from) * slot + slot / 2;
-        bits.push('<line x1="' + cx + '" y1="' + top + '" x2="' + cx + '" y2="' + (macTop + macH) + '" stroke="rgba(255,255,255,.4)" stroke-dasharray="3 3"></line>');
+        bits.push('<line x1="' + cx + '" y1="' + top + '" x2="' + cx + '" y2="' + (macTop + macH) + '" stroke="var(--copy)" stroke-opacity=".55" stroke-dasharray="3 3"></line>');
       }
       draw.forEach(function (bar, i) {
         var abs = from + i;
@@ -1266,7 +1266,7 @@
         '<div class="a1"><p class="a1-flag">' + (zh ? '模拟行情·非实时' : 'Simulated tape · not live') + '</p>' +
         '<p>' + (zh ? '上面是 K 线，下面是 MACD。' : 'Candles are on top, and MACD is below.') + '</p>' +
         '<div class="macd-scroll">' + bits.join('') + '</div>' +
-        '<p class="star-key"><span><i style="background:#f4cb82"></i>' + (zh ? '快线' : 'Fast line') + '</span><span><i style="background:#8eb4ff"></i>' + (zh ? '慢线' : 'Slow line') + '</span><span><i style="background:#1f8a4d"></i>' + (zh ? '绿柱' : 'Green bar') + '</span><span><i style="background:#d4534e"></i>' + (zh ? '红柱' : 'Red bar') + '</span><span>0 ' + (zh ? '轴' : 'line') + '</span></p>' +
+        '<p class="star-key"><span><i style="background:var(--chart-gold,#f4cb82)"></i>' + (zh ? '快线' : 'Fast line') + '</span><span><i style="background:var(--chart-blue,#8eb4ff)"></i>' + (zh ? '慢线' : 'Slow line') + '</span><span><i style="background:var(--chart-up,#1f8a4d)"></i>' + (zh ? '绿柱' : 'Green bar') + '</span><span><i style="background:var(--chart-down,#d4534e)"></i>' + (zh ? '红柱' : 'Red bar') + '</span><span>0 ' + (zh ? '轴' : 'line') + '</span></p>' +
         '<p>' + (state.scene === 'fail'
           ? (zh ? '反例：快线穿过慢线之后，价格还是继续跌。' : 'Counterexample: after the fast line crosses the slow line, price still keeps falling.')
           : (zh ? '小练习：点出一根金叉。金叉不是买入按钮。' : 'Short practice: tap a golden cross. A golden cross is not a buy button.')) + '</p>' +
@@ -1775,23 +1775,23 @@
       var rsiH = 164;
       function ry(v) { return rsiTop + (100 - v) / 100 * rsiH; }
       var bits = ['<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + (zh ? '模拟BTC与RSI' : 'Simulated BTC and RSI') + '">'];
-      bits.push('<rect width="' + w + '" height="' + h + '" fill="#120e21"></rect>');
+      bits.push('<rect width="' + w + '" height="' + h + '" fill="var(--paper,#120e21)"></rect>');
       var g;
       for (g = 0; g < 4; g++) {
         var price = min + (max - min) * g / 3;
         var gy = y(price);
-        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="rgba(230,199,158,.16)"></line>');
-        bits.push('<text x="' + (w - 8) + '" y="' + (gy + 4) + '" text-anchor="end" fill="#d4bc9e" font-size="13">' + fmt(price) + '</text>');
+        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="var(--edge)"></line>');
+        bits.push('<text x="' + (w - 8) + '" y="' + (gy + 4) + '" text-anchor="end" fill="var(--secondary,#d4bc9e)" font-size="13">' + fmt(price) + '</text>');
       }
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
         var x = padL + i * slot;
         var xc = x + slot / 2;
         var bw = Math.max(1.6, slot * 0.62);
         bits.push('<line x1="' + xc + '" y1="' + y(bar.h) + '" x2="' + xc + '" y2="' + y(bar.l) + '" stroke="' + color + '" stroke-width="1.1"></line>');
         bits.push('<rect x="' + (xc - bw / 2) + '" y="' + Math.min(y(bar.o), y(bar.c)) + '" width="' + bw + '" height="' + Math.max(1.2, Math.abs(y(bar.c) - y(bar.o))) + '" fill="' + color + '"></rect>');
-        if (i % 20 === 0) bits.push('<text x="' + xc + '" y="462" fill="#b7aac8" font-size="12">' + (zh ? '第' + (i + 1) + '根' : '#' + (i + 1)) + '</text>');
+        if (i % 20 === 0) bits.push('<text x="' + xc + '" y="462" fill="var(--secondary,#b7aac8)" font-size="12">' + (zh ? '第' + (i + 1) + '根' : '#' + (i + 1)) + '</text>');
       });
       [100, 70, 50, 30].forEach(function (level) {
         var guide = level === 100 ? 'rgba(190,176,230,.32)' : 'rgba(190,176,230,.75)';
@@ -1831,10 +1831,10 @@
           if (pack.rsi[abs] != null) rsiPts.push(xc + ',' + ry(pack.rsi[abs]).toFixed(1));
           if (sma[abs] != null) smaPts.push(xc + ',' + ry(sma[abs]).toFixed(1));
         });
-        if (rsiPts.length > 1) bits.push('<polyline points="' + rsiPts.join(' ') + '" fill="none" stroke="#9a84d6" stroke-width="1.6"></polyline>');
-        if (smaPts.length > 1) bits.push('<polyline points="' + smaPts.join(' ') + '" fill="none" stroke="#f4cb82" stroke-width="1.5"></polyline>');
+        if (rsiPts.length > 1) bits.push('<polyline points="' + rsiPts.join(' ') + '" fill="none" stroke="var(--chart-violet,#9a84d6)" stroke-width="1.6"></polyline>');
+        if (smaPts.length > 1) bits.push('<polyline points="' + smaPts.join(' ') + '" fill="none" stroke="var(--chart-gold,#f4cb82)" stroke-width="1.5"></polyline>');
       } else {
-        bits.push('<text x="' + (padL + 12) + '" y="' + (rsiTop + 40) + '" fill="#d4bc9e" font-size="16">' + (zh ? 'RSI 先藏着' : 'RSI is hidden') + '</text>');
+        bits.push('<text x="' + (padL + 12) + '" y="' + (rsiTop + 40) + '" fill="var(--secondary,#d4bc9e)" font-size="16">' + (zh ? 'RSI 先藏着' : 'RSI is hidden') + '</text>');
       }
       function link(points, pane) {
         if (points.length < 2) return;
@@ -1846,7 +1846,7 @@
           var yy = pane === 'price' ? y(state.scene === 'bull' ? pack.bars[abs].l : pack.bars[abs].h) : ry(pack.rsi[abs] == null ? 50 : pack.rsi[abs]);
           return xc.toFixed(1) + ',' + yy.toFixed(1);
         }).filter(Boolean);
-        if (line.length === 2) bits.push('<polyline points="' + line.join(' ') + '" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="4 3"></polyline>');
+        if (line.length === 2) bits.push('<polyline points="' + line.join(' ') + '" fill="none" stroke="var(--copy,#ffffff)" stroke-width="1.6" stroke-dasharray="4 3"></polyline>');
       }
       link(state.pricePts, 'price');
       if (state.showRsi) link(state.rsiPts, 'rsi');
@@ -1856,15 +1856,15 @@
           if (i < 0 || i >= draw.length) return;
           var xc = padL + i * slot + slot / 2;
           var yy = pane === 'price' ? y(state.scene === 'bull' ? pack.bars[abs].l : pack.bars[abs].h) : ry(pack.rsi[abs] == null ? 50 : pack.rsi[abs]);
-          bits.push('<circle cx="' + xc + '" cy="' + yy + '" r="5" fill="none" stroke="#ffffff" stroke-width="2"></circle>');
-          if (state.showTime && pane === 'price') bits.push('<line x1="' + xc + '" y1="' + top + '" x2="' + xc + '" y2="' + (rsiTop + rsiH) + '" stroke="rgba(240,213,154,.7)" stroke-dasharray="2 3"></line>');
+          bits.push('<circle cx="' + xc + '" cy="' + yy + '" r="5" fill="none" stroke="var(--copy,#ffffff)" stroke-width="2"></circle>');
+          if (state.showTime && pane === 'price') bits.push('<line x1="' + xc + '" y1="' + top + '" x2="' + xc + '" y2="' + (rsiTop + rsiH) + '" stroke="var(--chart-gold)" stroke-opacity=".7" stroke-dasharray="2 3"></line>');
         });
       }
       dots(state.pricePts, 'price');
       if (state.showRsi) dots(state.rsiPts, 'rsi');
       if (state.cursor != null && state.cursor >= from && state.cursor < pack.end) {
         var cx = padL + (state.cursor - from) * slot + slot / 2;
-        bits.push('<line x1="' + cx + '" y1="' + top + '" x2="' + cx + '" y2="' + (rsiTop + rsiH) + '" stroke="rgba(255,255,255,.4)" stroke-dasharray="3 3"></line>');
+        bits.push('<line x1="' + cx + '" y1="' + top + '" x2="' + cx + '" y2="' + (rsiTop + rsiH) + '" stroke="var(--copy)" stroke-opacity=".55" stroke-dasharray="3 3"></line>');
       }
       draw.forEach(function (bar, i) {
         var abs = from + i;
@@ -1901,7 +1901,7 @@
         '<div class="rsi-chart"><div class="rsi-scroll">' + bits.join('') + '</div><div class="rsi-axis" aria-label="RSI">' + [100, 70, 50, 30].map(function (level) {
           return '<span class="rsi-tick" style="top:' + (ry(level) / h * 100).toFixed(2) + '%">' + level + '</span>';
         }).join('') + '</div></div>' +
-        '<p class="star-key"><span><i style="background:#9a84d6"></i>' + (zh ? '强弱线' : 'Strength') + '</span><span><i style="background:#f4cb82"></i>' + (zh ? '强弱线的平均' : 'Average of the line') + '</span><span><i style="background:#b09ae6"></i>30–70</span></p>' +
+        '<p class="star-key"><span><i style="background:var(--chart-violet,#9a84d6)"></i>' + (zh ? '强弱线' : 'Strength') + '</span><span><i style="background:var(--chart-gold,#f4cb82)"></i>' + (zh ? '强弱线的平均' : 'Average of the line') + '</span><span><i style="background:var(--chart-violet,#b09ae6)"></i>30–70</span></p>' +
         '<p>' + (state.scene === 'cold'
           ? (zh ? '反例：线到 30 下面时，价格仍可以继续跌。' : 'Counterexample: while the line is under 30, price can keep falling.')
           : (zh ? '小练习：点出一根线在 70 上面、后面还在涨的 K 线。RSI 偏高不代表应该马上卖。' : 'Short practice: tap a candle above 70 that is still followed by a higher price. A strong rise is not an immediate sell.')) + '</p>' +
@@ -2415,32 +2415,32 @@
       var macMax = Math.max.apply(null, macAbs);
       function my(v) { return macTop + macH / 2 - (v / macMax) * (macH / 2 - 12); }
       var bits = ['<svg viewBox="0 0 ' + w + ' ' + h + '" role="img">'];
-      bits.push('<rect width="' + w + '" height="' + h + '" fill="#120e21"></rect>');
+      bits.push('<rect width="' + w + '" height="' + h + '" fill="var(--paper,#120e21)"></rect>');
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
         var xc = padL + i * slot + slot / 2;
         var bw = Math.max(1.5, slot * 0.62);
         bits.push('<line x1="' + xc + '" y1="' + y(bar.h) + '" x2="' + xc + '" y2="' + y(bar.l) + '" stroke="' + color + '" stroke-width="1.1"></line>');
         bits.push('<rect x="' + (xc - bw / 2) + '" y="' + Math.min(y(bar.o), y(bar.c)) + '" width="' + bw + '" height="' + Math.max(1.1, Math.abs(y(bar.c) - y(bar.o))) + '" fill="' + color + '"></rect>');
-        if (i % 20 === 0) bits.push('<text x="' + xc + '" y="548" fill="#b7aac8" font-size="12">' + (zh ? '第' + (i + 1) + '根' : '#' + (i + 1)) + '</text>');
+        if (i % 20 === 0) bits.push('<text x="' + xc + '" y="548" fill="var(--secondary,#b7aac8)" font-size="12">' + (zh ? '第' + (i + 1) + '根' : '#' + (i + 1)) + '</text>');
       });
       function line(series, color, dash, mapY) {
         var pts = [];
         series.forEach(function (value, i) { if (value != null && i < draw.length) pts.push((padL + i * slot + slot / 2).toFixed(1) + ',' + mapY(value).toFixed(1)); });
         if (pts.length > 1) bits.push('<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2.2"' + (dash ? ' stroke-dasharray="6 4"' : '') + '></polyline>');
       }
-      bits.push('<line x1="' + padL + '" y1="' + my(0) + '" x2="' + (w - padR) + '" y2="' + my(0) + '" stroke="#f0d59a" stroke-dasharray="4 3"></line>');
+      bits.push('<line x1="' + padL + '" y1="' + my(0) + '" x2="' + (w - padR) + '" y2="' + my(0) + '" stroke="var(--chart-gold,#f0d59a)" stroke-dasharray="4 3"></line>');
       draw.forEach(function (bar, i) {
         var hist = pack.hist[i];
         if (hist == null) return;
         var xc = padL + i * slot + slot / 2;
         var y1 = my(0);
         var y2 = my(hist);
-        bits.push('<rect x="' + (xc - Math.max(1, slot * 0.28)) + '" y="' + Math.min(y1, y2) + '" width="' + Math.max(1.6, slot * 0.5) + '" height="' + Math.max(1, Math.abs(y2 - y1)) + '" fill="' + (hist >= 0 ? '#1f8a4d' : '#d4534e') + '" opacity="0.85"></rect>');
+        bits.push('<rect x="' + (xc - Math.max(1, slot * 0.28)) + '" y="' + Math.min(y1, y2) + '" width="' + Math.max(1.6, slot * 0.5) + '" height="' + Math.max(1, Math.abs(y2 - y1)) + '" fill="' + (hist >= 0 ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)') + '" opacity="0.85"></rect>');
       });
-      line(pack.dif, '#f4cb82', false, my);
-      line(pack.dea, '#8eb4ff', true, my);
+      line(pack.dif, 'var(--chart-gold,#f4cb82)', false, my);
+      line(pack.dea, 'var(--chart-blue,#8eb4ff)', true, my);
       function macdPeak(index, mode) {
         var best = index;
         var bestV = pack.dif[index];
@@ -2478,8 +2478,8 @@
         var nearRight = xc > w - padR - 56;
         bits.push('<text data-mark="' + mark + '" x="' + (nearRight ? xc - 8 : xc) + '" y="' + labelY + '" text-anchor="' + (nearRight ? 'end' : 'middle') + '" fill="' + color + '" font-size="14" font-weight="700">' + label + '</text>');
       }
-      linkPair(current.top, zh ? '顶背离' : 'Top', 'high', '#ff8f86');
-      linkPair(current.bot, zh ? '底背离' : 'Bottom', 'low', '#8ee0b0');
+      linkPair(current.top, zh ? '顶背离' : 'Top', 'high', 'var(--chart-down,#ff8f86)');
+      linkPair(current.bot, zh ? '底背离' : 'Bottom', 'low', 'var(--chart-up,#8ee0b0)');
       draw.forEach(function (bar, i) {
         bits.push('<rect data-bar="' + i + '" data-pane="price" x="' + (padL + i * slot) + '" y="' + top + '" width="' + slot + '" height="' + priceH + '" fill="transparent"></rect>');
       });
@@ -2491,7 +2491,7 @@
         '<div class="a1"><p class="a1-flag">' + (zh ? '模拟行情·非实时' : 'Simulated tape · not live') + '</p>' +
         '<p>' + (zh ? '上面是 K 线，下面是 MACD。' : 'Candles are on top, and MACD is below.') + '</p>' +
         '<div class="div-scroll">' + bits.join('') + '</div>' +
-        '<p class="star-key"><span><i style="background:#f4cb82"></i>' + (zh ? '快线' : 'Fast line') + '</span><span><i style="background:#8eb4ff"></i>' + (zh ? '慢线' : 'Slow line') + '</span><span><i style="background:#ff8f86"></i>' + (zh ? '顶背离' : 'Top') + '</span><span><i style="background:#8ee0b0"></i>' + (zh ? '底背离' : 'Bottom') + '</span></p>' +
+        '<p class="star-key"><span><i style="background:var(--chart-gold,#f4cb82)"></i>' + (zh ? '快线' : 'Fast line') + '</span><span><i style="background:var(--chart-blue,#8eb4ff)"></i>' + (zh ? '慢线' : 'Slow line') + '</span><span><i style="background:var(--chart-down,#ff8f86)"></i>' + (zh ? '顶背离' : 'Top') + '</span><span><i style="background:var(--chart-up,#8ee0b0)"></i>' + (zh ? '底背离' : 'Bottom') + '</span></p>' +
         '<p>' + note + '</p>' +
         '<div class="a1-modes"><button type="button" data-move="play">' + (state.playing ? (zh ? '暂停' : 'Pause') : (zh ? '播放' : 'Play')) + '</button><button type="button" data-move="reset">' + (zh ? '重新开始' : 'Start again') + '</button><button type="button" data-more="div">' + (zh ? '再看一个反例' : 'See a counterexample') + '</button><span>' + state.shown + ' / ' + current.visible + '</span></div>' +
         '<p class="a2-readout ' + state.tone + '">' + note + '</p></div>';
@@ -2527,28 +2527,28 @@
       }
       function sy(v) { return paneTop + (smax - v) / (smax - smin) * paneH; }
       var bits = ['<svg viewBox="0 0 ' + w + ' ' + h + '" role="img">'];
-      bits.push('<rect width="' + w + '" height="' + h + '" fill="#120e21"></rect>');
+      bits.push('<rect width="' + w + '" height="' + h + '" fill="var(--paper,#120e21)"></rect>');
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
         var xc = padL + i * slot + slot / 2;
         var bw = Math.max(2.2, slot * 0.55);
         bits.push('<line x1="' + xc + '" y1="' + y(bar.h) + '" x2="' + xc + '" y2="' + y(bar.l) + '" stroke="' + color + '"></line>');
         bits.push('<rect x="' + (xc - bw / 2) + '" y="' + Math.min(y(bar.o), y(bar.c)) + '" width="' + bw + '" height="' + Math.max(1.2, Math.abs(y(bar.c) - y(bar.o))) + '" fill="' + color + '"></rect>');
-        if (i % 12 === 0) bits.push('<text x="' + xc + '" y="452" fill="#b7aac8" font-size="12">' + (i + 1) + '</text>');
+        if (i % 12 === 0) bits.push('<text x="' + xc + '" y="452" fill="var(--secondary,#b7aac8)" font-size="12">' + (i + 1) + '</text>');
       });
       if (state.source === 'rsi') {
         [70, 50, 30].forEach(function (level) {
-          bits.push('<line x1="' + padL + '" y1="' + sy(level) + '" x2="' + (w - padR) + '" y2="' + sy(level) + '" stroke="#8eb4ff" stroke-dasharray="4 3"></line>');
-          bits.push('<text x="' + (w - 8) + '" y="' + (sy(level) + 4) + '" text-anchor="end" fill="#8eb4ff" font-size="13">' + level + '</text>');
+          bits.push('<line x1="' + padL + '" y1="' + sy(level) + '" x2="' + (w - padR) + '" y2="' + sy(level) + '" stroke="var(--chart-blue,#8eb4ff)" stroke-dasharray="4 3"></line>');
+          bits.push('<text x="' + (w - 8) + '" y="' + (sy(level) + 4) + '" text-anchor="end" fill="var(--chart-blue,#8eb4ff)" font-size="13">' + level + '</text>');
         });
       } else {
-        bits.push('<line x1="' + padL + '" y1="' + sy(0) + '" x2="' + (w - padR) + '" y2="' + sy(0) + '" stroke="#f0d59a" stroke-dasharray="4 3"></line>');
-        bits.push('<text x="' + (w - 8) + '" y="' + (sy(0) + 4) + '" text-anchor="end" fill="#f0d59a" font-size="13">0</text>');
+        bits.push('<line x1="' + padL + '" y1="' + sy(0) + '" x2="' + (w - padR) + '" y2="' + sy(0) + '" stroke="var(--chart-gold,#f0d59a)" stroke-dasharray="4 3"></line>');
+        bits.push('<text x="' + (w - 8) + '" y="' + (sy(0) + 4) + '" text-anchor="end" fill="var(--chart-gold,#f0d59a)" font-size="13">0</text>');
       }
       var pts = [];
       pack.series.forEach(function (value, i) { if (value != null) pts.push((padL + i * slot + slot / 2).toFixed(1) + ',' + sy(value).toFixed(1)); });
-      if (pts.length > 1) bits.push('<polyline points="' + pts.join(' ') + '" fill="none" stroke="#f4cb82" stroke-width="2.4"></polyline>');
+      if (pts.length > 1) bits.push('<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--chart-gold,#f4cb82)" stroke-width="2.4"></polyline>');
       function mark(list, pane) {
         var sorted = list.slice().sort(function (a, b) { return a - b; });
         if (sorted.length === 2) {
@@ -2564,14 +2564,14 @@
           var xc = padL + index * slot + slot / 2;
           var yy = pane === 'price' ? y(pack.current.mode === 'low' ? pack.bars[index].l : pack.bars[index].h) : sy(pack.series[index] == null ? (smin + smax) / 2 : pack.series[index]);
           bits.push('<circle cx="' + xc + '" cy="' + yy + '" r="5" fill="none" stroke="#fff" stroke-width="2"></circle>');
-          if (state.showTime && pane === 'price') bits.push('<line x1="' + xc + '" y1="' + top + '" x2="' + xc + '" y2="' + (paneTop + paneH) + '" stroke="rgba(240,213,154,.75)"></line>');
+          if (state.showTime && pane === 'price') bits.push('<line x1="' + xc + '" y1="' + top + '" x2="' + xc + '" y2="' + (paneTop + paneH) + '" stroke="var(--chart-gold)" stroke-opacity=".75"></line>');
         });
       }
       mark(state.pricePts, 'price');
       mark(state.indPts, 'ind');
       if (state.cursor != null && state.cursor < draw.length) {
         var cx = padL + state.cursor * slot + slot / 2;
-        bits.push('<line x1="' + cx + '" y1="' + top + '" x2="' + cx + '" y2="' + (paneTop + paneH) + '" stroke="rgba(255,255,255,.45)" stroke-dasharray="3 3"></line>');
+        bits.push('<line x1="' + cx + '" y1="' + top + '" x2="' + cx + '" y2="' + (paneTop + paneH) + '" stroke="var(--copy)" stroke-opacity=".55" stroke-dasharray="3 3"></line>');
       }
       draw.forEach(function (bar, i) {
         var x = padL + i * slot;
@@ -2840,24 +2840,24 @@
       function y(p) { return top + (max - p) / (max - min) * plotH; }
       var slot = (w - padL - padR) / Math.max(draw.length, 1);
       var bits = ['<svg viewBox="0 0 ' + w + ' ' + h + '" role="img">'];
-      bits.push('<rect width="' + w + '" height="' + h + '" fill="#120e21"></rect>');
+      bits.push('<rect width="' + w + '" height="' + h + '" fill="var(--paper,#120e21)"></rect>');
       var g;
       for (g = 0; g < 4; g++) {
         var price = min + (max - min) * g / 3;
         var gy = y(price);
-        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="rgba(230,199,158,.16)"></line>');
-        bits.push('<text x="' + (w - 8) + '" y="' + (gy + 4) + '" text-anchor="end" fill="#d4bc9e" font-size="13">' + Math.round(price) + '</text>');
+        bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="var(--edge)"></line>');
+        bits.push('<text x="' + (w - 8) + '" y="' + (gy + 4) + '" text-anchor="end" fill="var(--secondary,#d4bc9e)" font-size="13">' + Math.round(price) + '</text>');
       }
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
         var xc = padL + i * slot + slot / 2;
         var bw = Math.max(2.4, slot * 0.55);
         bits.push('<line x1="' + xc + '" y1="' + y(bar.h) + '" x2="' + xc + '" y2="' + y(bar.l) + '" stroke="' + color + '"></line>');
         bits.push('<rect x="' + (xc - bw / 2) + '" y="' + Math.min(y(bar.o), y(bar.c)) + '" width="' + bw + '" height="' + Math.max(1.3, Math.abs(y(bar.c) - y(bar.o))) + '" fill="' + color + '"></rect>');
-        if (i % 12 === 0) bits.push('<text x="' + xc + '" y="408" fill="#b7aac8" font-size="12">' + (i + 1) + '</text>');
-        if (state.a && state.a.index === i) bits.push('<circle cx="' + xc + '" cy="' + y(state.a.price) + '" r="6" fill="none" stroke="#f4cb82" stroke-width="2"></circle>');
-        if (state.b && state.b.index === i) bits.push('<circle cx="' + xc + '" cy="' + y(state.b.price) + '" r="6" fill="none" stroke="#8eb4ff" stroke-width="2"></circle>');
+        if (i % 12 === 0) bits.push('<text x="' + xc + '" y="408" fill="var(--secondary,#b7aac8)" font-size="12">' + (i + 1) + '</text>');
+        if (state.a && state.a.index === i) bits.push('<circle cx="' + xc + '" cy="' + y(state.a.price) + '" r="6" fill="none" stroke="var(--chart-gold,#f4cb82)" stroke-width="2"></circle>');
+        if (state.b && state.b.index === i) bits.push('<circle cx="' + xc + '" cy="' + y(state.b.price) + '" r="6" fill="none" stroke="var(--chart-blue,#8eb4ff)" stroke-width="2"></circle>');
       });
       var showRatio = { 0: true, 0.382: true, 0.5: true, 0.618: true, 1: true };
       var shownLines = drawn && drawn.lines ? drawn.lines.filter(function (line) { return showRatio[line.r]; }).slice().sort(function (p, q) { return q.price - p.price; }) : [];
@@ -2869,13 +2869,13 @@
       }
       shownLines.forEach(function (line) {
         var yy = y(line.price);
-        bits.push('<line x1="' + padL + '" y1="' + yy + '" x2="' + (w - padR) + '" y2="' + yy + '" stroke="#f0d59a" stroke-width="1.4"></line>');
-        bits.push('<text x="' + (padL + 6) + '" y="' + (yy - 4) + '" fill="#f0d59a" font-size="13">' + line.r + '  ' + Math.round(line.price) + '</text>');
+        bits.push('<line x1="' + padL + '" y1="' + yy + '" x2="' + (w - padR) + '" y2="' + yy + '" stroke="var(--chart-gold,#f0d59a)" stroke-width="1.4"></line>');
+        bits.push('<text x="' + (padL + 6) + '" y="' + (yy - 4) + '" fill="var(--chart-gold,#f0d59a)" font-size="13">' + line.r + '  ' + Math.round(line.price) + '</text>');
       });
       if (state.a && state.b && state.a.price !== state.b.price) {
         var ax = padL + state.a.index * slot + slot / 2;
         var bx = padL + state.b.index * slot + slot / 2;
-        bits.push('<line x1="' + ax + '" y1="' + y(state.a.price) + '" x2="' + bx + '" y2="' + y(state.b.price) + '" stroke="#ffffff" stroke-width="1.4"></line>');
+        bits.push('<line x1="' + ax + '" y1="' + y(state.a.price) + '" x2="' + bx + '" y2="' + y(state.b.price) + '" stroke="var(--copy,#ffffff)" stroke-width="1.4"></line>');
       }
       draw.forEach(function (bar, i) {
         bits.push('<rect data-bar="' + i + '" x="' + (padL + i * slot) + '" y="' + top + '" width="' + slot + '" height="' + plotH + '" fill="transparent"></rect>');
@@ -2885,10 +2885,10 @@
         var xc = padL + point.index * slot + slot / 2;
         var yy = y(point.price);
         bits.push('<circle data-handle="' + which + '" cx="' + xc + '" cy="' + yy + '" r="16" fill="transparent"></circle>');
-        bits.push('<circle cx="' + xc + '" cy="' + yy + '" r="6" fill="' + color + '" stroke="#120e21" stroke-width="2"></circle>');
+        bits.push('<circle cx="' + xc + '" cy="' + yy + '" r="6" fill="' + color + '" stroke="var(--paper,#120e21)" stroke-width="2"></circle>');
       }
-      handle('a', state.a, '#f4cb82');
-      handle('b', state.b, '#8eb4ff');
+      handle('a', state.a, 'var(--chart-gold,#f4cb82)');
+      handle('b', state.b, 'var(--chart-blue,#8eb4ff)');
       bits.push('</svg>');
       var hint = state.a == null
         ? (state.dir === 'up' ? (zh ? '按住这段低点，拖到高点后松开。也可以先点低点，再点高点。' : 'Press this swing’s low and drag to the high. You can also tap the low, then the high.') : (zh ? '按住这段高点，拖到低点后松开。' : 'Press this swing’s high and drag to the low.'))
@@ -3333,7 +3333,7 @@
       var slot = (w - padL - future) / Math.max(draw.length, 1);
       function xAt(i) { return padL + i * slot + slot / 2; }
       var bits = ['<svg viewBox="0 0 ' + w + ' ' + h + '" role="img">'];
-      bits.push('<rect width="' + w + '" height="' + h + '" fill="#120e21"></rect>');
+      bits.push('<rect width="' + w + '" height="' + h + '" fill="var(--paper,#120e21)"></rect>');
       if (state.fvg) info.fvgs.forEach(function (zone) {
         var y1 = y(zone.high);
         var y2 = y(zone.low);
@@ -3346,19 +3346,19 @@
         var x1 = padL + zone.i * slot;
         var x2 = end == null ? (w - 14) : Math.max(x1 + slot * 2, padL + end * slot + slot * 0.7);
         var bull = zone.dir === 'up';
-        var fill = bull ? '#3aab88' : '#c16b78';
-        var ink = bull ? '#8bd5ba' : '#e6a1a9';
+        var fill = bull ? 'var(--chart-up,#3aab88)' : 'var(--chart-down,#c16b78)';
+        var ink = bull ? 'var(--chart-up,#8bd5ba)' : 'var(--chart-down,#e6a1a9)';
         bits.push('<rect x="' + x1 + '" y="' + Math.min(y1, y2) + '" width="' + (x2 - x1) + '" height="' + Math.max(2, Math.abs(y2 - y1)) + '" rx="2" fill="' + fill + '" fill-opacity="0.22" stroke="' + fill + '" stroke-opacity="0.55" stroke-width="1"></rect>');
         bits.push('<text x="' + (x1 + 6) + '" y="' + (Math.min(y1, y2) + 14) + '" fill="' + ink + '" font-size="11" font-weight="700">FVG</text>');
       });
       draw.forEach(function (bar, i) {
         var up = bar.c >= bar.o;
-        var color = up ? '#1f8a4d' : '#d4534e';
+        var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
         var xc = xAt(i);
         var bw = Math.max(1.8, slot * 0.62);
         bits.push('<line x1="' + xc + '" y1="' + y(bar.h) + '" x2="' + xc + '" y2="' + y(bar.l) + '" stroke="' + color + '"></line>');
         bits.push('<rect x="' + (xc - bw / 2) + '" y="' + Math.min(y(bar.o), y(bar.c)) + '" width="' + bw + '" height="' + Math.max(1.2, Math.abs(y(bar.c) - y(bar.o))) + '" fill="' + color + '"></rect>');
-        if (i % 12 === 0) bits.push('<text x="' + xc + '" y="448" fill="#b7aac8" font-size="12">' + (zh ? '第' + (i + 1) + '根' : '#' + (i + 1)) + '</text>');
+        if (i % 12 === 0) bits.push('<text x="' + xc + '" y="448" fill="var(--secondary,#b7aac8)" font-size="12">' + (zh ? '第' + (i + 1) + '根' : '#' + (i + 1)) + '</text>');
       });
       var placed = [];
       function mark(item, name, color) {
@@ -3380,8 +3380,8 @@
         bits.push('<text x="' + lx + '" y="' + ly + '" text-anchor="middle" fill="' + color + '" font-size="12" font-weight="700">' + name + '</text>');
       }
       if (state.structure) {
-        info.bos.forEach(function (item) { mark(item, 'BOS', '#748ca8'); });
-        info.choch.forEach(function (item) { mark(item, 'CHoCH', '#b28b58'); });
+        info.bos.forEach(function (item) { mark(item, 'BOS', 'var(--secondary,#748ca8)'); });
+        info.choch.forEach(function (item) { mark(item, 'CHoCH', 'var(--chart-gold,#b28b58)'); });
       }
       bits.push('</svg>');
       var note = zh ? '标签跟着已经走出来的 K 线出现。它不保证下一根。' : 'The marks show up on candles that have already printed. They do not promise the next one.';
@@ -3392,7 +3392,7 @@
           : 'For BOS and CHoCH, the dashed line runs from the high or low that breaks to the candle whose close passes it.<br>The FVG box runs right from the gap. It stops when price fills it, and it runs to the right edge when price does not.') + '</p>' +
         '<p class="a1-checks"><label><input type="checkbox" data-layer="structure"' + (state.structure ? ' checked' : '') + '> BOS / CHoCH</label> <label><input type="checkbox" data-layer="fvg"' + (state.fvg ? ' checked' : '') + '> FVG</label></p>' +
         '<div class="smc-scroll">' + bits.join('') + '</div>' +
-        '<p class="star-key"><span style="color:#748ca8">BOS</span><span style="color:#b28b58">CHoCH</span><span style="color:#8bd5ba">FVG</span></p>' +
+        '<p class="star-key"><span style="color:var(--secondary,#748ca8)">BOS</span><span style="color:var(--chart-gold,#b28b58)">CHoCH</span><span style="color:var(--chart-up,#8bd5ba)">FVG</span></p>' +
         '<div class="a1-modes"><button type="button" data-move="play">' + (state.playing ? (zh ? '暂停' : 'Pause') : (zh ? '播放' : 'Play')) + '</button><button type="button" data-move="reset">' + (zh ? '重新开始' : 'Start again') + '</button><span>' + state.shown + ' / ' + bars.length + '</span></div>' +
         '<p class="a2-readout">' + note + '</p></div>';
     }

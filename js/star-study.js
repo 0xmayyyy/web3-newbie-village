@@ -41,26 +41,26 @@
     function y(p) { return padT + (max - p) / (max - min) * plotH; }
     var slot = (w - padL - padR) / bars.length;
     var bits = ['<svg class="a1-svg star-study" viewBox="0 0 ' + w + ' ' + h + '" role="img">'];
-    bits.push('<rect width="' + w + '" height="' + h + '" fill="#120e21"></rect>');
+    bits.push('<rect width="' + w + '" height="' + h + '" fill="var(--paper,#120e21)"></rect>');
     for (var g = 0; g < 4; g++) {
       var price = min + (max - min) * g / 3;
       var gy = y(price);
-      bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="rgba(230,199,158,.18)"></line>');
-      bits.push('<text x="' + (w - 6) + '" y="' + (gy + 4) + '" text-anchor="end" fill="#d4bc9e" font-size="11">' + fmt(price, 2) + '</text>');
+      bits.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="var(--edge)"></line>');
+      bits.push('<text x="' + (w - 6) + '" y="' + (gy + 4) + '" text-anchor="end" fill="var(--secondary,#d4bc9e)" font-size="11">' + fmt(price, 2) + '</text>');
     }
     (extra.levels || []).forEach(function (lv) {
       var yy = y(lv.price);
-      bits.push('<line x1="' + padL + '" y1="' + yy + '" x2="' + (w - padR) + '" y2="' + yy + '" stroke="#e6c79e" stroke-dasharray="4 3"></line>');
-      bits.push('<text x="' + padL + '" y="' + (yy - 3) + '" fill="#f0d59a" font-size="11">' + esc(lv.label) + '</text>');
+      bits.push('<line x1="' + padL + '" y1="' + yy + '" x2="' + (w - padR) + '" y2="' + yy + '" stroke="var(--chart-gold,#e6c79e)" stroke-dasharray="4 3"></line>');
+      bits.push('<text x="' + padL + '" y="' + (yy - 3) + '" fill="var(--chart-gold,#f0d59a)" font-size="11">' + esc(lv.label) + '</text>');
     });
     if (extra.zone) {
       var y1 = y(extra.zone.high);
       var y2 = y(extra.zone.low);
-      bits.push('<rect x="' + padL + '" y="' + Math.min(y1, y2) + '" width="' + (w - padL - padR) + '" height="' + Math.abs(y2 - y1) + '" fill="rgba(230,199,158,.18)"></rect>');
+      bits.push('<rect x="' + padL + '" y="' + Math.min(y1, y2) + '" width="' + (w - padL - padR) + '" height="' + Math.abs(y2 - y1) + '" fill="var(--chart-gold)" fill-opacity=".14"></rect>');
     }
     bars.forEach(function (bar, i) {
       var up = bar.c >= bar.o;
-      var color = up ? '#1f8a4d' : '#d4534e';
+      var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
       var x = padL + i * slot;
       var xc = x + slot / 2;
       var bw = Math.max(3, slot * 0.62);
@@ -69,7 +69,7 @@
       bits.push('<line x1="' + xc + '" y1="' + y(bar.h) + '" x2="' + xc + '" y2="' + y(bar.l) + '" stroke="' + color + '" stroke-width="1.4"></line>');
       bits.push('<rect x="' + (xc - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + bh + '" fill="' + color + '"></rect>');
       if (bars.length <= 12) {
-        bits.push('<text x="' + xc + '" y="' + (h - 6) + '" text-anchor="middle" fill="#b7aac8" font-size="10">' + (i + 1) + '</text>');
+        bits.push('<text x="' + xc + '" y="' + (h - 6) + '" text-anchor="middle" fill="var(--secondary,#b7aac8)" font-size="10">' + (i + 1) + '</text>');
       }
     });
     (extra.lines || []).forEach(function (line) {
@@ -81,7 +81,7 @@
     });
     if (extra.pane) {
       var py = plotH + padT + 8;
-      bits.push('<text x="' + padL + '" y="' + (py + 14) + '" fill="#f0d59a" font-size="12">' + esc(extra.pane.label) + '</text>');
+      bits.push('<text x="' + padL + '" y="' + (py + 14) + '" fill="var(--chart-gold,#f0d59a)" font-size="12">' + esc(extra.pane.label) + '</text>');
       var pvals = extra.pane.values.filter(function (v) { return v != null; });
       if (!pvals.length) pvals = [0];
       var pmin = Math.min.apply(null, pvals.concat([0]));
@@ -89,14 +89,14 @@
       if (pmin === pmax) { pmin -= 1; pmax += 1; }
       function yp(v) { return py + 22 + (pmax - v) / (pmax - pmin) * 70; }
       var zero = yp(0);
-      bits.push('<line x1="' + padL + '" y1="' + zero + '" x2="' + (w - padR) + '" y2="' + zero + '" stroke="rgba(230,199,158,.35)"></line>');
+      bits.push('<line x1="' + padL + '" y1="' + zero + '" x2="' + (w - padR) + '" y2="' + zero + '" stroke="var(--chart-gold)" stroke-opacity=".35"></line>');
       extra.pane.series.forEach(function (series) {
         if (series.bars) {
           series.values.forEach(function (v, i) {
             if (v == null || i >= bars.length) return;
             var xc = padL + i * slot + slot / 2;
             var yv = yp(v);
-            var color = v >= 0 ? '#1f8a4d' : '#d4534e';
+            var color = v >= 0 ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
             bits.push('<line x1="' + xc + '" y1="' + zero + '" x2="' + xc + '" y2="' + yv + '" stroke="' + color + '" stroke-width="' + Math.max(2, slot * 0.45) + '"></line>');
           });
         } else {
@@ -123,7 +123,7 @@
   function legend(lang) {
     var up = lang === 'en' ? 'Green (up)' : '绿色（涨）';
     var down = lang === 'en' ? 'Red (down)' : '红色（跌）';
-    return '<p class="a2-window"><span style="color:#1f8a4d">' + up + '</span> · <span style="color:#d4534e">' + down + '</span></p>';
+    return '<p class="a2-window"><span style="color:var(--chart-up,#1f8a4d)">' + up + '</span> · <span style="color:var(--chart-down,#d4534e)">' + down + '</span></p>';
   }
 
   function emaSeed(closes, n) {
@@ -359,21 +359,21 @@
       });
       if (state.cursor != null) {
         var cx = plot.x(state.cursor);
-        bits.push('<line x1="' + cx.toFixed(1) + '" y1="16" x2="' + cx.toFixed(1) + '" y2="' + (h - 12) + '" stroke="rgba(240,213,154,.8)" stroke-dasharray="3 3"></line>');
+        bits.push('<line x1="' + cx.toFixed(1) + '" y1="16" x2="' + cx.toFixed(1) + '" y2="' + (h - 12) + '" stroke="var(--chart-gold)" stroke-opacity=".8" stroke-dasharray="3 3"></line>');
       }
       if (kind === 'ema') {
         var lines = [];
-        if (state.fast) lines.push({ values: pack.e20, color: '#f4cb82', width: 2.6, label: 'EMA20' });
-        if (state.slow) lines.push({ values: pack.e50, color: '#8eb4ff', width: 2.4, label: 'EMA50', dash: true });
+        if (state.fast) lines.push({ values: pack.e20, color: 'var(--chart-gold,#f4cb82)', width: 2.6, label: 'EMA20' });
+        if (state.slow) lines.push({ values: pack.e50, color: 'var(--chart-blue,#8eb4ff)', width: 2.4, label: 'EMA50', dash: true });
         lineSvg({ bits: bits, w: w, h: h, padL: 8, padR: 58, top: 16, plotH: priceH, n: bars.length, min: geom.min, max: geom.max, centers: true, series: lines });
       } else if (kind === 'boll') {
         var upper = pack.band.map(function (b) { return b && b.upper; });
         var mid = pack.band.map(function (b) { return b && b.mid; });
         var lower = pack.band.map(function (b) { return b && b.lower; });
         lineSvg({ bits: bits, w: w, h: h, padL: 8, padR: 52, top: 16, plotH: priceH, n: bars.length, min: geom.min, max: geom.max, centers: true, series: [
-          { values: upper, color: '#8eb4ff', width: 2.2, label: zh ? '上轨' : 'Upper' },
-          { values: mid, color: '#f4cb82', width: 2.4, label: zh ? '中轨' : 'Mid' },
-          { values: lower, color: '#d7b4ff', width: 2.2, label: zh ? '下轨' : 'Lower' }
+          { values: upper, color: 'var(--chart-blue,#8eb4ff)', width: 2.2, label: zh ? '上轨' : 'Upper' },
+          { values: mid, color: 'var(--chart-gold,#f4cb82)', width: 2.4, label: zh ? '中轨' : 'Mid' },
+          { values: lower, color: 'var(--chart-violet,#d7b4ff)', width: 2.2, label: zh ? '下轨' : 'Lower' }
         ] });
       } else if (kind === 'macd') {
         var pool = pack.macd.dif.concat(pack.macd.dea, pack.macd.hist, [0]).filter(function (v) { return v != null; });
@@ -386,8 +386,8 @@
           guides: [{ value: 0, label: zh ? '0 零轴' : '0 zero' }],
           series: [
             { values: pack.macd.hist, bars: true },
-            { values: state.fast ? pack.macd.dif : [], color: '#f4cb82', width: 2.4, label: 'DIF' },
-            { values: state.slow ? pack.macd.dea : [], color: '#8eb4ff', width: 2.2, label: 'DEA' }
+            { values: state.fast ? pack.macd.dif : [], color: 'var(--chart-gold,#f4cb82)', width: 2.4, label: 'DIF' },
+            { values: state.slow ? pack.macd.dea : [], color: 'var(--chart-blue,#8eb4ff)', width: 2.2, label: 'DEA' }
           ]
         });
       } else {
@@ -399,17 +399,17 @@
             { value: 50, label: '50' },
             { value: 30, label: zh ? '30 超卖' : '30 oversold' }
           ],
-          series: [{ values: pack.rsi, color: '#f4cb82', width: 2.6, label: 'RSI(14)' }]
+          series: [{ values: pack.rsi, color: 'var(--chart-gold,#f4cb82)', width: 2.6, label: 'RSI(14)' }]
         });
       }
       bits.push('</svg>');
       var keys = kind === 'boll'
-        ? [{ color: '#8eb4ff', label: zh ? '上轨 SMA20+2σ' : 'Upper SMA20+2σ' }, { color: '#f4cb82', label: zh ? '中轨 SMA20' : 'Middle SMA20' }, { color: '#d7b4ff', label: zh ? '下轨 SMA20−2σ' : 'Lower SMA20−2σ' }]
+        ? [{ color: 'var(--chart-blue,#8eb4ff)', label: zh ? '上轨 SMA20+2σ' : 'Upper SMA20+2σ' }, { color: 'var(--chart-gold,#f4cb82)', label: zh ? '中轨 SMA20' : 'Middle SMA20' }, { color: 'var(--chart-violet,#d7b4ff)', label: zh ? '下轨 SMA20−2σ' : 'Lower SMA20−2σ' }]
         : kind === 'ema'
-        ? [{ color: '#1f8a4d', label: zh ? '绿色 K 线（涨）' : 'Green candle, up' }, { color: '#d4534e', label: zh ? '红色 K 线（跌）' : 'Red candle, down' }, { color: '#f4cb82', label: zh ? 'EMA20（快线，实线）' : 'EMA20 (fast, solid)' }, { color: '#8eb4ff', label: zh ? 'EMA50（慢线，虚线）' : 'EMA50 (slow, dashed)' }]
+        ? [{ color: 'var(--chart-up,#1f8a4d)', label: zh ? '绿色 K 线（涨）' : 'Green candle, up' }, { color: 'var(--chart-down,#d4534e)', label: zh ? '红色 K 线（跌）' : 'Red candle, down' }, { color: 'var(--chart-gold,#f4cb82)', label: zh ? 'EMA20（快线，实线）' : 'EMA20 (fast, solid)' }, { color: 'var(--chart-blue,#8eb4ff)', label: zh ? 'EMA50（慢线，虚线）' : 'EMA50 (slow, dashed)' }]
         : kind === 'macd'
-          ? [{ color: '#f4cb82', label: zh ? 'DIF（12/26）' : 'DIF (12/26)' }, { color: '#8eb4ff', label: zh ? 'DEA（9）' : 'DEA (9)' }, { color: '#1f8a4d', label: zh ? '柱子 DIF−DEA' : 'Histogram DIF−DEA' }]
-          : [{ color: '#f4cb82', label: 'RSI(14)' }, { color: '#f0d59a', label: zh ? '30 / 50 / 70 参考线' : '30 / 50 / 70 guides' }];
+          ? [{ color: 'var(--chart-gold,#f4cb82)', label: zh ? 'DIF（12/26）' : 'DIF (12/26)' }, { color: 'var(--chart-blue,#8eb4ff)', label: zh ? 'DEA（9）' : 'DEA (9)' }, { color: 'var(--chart-up,#1f8a4d)', label: zh ? '柱子 DIF−DEA' : 'Histogram DIF−DEA' }]
+          : [{ color: 'var(--chart-gold,#f4cb82)', label: 'RSI(14)' }, { color: 'var(--chart-gold,#f0d59a)', label: zh ? '30 / 50 / 70 参考线' : '30 / 50 / 70 guides' }];
       var buttons = scenes.map(function (item) {
         return '<button type="button" data-scene="' + item.id + '" aria-pressed="' + (item.id === state.scene) + '">' + (zh ? item.zh : item.en) + '</button>';
       }).join('');
@@ -556,7 +556,7 @@
       bits.push('<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + yy.toFixed(1) + '" stroke="' + (g.color || 'rgba(230,199,158,.45)') + '" stroke-dasharray="4 3"></line>');
       if (g.label) {
         var rightLabel = opts.labelSide === 'right';
-        bits.push('<text x="' + (rightLabel ? (w - 6) : (padL + 2)) + '" y="' + (yy - 4) + '" text-anchor="' + (rightLabel ? 'end' : 'start') + '" fill="#f0d59a" font-size="13" font-family="sans-serif">' + esc(g.label) + '</text>');
+        bits.push('<text x="' + (rightLabel ? (w - 6) : (padL + 2)) + '" y="' + (yy - 4) + '" text-anchor="' + (rightLabel ? 'end' : 'start') + '" fill="var(--chart-gold,#f0d59a)" font-size="13" font-family="sans-serif">' + esc(g.label) + '</text>');
       }
     });
     (opts.series || []).forEach(function (series) {
@@ -567,7 +567,7 @@
           var yv = y(v);
           var zero = y(0);
           var bw = Math.max(2, (w - padL - padR) / Math.max(n, 1) * 0.55);
-          bits.push('<line x1="' + xc.toFixed(1) + '" y1="' + zero.toFixed(1) + '" x2="' + xc.toFixed(1) + '" y2="' + yv.toFixed(1) + '" stroke="' + (v >= 0 ? '#1f8a4d' : '#d4534e') + '" stroke-width="' + bw.toFixed(1) + '"></line>');
+          bits.push('<line x1="' + xc.toFixed(1) + '" y1="' + zero.toFixed(1) + '" x2="' + xc.toFixed(1) + '" y2="' + yv.toFixed(1) + '" stroke="' + (v >= 0 ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)') + '" stroke-width="' + bw.toFixed(1) + '"></line>');
         });
         return;
       }
@@ -595,7 +595,7 @@
   function drawCandles(bits, bars, x, y, slot) {
     bars.forEach(function (bar, i) {
       var up = bar.c >= bar.o;
-      var color = up ? '#1f8a4d' : '#d4534e';
+      var color = up ? 'var(--chart-up,#1f8a4d)' : 'var(--chart-down,#d4534e)';
       var xc = x(i);
       var bw = Math.max(2.2, slot * 0.62);
       var top = Math.min(y(bar.o), y(bar.c));
@@ -605,7 +605,7 @@
     });
   }
   function openSvg(w, h, label) {
-    return '<svg class="a1-svg star-study" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '"><rect width="' + w + '" height="' + h + '" fill="#120e21"></rect>';
+    return '<svg class="a1-svg star-study" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '"><rect width="' + w + '" height="' + h + '" fill="var(--paper,#120e21)"></rect>';
   }
   function emaSvg(bars, fast, slow, fastN, slowN, lang) {
     var w = 360;
@@ -628,15 +628,15 @@
     var plot = lineSvg(Object.assign({}, geom, { series: [] }));
     drawCandles(bits, bars, plot.x, plot.y, plot.slot);
     lineSvg(Object.assign({}, geom, { series: [
-      { values: fast, color: '#f4cb82', width: 2.6, label: fastTag },
-      { values: slow, color: '#8eb4ff', width: 2.6, label: slowTag }
+      { values: fast, color: 'var(--chart-gold,#f4cb82)', width: 2.6, label: fastTag },
+      { values: slow, color: 'var(--chart-blue,#8eb4ff)', width: 2.6, label: slowTag }
     ] }));
     bits.push('</svg>');
     return bits.join('') + keyRow([
-      { color: '#1f8a4d', label: lang === 'en' ? 'Green candle, up' : '绿色 K 线（涨）' },
-      { color: '#d4534e', label: lang === 'en' ? 'Red candle, down' : '红色 K 线（跌）' },
-      { color: '#f4cb82', label: fastName },
-      { color: '#8eb4ff', label: slowName }
+      { color: 'var(--chart-up,#1f8a4d)', label: lang === 'en' ? 'Green candle, up' : '绿色 K 线（涨）' },
+      { color: 'var(--chart-down,#d4534e)', label: lang === 'en' ? 'Red candle, down' : '红色 K 线（跌）' },
+      { color: 'var(--chart-gold,#f4cb82)', label: fastName },
+      { color: 'var(--chart-blue,#8eb4ff)', label: slowName }
     ]);
   }
   function macdSvg(bars, pack, lang) {
@@ -654,7 +654,7 @@
     min -= span * 0.08;
     max += span * 0.12;
     var bits = [openSvg(w, h, lang === 'en' ? 'Teaching candles with MACD 12/26/9' : '教学图：蜡烛 K 线，以及 MACD（12、26、9）')];
-    bits.push('<text x="8" y="16" fill="#d4bc9e" font-size="13" font-family="sans-serif">' + (lang === 'en' ? 'Candles' : '蜡烛 K 线') + '</text>');
+    bits.push('<text x="8" y="16" fill="var(--secondary,#d4bc9e)" font-size="13" font-family="sans-serif">' + (lang === 'en' ? 'Candles' : '蜡烛 K 线') + '</text>');
     var priceGeom = { bits: bits, w: w, h: h, padL: padL, padR: padR, top: 22, plotH: 156, n: bars.length, min: min, max: max, centers: true };
     var pricePlot = lineSvg(Object.assign({}, priceGeom, { series: [] }));
     drawCandles(bits, bars, pricePlot.x, pricePlot.y, pricePlot.slot);
@@ -670,8 +670,8 @@
       guides: [{ value: 0, label: lang === 'en' ? '0 zero' : '0 零轴', color: 'rgba(240,213,154,.7)' }],
       series: [
         { values: pack.hist, bars: true },
-        { values: pack.dif, color: '#f4cb82', width: 2.4, label: 'DIF' },
-        { values: pack.dea, color: '#8eb4ff', width: 2.4, label: 'DEA' }
+        { values: pack.dif, color: 'var(--chart-gold,#f4cb82)', width: 2.4, label: 'DIF' },
+        { values: pack.dea, color: 'var(--chart-blue,#8eb4ff)', width: 2.4, label: 'DEA' }
       ]
     });
     var i;
@@ -684,21 +684,21 @@
       if (!kind) continue;
       var cx = plot.x(i);
       var cy = plot.y((pack.dif[i] + pack.dea[i]) / 2);
-      var color = kind === '金叉' || kind === 'Golden' ? '#f4cb82' : '#ff8f88';
+      var color = kind === '金叉' || kind === 'Golden' ? 'var(--chart-gold,#f4cb82)' : 'var(--chart-down,#ff8f88)';
       var ty = cy - 22;
       if (ty < macdTop + 16) ty = cy + 22;
       var tw = Math.max(36, kind.length * 15);
       bits.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5" fill="' + color + '"></circle>');
-      bits.push('<rect x="' + (cx - tw / 2).toFixed(1) + '" y="' + (ty - 14).toFixed(1) + '" width="' + tw + '" height="18" rx="8" fill="#1b1428" stroke="' + color + '"></rect>');
+      bits.push('<rect x="' + (cx - tw / 2).toFixed(1) + '" y="' + (ty - 14).toFixed(1) + '" width="' + tw + '" height="18" rx="8" fill="var(--paper,#1b1428)" stroke="' + color + '"></rect>');
       bits.push('<text x="' + cx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" fill="' + color + '" font-size="13" font-weight="700" font-family="sans-serif">' + kind + '</text>');
     }
     bits.push('</svg>');
     return bits.join('') + keyRow([
-      { color: '#1f8a4d', label: lang === 'en' ? 'Green candle, up' : '绿色 K 线（涨）' },
-      { color: '#d4534e', label: lang === 'en' ? 'Red candle, down' : '红色 K 线（跌）' },
-      { color: '#f4cb82', label: lang === 'en' ? 'DIF (EMA12−EMA26)' : 'DIF（12/26）' },
-      { color: '#8eb4ff', label: lang === 'en' ? 'DEA (EMA9 of DIF)' : 'DEA（9）' },
-      { color: '#1f8a4d', label: lang === 'en' ? 'Histogram, DIF−DEA' : '柱子（DIF−DEA）' }
+      { color: 'var(--chart-up,#1f8a4d)', label: lang === 'en' ? 'Green candle, up' : '绿色 K 线（涨）' },
+      { color: 'var(--chart-down,#d4534e)', label: lang === 'en' ? 'Red candle, down' : '红色 K 线（跌）' },
+      { color: 'var(--chart-gold,#f4cb82)', label: lang === 'en' ? 'DIF (EMA12−EMA26)' : 'DIF（12/26）' },
+      { color: 'var(--chart-blue,#8eb4ff)', label: lang === 'en' ? 'DEA (EMA9 of DIF)' : 'DEA（9）' },
+      { color: 'var(--chart-up,#1f8a4d)', label: lang === 'en' ? 'Histogram, DIF−DEA' : '柱子（DIF−DEA）' }
     ]);
   }
   function rsiSvg(bars, values, lang) {
@@ -710,11 +710,11 @@
     var min = Math.min.apply(null, extremes);
     var max = Math.max.apply(null, extremes);
     var span = max - min || 1;
-    bits.push('<text x="8" y="16" fill="#d4bc9e" font-size="13" font-family="sans-serif">' + (lang === 'en' ? 'Candles, for reference' : '蜡烛 K 线，只作对照') + '</text>');
+    bits.push('<text x="8" y="16" fill="var(--secondary,#d4bc9e)" font-size="13" font-family="sans-serif">' + (lang === 'en' ? 'Candles, for reference' : '蜡烛 K 线，只作对照') + '</text>');
     var priceGeom = { bits: bits, w: w, h: h, padL: 8, padR: 12, top: 22, plotH: 96, n: bars.length, min: min - span * 0.08, max: max + span * 0.12, centers: true };
     var pricePlot = lineSvg(Object.assign({}, priceGeom, { series: [] }));
     drawCandles(bits, bars, pricePlot.x, pricePlot.y, pricePlot.slot);
-    bits.push('<text x="8" y="150" fill="#f0d59a" font-size="15" font-weight="700" font-family="sans-serif">RSI(14)</text>');
+    bits.push('<text x="8" y="150" fill="var(--chart-gold,#f0d59a)" font-size="15" font-weight="700" font-family="sans-serif">RSI(14)</text>');
     var first = 0;
     var vi;
     for (vi = 0; vi < values.length; vi++) if (values[vi] != null) { first = vi; break; }
@@ -727,14 +727,14 @@
         { value: 70, label: lang === 'en' ? '70 overbought' : '70 超买' },
         { value: 30, label: lang === 'en' ? '30 oversold' : '30 超卖' }
       ],
-      series: [{ values: rsiVals, color: '#f4cb82', width: 2.8, label: 'RSI(14)' }]
+      series: [{ values: rsiVals, color: 'var(--chart-gold,#f4cb82)', width: 2.8, label: 'RSI(14)' }]
     });
     bits.push('</svg>');
     return bits.join('') + keyRow([
-      { color: '#1f8a4d', label: lang === 'en' ? 'Green candle, up' : '绿色 K 线（涨）' },
-      { color: '#d4534e', label: lang === 'en' ? 'Red candle, down' : '红色 K 线（跌）' },
-      { color: '#f4cb82', label: 'RSI(14)' },
-      { color: '#f0d59a', label: lang === 'en' ? '70 overbought and 30 oversold' : '70 超买，30 超卖' }
+      { color: 'var(--chart-up,#1f8a4d)', label: lang === 'en' ? 'Green candle, up' : '绿色 K 线（涨）' },
+      { color: 'var(--chart-down,#d4534e)', label: lang === 'en' ? 'Red candle, down' : '红色 K 线（跌）' },
+      { color: 'var(--chart-gold,#f4cb82)', label: 'RSI(14)' },
+      { color: 'var(--chart-gold,#f0d59a)', label: lang === 'en' ? '70 overbought and 30 oversold' : '70 超买，30 超卖' }
     ]);
   }
 
@@ -1054,7 +1054,7 @@
         readout = 'RSI ' + rsiText(r[r.length - 1]);
       }
       return candleSvg(bars, {
-        pane: { label: 'RSI(14)', values: r, series: [{ values: r, color: '#e6c79e' }] }
+        pane: { label: 'RSI(14)', values: r, series: [{ values: r, color: 'var(--chart-gold,#e6c79e)' }] }
       }) + '<p class="a2-readout">' + esc(readout) + '</p>';
     }
     if (study.kind === 'boll') {
@@ -1064,9 +1064,9 @@
       var lo = band.map(function (b) { return b && b.lower; });
       var last = band[band.length - 1];
       return candleSvg(bars, { lines: [
-        { values: up, color: '#8eb4ff' },
-        { values: mids, color: '#e6c79e' },
-        { values: lo, color: '#d7b4ff' }
+        { values: up, color: 'var(--chart-blue,#8eb4ff)' },
+        { values: mids, color: 'var(--chart-gold,#e6c79e)' },
+        { values: lo, color: 'var(--chart-violet,#d7b4ff)' }
       ] }) + '<p class="a2-readout">' + (last ? ('mid ' + fmt(last.mid, 3) + ' · upper ' + fmt(last.upper, 3) + ' · lower ' + fmt(last.lower, 3)) : '') + '</p>';
     }
     if (study.kind === 'fib') {

@@ -2,14 +2,16 @@
 .course-theme {display:none}
 body[data-course-theme] {
   --paper:#141c37; --oat:#0a1025; --bar:#1d2b50; --raised:#314474;
-  --copy:#f2f4ff; --secondary:#bbc7e5; --edge:#354b79; --emphasis:#f6d393;
+  --copy:#f2f4ff; --secondary:#c1cce4; --edge:#354b79; --emphasis:#eed2a0;
   --pressed:#f1ce93; --on-pressed:#1a203c;
+  --chart-gold:#f4cb82; --chart-blue:#8eb4ff; --chart-up:#4cceac; --chart-down:#f37b80; --chart-up-soft:#297e70; --chart-down-soft:#994952; --chart-violet:#c7afff;
   color-scheme:dark;
 }
 body[data-course-theme=day] {
   --paper:#fcfbf8; --oat:#f3f1ed; --bar:#f8f6f2; --raised:#ece6db;
-  --copy:#343330; --secondary:#77736c; --edge:#dedbd3; --emphasis:#946c45;
+  --copy:#343330; --secondary:#615d56; --edge:#dedbd3; --emphasis:#775336;
   --pressed:#775538; --on-pressed:#fffdf9;
+  --chart-gold:#985918; --chart-blue:#3c609b; --chart-up:#146b41; --chart-down:#a73538; --chart-up-soft:#69b592; --chart-down-soft:#e18e90; --chart-violet:#70479a;
   color-scheme:light;
 }
 body[data-course-theme] {
@@ -148,7 +150,7 @@ body[data-course-theme] #main .star-lesson :is(.star-stage button,.star-quiz but
 body[data-course-theme] #main .star-lesson :is(.star-stage button,.star-quiz button):is(.on,[aria-pressed=true],[aria-selected=true]):not(.is-right,.is-wrong) {
   background:var(--pressed);color:var(--on-pressed);border-color:var(--pressed);
 }
-body[data-course-theme] #main .star-stage :is(.a2-scroll,.a1-svg,.rsi-chart,.a4-sample svg) {background:#171719}
+body[data-course-theme] #main .star-stage :is(.a2-scroll,.a1-svg,.rsi-chart,.a4-sample svg) {background:var(--paper)}
 body[data-course-theme] #main .star-stage .rsi-axis {background:var(--oat)}
 
 /* Keep the reader controls and the illustration in the same palette. */
@@ -201,3 +203,29 @@ body[data-course-theme] #main .tools-reader :is(.tools-toc-label,.toc-btn .idx) 
 body[data-course-theme] #main .tools-reader .toc-btn.active {
   background:var(--raised)!important;box-shadow:inset 4px 0 0 var(--emphasis)!important;
 }
+
+/* Chapter navigation and quiz controls */
+body[data-course-theme] #main .sidebar .lesson-link.active {background:var(--raised)!important;color:var(--emphasis)!important}
+body[data-course-theme] #main .sidebar :is(.sidebar-label,.progress-caption) {color:var(--secondary)!important}
+body[data-course-theme=day] #main .lb-root .answer:not(.selected,.correct,.wrong) span {color:var(--emphasis)}
+body[data-course-theme=day] #main .lb-root .next-button:not(:disabled) {background:var(--pressed);color:var(--on-pressed)}
+
+/* Interactive charts, order book and liquidation calculator */
+body[data-course-theme] #star-chart input {accent-color:var(--pressed)}
+body[data-course-theme] #star-chart [data-check=fast] {accent-color:var(--chart-gold)}
+body[data-course-theme] #star-chart [data-check=slow] {accent-color:var(--chart-blue)}
+body[data-course-theme] #main #star-chart :is(.pc,.ob,.rsi-axis) {
+  background:var(--paper);border-color:var(--edge);color:var(--copy);
+}
+body[data-course-theme] #main #star-chart :is(.pc-head span,.pc-field,.pc-foot,.pc-line span,.ob-top span,.ob-hint,.ob-cols,.ob-tabs span,.ob-types span,.rsi-tick) {color:var(--secondary)}
+body[data-course-theme] #main #star-chart :is(.pc-note,.ob-note) {color:var(--copy)}
+body[data-course-theme] #main #star-chart :is(.pc-field input,.pc-field select,.pc-tabs,.ob-tabs,.ob-types) {
+  background:var(--bar);border-color:var(--edge);color:var(--copy);
+}
+body[data-course-theme] #main #star-chart .pc-result {background:var(--raised)}
+body[data-course-theme] #main #star-chart :is(.pc-calc,.pc button[aria-pressed=true],.ob-types .on,.ob-tabs .on) {
+  background:var(--pressed);border-color:var(--pressed);color:var(--on-pressed);
+}
+body[data-course-theme] #main #star-chart .ob-last {color:var(--emphasis)}
+body[data-course-theme] #main #star-chart :is(.pc-pos,.ob-row.bid span) {color:var(--chart-up)}
+body[data-course-theme] #main #star-chart :is(.pc-neg,.ob-row.ask span) {color:var(--chart-down)}
