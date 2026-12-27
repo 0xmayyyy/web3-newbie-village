@@ -1006,7 +1006,7 @@
     });
   }
 
-  // Text and table lessons use the same chapter list and typography as the basic courses.
+  // Advanced lessons use the same chapter list and typography as the basic courses.
   function advancedReader(main, api, chapter, chapterId, lesson) {
     var pack = uiPack(api.lang);
     var en = api.lang === 'en';
@@ -1033,21 +1033,26 @@
       '</ol></aside><div class="content-wrap"><div class="content course-reader">' + lessonTools(pack, api.esc) + '</div></div></div>';
     crumb.className='breadcrumb';
     root.querySelector('.content').append(crumb,article);
-    var hero = document.createElement('div');
-    hero.className = 'reader-intro';
-    var heading = document.createElement('h1');
-    var headingText = article.querySelector('h1').textContent;
-    heading.innerHTML = api.esc(headingText).replace(/：(?=.{5})/,'：<wbr>').replace(/进交易所|未平仓量|净流入|不等于|放量|换算|背离|市场|价格|买盘|流动性|使用者|项目|机构|交易|成交|解锁|日历|验证|风险|上涨|存入/g,'<span class="word-unit">$&</span>');
-    article.querySelector('h1').replaceWith(hero);
-    hero.innerHTML = '<div></div><div aria-hidden="true">' + art + '</div>';
-    hero.firstChild.append(heading,article.querySelector('.star-one'));
-    var listen = article.querySelector('.listen-bar');
-    if (listen) hero.firstChild.append(listen);
-    var scene = article.querySelector('.star-scene');
-    scene.querySelector('img').remove();
-    var definition=article.querySelector('.star-prose');
-    definition.querySelector('h3').textContent = scene.querySelector('h3').textContent;
-    scene.replaceWith(definition);
+    if (chapterId === '01' || chapterId === '02') {
+      // Preserve the chart lesson's scene, stage and original explanation order.
+      root.classList.add('chart-reader');
+    } else {
+      var hero = document.createElement('div');
+      hero.className = 'reader-intro';
+      var heading = document.createElement('h1');
+      var headingText = article.querySelector('h1').textContent;
+      heading.innerHTML = api.esc(headingText).replace(/：(?=.{5})/,'：<wbr>').replace(/进交易所|未平仓量|净流入|不等于|放量|换算|背离|市场|价格|买盘|流动性|使用者|项目|机构|交易|成交|解锁|日历|验证|风险|上涨|存入/g,'<span class="word-unit">$&</span>');
+      article.querySelector('h1').replaceWith(hero);
+      hero.innerHTML = '<div></div><div aria-hidden="true">' + art + '</div>';
+      hero.firstChild.append(heading,article.querySelector('.star-one'));
+      var listen = article.querySelector('.listen-bar');
+      if (listen) hero.firstChild.append(listen);
+      var scene = article.querySelector('.star-scene');
+      scene.querySelector('img').remove();
+      var definition=article.querySelector('.star-prose');
+      definition.querySelector('h3').textContent = scene.querySelector('h3').textContent;
+      scene.replaceWith(definition);
+    }
     bindTools(root, {});
     function progress() {
       var n=0;

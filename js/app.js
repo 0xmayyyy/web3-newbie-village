@@ -1424,7 +1424,10 @@
       if (id === '14') {
         toolsNav = '<div class="tools-shell"><button type="button" class="tools-toc-open" id="tools-toc-open" aria-expanded="false" aria-controls="tools-toc">' + esc(Academy.say('全部工具分类','All tool categories')) + ' ▾　' + (pos+1) + ' / ' + visible.length + '</button><div class="tools-scrim" id="tools-scrim" hidden></div><aside class="tools-toc" id="tools-toc"><p class="tools-toc-label">' + esc(c.title) + '</p><ol>' + visible.map(function (item, n) {
           return '<li><button type="button" class="toc-btn' + (item.i === cur.i ? ' active' : '') + '" data-sec="' + item.i + '"><span class="idx">' + ('0' + (n + 1)).slice(-2) + '</span><span>' + esc(item.s.title) + '</span></button></li>';
-        }).join('') + '</ol></aside><div class="tools-main">' + article + '</div></div>';
+        }).join('') + '</ol></aside><div class="tools-main">' +
+          '<a class="puny-tool" href="#/punycode"><strong>' + esc(t('nav.puny')) + '</strong><span>' +
+          esc(Academy.say('查看域名的 Unicode 和 Punycode 写法，检查易混字符。','Compare Unicode and Punycode domains and check for lookalike characters.')) +
+          '</span><b aria-hidden="true">→</b></a>' + article + '</div></div>';
       }
       main.innerHTML = '<div class="course-reader star-page' + (id === '14' ? ' tools-reader' : '') + '">' + lessonCrumb(planet, slot, c) + (toolsNav || article) + '</div>';
     }
@@ -2385,7 +2388,6 @@
     setHdr();
     if (!keep && h && h !== '#/' && !(m && m[2])) main.focus({ preventScroll: true });
     setNavOpen(false);
-    setMoreOpen(false);
     if (pendingAnchor) {
       var id = pendingAnchor;
       pendingAnchor = '';
@@ -2426,19 +2428,13 @@
     if (ico) ico.textContent = open ? '×' : '☰';
     applyChrome();
   }
-  function setMoreOpen(open) {
-    var panel = $('#more-menu'), btn = $('#nav-more');
-    if (!panel || !btn) return;
-    panel.classList.toggle('is-open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
   function markNav() {
     var h = currentHash();
     var m = h.match(/^#\/c\/(\d\d)/);
     var id = m ? m[1] : '';
     var onPlanet = /^#\/p\/(entry|safety|trade|wallet|world|chance)(?:\/|$)/.test(h);
     var key = 'explore';
-    if (/^#\/punycode/.test(h)) key = 'puny';
+    if (/^#\/punycode/.test(h)) key = 'tools';
     else if (/^#\/lab(?:$|[/?#])/.test(h)) key = 'lab';
     else if (/^#\/r\//.test(h)) key = 'courses';
     else if (id === '14') key = 'tools';
@@ -2451,8 +2447,6 @@
       if (a.getAttribute('data-nav') === key) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    var more = $('#nav-more');
-    if (more) more.classList.toggle('is-current', key === 'tools' || key === 'puny');
   }
   function syncNavTone() {
     var mode = document.body.dataset.courseTheme;
@@ -2527,15 +2521,8 @@
   $('#lang-en').addEventListener('click', function () { setLang('en'); });
   $('#nav-menu').addEventListener('click', function (e) {
     e.stopPropagation();
-    setMoreOpen(false);
     setNavOpen($('#nav-menu').getAttribute('aria-expanded') !== 'true');
   });
-  $('#nav-more').addEventListener('click', function (e) {
-    e.stopPropagation();
-    setNavOpen(false);
-    setMoreOpen($('#nav-more').getAttribute('aria-expanded') !== 'true');
-  });
-  $('#q-top').addEventListener('focus', function () { setMoreOpen(false); });
   document.addEventListener('click', function (e) {
     var skip = e.target.closest && e.target.closest('a.skip[href="#main"]');
     if (skip && pathToHash(location.pathname)) {
@@ -2548,7 +2535,6 @@
       e.preventDefault();
       goToAnchor(scrollA.getAttribute('data-scroll'));
       setNavOpen(false);
-      setMoreOpen(false);
       return;
     }
     var ex = e.target.closest('a[data-nav="explore"]');
@@ -2556,11 +2542,9 @@
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: prefersReduce() ? 'auto' : 'smooth' });
       setNavOpen(false);
-      setMoreOpen(false);
       return;
     }
     if ($('#site-nav') && $('#site-nav').classList.contains('is-open') && !e.target.closest('#site-nav') && !e.target.closest('#nav-menu')) setNavOpen(false);
-    if ($('#more-menu') && $('#more-menu').classList.contains('is-open') && !e.target.closest('#more-menu') && !e.target.closest('#nav-more')) setMoreOpen(false);
   });
   document.addEventListener('keydown', function (e) {
     if (exchangeShortcutsOpen()) {
@@ -2568,10 +2552,10 @@
       trapExchangeShortcuts(e);
       return;
     }
-    if (e.key === 'Escape') { setNavOpen(false); setMoreOpen(false); }
+    if (e.key === 'Escape') { setNavOpen(false); }
   });
   $('#site-nav').addEventListener('click', function (e) {
-    if (e.target.closest('a, button')) { setNavOpen(false); setMoreOpen(false); }
+    if (e.target.closest('a, button')) { setNavOpen(false); }
   });
   applyCourse();
   applyChrome();

@@ -1526,10 +1526,7 @@
       (next && next.status === 'live' ? '<a class="navbtn primary" href="#/star/' + chapterId + '/' + next.id + '">' + api.t('star.next') + '</a>' : '') +
       (next && next.status !== 'live' ? '<button type="button" class="navbtn" disabled>' + api.esc(L(next.title, lang)) + ' · ' + api.t('star.soon') + '</button>' : '') +
       '</div></article></div>';
-    var updateProgress;
-    if (lesson.study && ['panel','book','spotbook','liq','perpcalc'].indexOf(lesson.study.kind) >= 0) {
-      updateProgress = window.LESSON_BLOCKS.advancedReader(main, api, chapter, chapterId, lesson);
-    }
+    var updateProgress = window.LESSON_BLOCKS.advancedReader(main, api, chapter, chapterId, lesson);
     if (lesson.converter) window.EventTime.mount(main.querySelector('#event-time'), lang);
     var chartHost = document.getElementById('star-chart');
     if (chartHost && lesson.chart === 'a1') mountChart(chartHost, lang, api.t);
