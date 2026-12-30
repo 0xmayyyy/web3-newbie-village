@@ -9,7 +9,7 @@ const context={window:{}, document:{addEventListener(){}}};
 vm.runInNewContext(src.replace('  window.Lab = {',`window.check = {
   parseKlines,ema,macdCalc,macdVerdict,rsiWilder,bollinger,computeIndicators,detectTechAnnotations,
   detectRsiZoneEvents,detectDivergences,computeLedger,smcStructure,mergeCandles,closedCount,
-  oiHistoryPeriod,parseOpenInterestHist,oiChangeCode,oiReading,oiSignalCopy,oiStatusCopy
+  oiHistoryPeriod,parseOpenInterestHist,oiChangeCode,oiReading,oiIndicatorItem,state,oiSignalCopy,oiStatusCopy
 }; window.Lab = {`),context);
 const m=context.window.check;
 const flat=(n=30)=>Array.from({length:n},(_,i)=>({time:i,open:100,close:100,high:101,low:99,volume:10,closed:true}));
@@ -150,21 +150,12 @@ test('open interest uses aligned Binance history and does not invent a direction
   for(const bad of [null,{},[{timestamp:1000}],[{timestamp:1000,sumOpenInterest:'-1'}],[{timestamp:1000,sumOpenInterest:'1'},{timestamp:1000,sumOpenInterest:'2'}]]){
     assert.throws(()=>m.parseOpenInterestHist(bad));
   }
-  const candles=[
-    {openTime:1000,close:100,closed:true},
-    {openTime:2000,close:110,closed:true},
-    {openTime:3000,close:90,closed:false},
-    {openTime:4000,close:80,closed:true},
-  ];
-  const up=m.oiReading(candles,points);
-  assert.equal(up.status,'ok');
-  assert.equal(up.code,'up_up');
-  assert.equal(up.prevClose,100);
-  assert.equal(up.nowClose,110);
-  assert.equal(m.oiReading([
-    {openTime:1000,close:110,closed:true},
-    {openTime:2000,close:100,closed:true},
-  ],[{timestamp:1000,oi:9},{timestamp:2000,oi:8}]).code,'down_down');
+  for (const value of [null, '', ' ', false, []]) {
+    assert.throws(()=>m.parseOpenInterestHist([{timestamp:1000,sumOpenInterest:value}]));
+  }
+  const candles=[{openTime:1000,closeTime:1999,close:110,closed:true},
+    {openTime:2000,closeTime:2999,close:100,closed:true}];
+  assert.equal(m.oiReading(candles,[{timestamp:2000,oi:9},{timestamp:3000,oi:8}]).code,'down_down');
   assert.equal(m.oiChangeCode(1,2,5,4),'up_down');
   assert.equal(m.oiChangeCode(2,1,4,5),'down_up');
   assert.equal(m.oiChangeCode(1,1,4,5),'flat_up');
@@ -215,3 +206,32 @@ test('displayed SMC markers on the teaching tape do not move during replay',()=>
     }
   }
 });
+
+for (const [tf, minutes] of Object.entries({'5m':5,'15m':15,'1h':60,'4h':240,'1d':1440})) {
+  test('OI uses only the latest two exact close boundaries on '+tf,()=>{
+    const step=minutes*60000, start=Date.UTC(2026,11,28)-3*step;
+    const at=i=>start+i*step;
+    const rows=m.parseKlines([90,100,110,80].map((price,i)=>
+      [at(i),price,price,price,price,1,at(i+1)-1]),at(3));
+    const points=[12,10,9,11,7].map((oi,i)=>({timestamp:at(i),oi}));
+    const result=m.oiReading(rows,points);
+    assert.equal(result.code,'up_up');
+    assert.deepEqual([result.prevClose,result.nowClose,result.prevOi,result.nowOi],[100,110,9,11]);
+    assert.equal(m.oiReading(rows.slice(0,3),points).code,'up_up');
+    for (const i of [2,3]) {
+      const partial=points.filter((_,j)=>j!==i);
+      partial.push({timestamp:at(i)-1,oi:15});
+      assert.equal(m.oiReading(rows,partial).status,'insufficient');
+    }
+    assert.equal(m.oiReading([rows[0],rows[2]],points).status,'insufficient');
+    const saved={oi:m.state.oi,chartRows:m.state.chartRows,tf:m.state.tf};
+    try {
+      Object.assign(m.state,{oi:result,chartRows:rows,tf});
+      assert.match(m.oiIndicatorItem().value,/价涨仓增/);
+      rows[3].closed=true;
+      assert.equal(m.oiIndicatorItem().value,'读取中');
+      m.state.oi=m.oiReading(rows,points.slice(0,4));
+      assert.equal(m.oiIndicatorItem().value,'暂无数据');
+    } finally { Object.assign(m.state,saved); }
+  });
+}

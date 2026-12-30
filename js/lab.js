@@ -2163,7 +2163,7 @@ const OI_STATUS_COPY = {
   interval: ["这个周期没有币安 U 本位合约持仓量历史（只有 5分、15分、1小时、4小时、1日与合约周期一致），所以不给出 OI 信号。", "This interval has no Binance USDT-M open-interest history (only 5m, 15m, 1h, 4h, and 1d match a futures period), so there is no OI signal."],
   symbol: ["这个交易对没有币安 U 本位合约持仓量历史，所以不给出 OI 信号。", "This symbol has no Binance USDT-M open-interest history, so there is no OI signal."],
   error: ["币安 U 本位合约持仓量没有取到，不编造数据。", "Binance USDT-M open interest did not load. No figure is invented."],
-  insufficient: ["已收盘 K 线里，能对上的持仓量不足两根，暂时无法比较，不编造数据。", "Fewer than two closed candles match an open-interest point, so there is nothing to compare. No figure is invented."],
+  insufficient: ["最近两根已收盘 K 线的收盘时刻缺少对应持仓量，暂时无法比较。", "Open interest is missing at one or both of the last two candle closes. No comparison is available."],
 };
 
 function oiPair(entry) {
@@ -2189,7 +2189,9 @@ function parseOpenInterestHist(rows) {
   for (const row of rows) {
     if (!row || typeof row !== "object" || Array.isArray(row)) throw new Error("oi");
     const timestamp = Number(row.timestamp);
-    const oi = Number(row.sumOpenInterest);
+    const value = row.sumOpenInterest;
+    if (typeof value !== "number" && (typeof value !== "string" || !value.trim())) throw new Error("oi");
+    const oi = Number(value);
     if (!Number.isSafeInteger(timestamp) || timestamp <= 0 || !Number.isFinite(oi) || oi < 0) throw new Error("oi");
     if (seen.has(timestamp)) throw new Error("oi");
     seen.add(timestamp);
@@ -2206,23 +2208,24 @@ function oiChangeCode(pricePrev, priceNow, oiPrev, oiNow) {
 }
 
 function oiReading(candles, points) {
-  const closed = (candles || []).filter((row) => row && row.closed !== false && Number.isFinite(row.openTime) && Number.isFinite(row.close));
-  const byOpen = new Map();
+  const rows = Array.isArray(candles) ? candles : [];
+  const end = closedCount(rows);
+  const prev = rows[end - 2];
+  const now = rows[end - 1];
+  const missing = { status: "insufficient" };
+  if (!prev?.closed || !now?.closed || !Number.isSafeInteger(prev.closeTime) ||
+      !Number.isSafeInteger(now.closeTime) || prev.closeTime + 1 !== now.openTime) return missing;
+
+  // Binance K lines end inclusively at xx:xx:59.999. OI snapshots use the next millisecond.
+  const byBoundary = new Map();
   for (const point of Array.isArray(points) ? points : []) {
-    if (!point || !Number.isFinite(point.timestamp) || !Number.isFinite(point.oi) || point.oi < 0) continue;
-    byOpen.set(point.timestamp, point.oi);
+    if (point && Number.isFinite(point.oi) && point.oi >= 0) byBoundary.set(point.timestamp, point.oi);
   }
-  const paired = [];
-  for (const row of closed) {
-    if (!byOpen.has(row.openTime)) continue;
-    paired.push({ close: row.close, oi: byOpen.get(row.openTime) });
-  }
-  if (paired.length < 2) return { status: "insufficient" };
-  const prev = paired[paired.length - 2];
-  const now = paired[paired.length - 1];
-  const code = oiChangeCode(prev.close, now.close, prev.oi, now.oi);
-  if (!code || !oiSignalCopy(code)) return { status: "insufficient" };
-  return { status: "ok", code, prevClose: prev.close, nowClose: now.close, prevOi: prev.oi, nowOi: now.oi };
+  const prevOi = byBoundary.get(prev.closeTime + 1);
+  const nowOi = byBoundary.get(now.closeTime + 1);
+  const code = oiChangeCode(prev.close, now.close, prevOi, nowOi);
+  if (!code || !oiSignalCopy(code)) return missing;
+  return { status: "ok", code, prevClose: prev.close, nowClose: now.close, prevOi, nowOi, closeTime: now.closeTime };
 }
 
 async function fetchOpenInterestHist(symbol, period) {
@@ -2236,7 +2239,7 @@ async function fetchOpenInterestHist(symbol, period) {
     if (res.status === 400 || code === -1121 || code === -1122 || code === -1130) return { status: "symbol", points: [] };
     if (!res.ok || !Array.isArray(data)) return { status: "error", points: [] };
     const points = parseOpenInterestHist(data);
-    if (!points.length) return { status: "symbol", points: [] };
+    if (!points.length) return { status: "insufficient", points: [] };
     return { status: "ok", points };
   } catch (err) {
     return { status: "error", points: [] };
@@ -2284,7 +2287,10 @@ function pushEmaCrossRead(items, annoOn, ind, period, upKind, downKind, value) {
 }
 
 function oiIndicatorItem() {
-  const snap = state.oi || { status: "loading" };
+  const latest = state.chartRows[closedCount(state.chartRows) - 1];
+  // Hide the previous comparison while the new candle's OI request is in flight.
+  const snap = state.oi?.status === "ok" && state.oi.closeTime !== latest?.closeTime
+    ? { status: "loading" } : state.oi || { status: "loading" };
   const name = labT("持仓量（OI）", "Open interest (OI)");
   if (snap.status === "ok") {
     const copy = oiSignalCopy(snap.code);
@@ -2303,7 +2309,8 @@ function oiIndicatorItem() {
   const copy = oiStatusCopy(snap.status) || oiStatusCopy("error");
   return {
     name,
-    value: snap.status === "loading" ? labT("读取中", "Loading") : labT("无 OI 信号", "No OI signal"),
+    value: snap.status === "loading" ? labT("读取中", "Loading")
+      : snap.status === "insufficient" ? labT("暂无数据", "No data") : labT("无 OI 信号", "No OI signal"),
     verdict: labT(copy.zh, copy.en),
   };
 }
